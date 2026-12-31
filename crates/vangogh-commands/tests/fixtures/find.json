@@ -1,0 +1,163 @@
+[
+  {
+    "name": "case-insensitive by default, inside words too",
+    "text": "Cat cat scatter",
+    "find": "cat",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        9,
+        12
+      ]
+    ]
+  },
+  {
+    "name": "match case",
+    "text": "Cat cat scatter",
+    "find": "cat",
+    "matchCase": true,
+    "wholeWord": false,
+    "expect": [
+      [
+        4,
+        7
+      ],
+      [
+        9,
+        12
+      ]
+    ]
+  },
+  {
+    "name": "whole words",
+    "text": "Cat cat scatter",
+    "find": "cat",
+    "matchCase": false,
+    "wholeWord": true,
+    "expect": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "name": "UTF-16 offsets past an emoji",
+    "text": "😀 hi 😀 hi",
+    "find": "hi",
+    "matchCase": true,
+    "wholeWord": false,
+    "expect": [
+      [
+        3,
+        5
+      ],
+      [
+        9,
+        11
+      ]
+    ]
+  },
+  {
+    "name": "matches don't overlap",
+    "text": "aaa",
+    "find": "aa",
+    "matchCase": true,
+    "wholeWord": false,
+    "expect": [
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "name": "an empty search finds nothing",
+    "text": "abc",
+    "find": "",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": []
+  },
+  {
+    "name": "lowercasing that changes byte lengths (H1 R5 panicked here)",
+    "text": "Ⱥẞ",
+    "find": "ß",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": [
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "name": "…between longer lowercase forms",
+    "text": "ȺA ẞa",
+    "find": "a",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "…repeated",
+    "text": "ȺȺ",
+    "find": "ⱥ",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "name": "İ lowercases to two chars: half of it is no match",
+    "text": "İx",
+    "find": "i",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": []
+  },
+  {
+    "name": "…the whole lowercase form is",
+    "text": "İx",
+    "find": "i̇x",
+    "matchCase": false,
+    "wholeWord": false,
+    "expect": [
+      [
+        0,
+        2
+      ]
+    ]
+  }
+]

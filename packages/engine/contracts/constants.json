@@ -1,0 +1,169 @@
+{
+  "bundledFontFamily": "Geist",
+  "devicePresets": [
+    {
+      "device": "desktop",
+      "h": 1024.0,
+      "id": "desktop",
+      "name": "Desktop",
+      "w": 1440.0
+    },
+    {
+      "device": "desktop",
+      "h": 832.0,
+      "id": "desktop-1280",
+      "name": "Desktop 1280",
+      "w": 1280.0
+    },
+    {
+      "device": "desktop",
+      "h": 1080.0,
+      "id": "desktop-1920",
+      "name": "Desktop HD",
+      "w": 1920.0
+    },
+    {
+      "device": "tablet",
+      "h": 1194.0,
+      "id": "ipad-pro-11",
+      "name": "iPad Pro 11\"",
+      "w": 834.0
+    },
+    {
+      "device": "tablet",
+      "h": 1024.0,
+      "id": "tablet-768",
+      "name": "Tablet 768",
+      "w": 768.0
+    },
+    {
+      "device": "tablet",
+      "h": 1366.0,
+      "id": "ipad-pro-13",
+      "name": "iPad Pro 13\"",
+      "w": 1024.0
+    },
+    {
+      "device": "tablet",
+      "h": 1280.0,
+      "id": "android-tablet",
+      "name": "Android Tablet",
+      "w": 800.0
+    },
+    {
+      "device": "phone",
+      "h": 852.0,
+      "id": "iphone-16",
+      "name": "iPhone 16",
+      "w": 393.0
+    },
+    {
+      "device": "phone",
+      "h": 844.0,
+      "id": "iphone-14",
+      "name": "iPhone 14",
+      "w": 390.0
+    },
+    {
+      "device": "phone",
+      "h": 812.0,
+      "id": "iphone-13-mini",
+      "name": "iPhone 13 mini",
+      "w": 375.0
+    },
+    {
+      "device": "phone",
+      "h": 800.0,
+      "id": "android-compact",
+      "name": "Android Compact",
+      "w": 360.0
+    }
+  ],
+  "linkPrefixes": [
+    "https://",
+    "http://",
+    "mailto:"
+  ],
+  "listBullets": [
+    "•",
+    "–"
+  ],
+  "listGapEm": 0.5,
+  "listIndentEm": 1.5,
+  "maxEffectPx": 1000.0,
+  "maxFeatureValue": 99,
+  "maxFeatures": 64,
+  "maxFontFamilyBytes": 256,
+  "maxFontSize": 4096.0,
+  "maxFontWeight": 1000,
+  "maxLayoutPx": 100000.0,
+  "maxLetterSpacing": 1000.0,
+  "maxLines": 10000,
+  "maxLinkBytes": 2048,
+  "maxListIndent": 8,
+  "maxPaints": 16,
+  "maxStrokePx": 1000.0,
+  "maxTextLen": 1048576,
+  "maxTextRuns": 10000,
+  "maxTextSpacing": 10000.0,
+  "maxTileScale": 100.0,
+  "maxVertexRadius": 100000.0,
+  "minTileScale": 0.01,
+  "polygonPointsMax": 60,
+  "polygonPointsMin": 3,
+  "romanMarkers": [
+    [
+      1000,
+      "m"
+    ],
+    [
+      900,
+      "cm"
+    ],
+    [
+      500,
+      "d"
+    ],
+    [
+      400,
+      "cd"
+    ],
+    [
+      100,
+      "c"
+    ],
+    [
+      90,
+      "xc"
+    ],
+    [
+      50,
+      "l"
+    ],
+    [
+      40,
+      "xl"
+    ],
+    [
+      10,
+      "x"
+    ],
+    [
+      9,
+      "ix"
+    ],
+    [
+      5,
+      "v"
+    ],
+    [
+      4,
+      "iv"
+    ],
+    [
+      1,
+      "i"
+    ]
+  ],
+  "starInnerRadius": 0.382
+}

@@ -1,0 +1,14 @@
+{
+  "name": "fix-contrast",
+  "description": "A dark label on a blue button: make it readable without restyling anything else.",
+  "fixture": "<Screen name=\"Login\" device=\"phone\"><Text name=\"Title\" x=24 y=64 size=28 weight=600>Welcome back</Text><Frame name=\"Button\" x=24 y=300 w=345 h=48 fill=\"#1473E6\" radius=8><Text name=\"Button label\" x=140 y=14 size=16 weight=600 fill=\"#0B3D91\">Sign in</Text></Frame></Screen>",
+  "scope": ["Button"],
+  "skill": "fix-issues",
+  "prompt": "The button label is hard to read. Fix the contrast.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "minContrast", "text": "Button label", "background": "Button", "ratio": 4.5 },
+    { "check": "unchanged", "layer": "Title", "path": "text" },
+    { "check": "finished" }
+  ]
+}

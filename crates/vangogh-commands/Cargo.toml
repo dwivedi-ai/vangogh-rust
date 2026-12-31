@@ -1,0 +1,25 @@
+[package]
+name = "vangogh-commands"
+description = "vanGogh's typed command registry: the one API used by the UI, CLI, server, plugins and AI tools."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+vangogh-render.workspace = true
+vangogh-tokens.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+vangogh-io.workspace = true
+proptest.workspace = true
+libc = "0.2"

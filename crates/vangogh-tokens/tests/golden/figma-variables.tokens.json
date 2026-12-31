@@ -1,0 +1,196 @@
+{
+  "$extensions": {
+    "vangogh": {
+      "collections": [
+        {
+          "id": "VariableCollectionId:1:2",
+          "name": "Primitives",
+          "modes": [
+            {
+              "id": "1:0",
+              "name": "Value"
+            }
+          ],
+          "defaultMode": "1:0"
+        },
+        {
+          "id": "VariableCollectionId:2:1",
+          "name": "Theme",
+          "modes": [
+            {
+              "id": "2:0",
+              "name": "Light"
+            },
+            {
+              "id": "2:1",
+              "name": "Dark"
+            }
+          ],
+          "defaultMode": "2:0"
+        }
+      ]
+    }
+  },
+  "color": {
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#FFFFFF"
+      },
+      "$description": "Pure white.",
+      "$extensions": {
+        "vangogh": {
+          "id": "VariableID:1:4",
+          "collection": "VariableCollectionId:1:2"
+        }
+      }
+    },
+    "gray": {
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.11764706,
+            0.11764706,
+            0.11764706
+          ],
+          "hex": "#1E1E1E"
+        },
+        "$extensions": {
+          "vangogh": {
+            "id": "VariableID:1:3",
+            "collection": "VariableCollectionId:1:2"
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "4": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "vangogh": {
+          "id": "VariableID:1:5",
+          "collection": "VariableCollectionId:1:2",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "web": "var(--space-4)"
+          }
+        }
+      }
+    }
+  },
+  "bg": {
+    "surface": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Cards and panels.",
+      "$extensions": {
+        "mode": {
+          "Light": "{color.white}",
+          "Dark": "{color.gray.900}"
+        },
+        "vangogh": {
+          "id": "VariableID:2:2",
+          "collection": "VariableCollectionId:2:1",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "codeSyntax": {
+            "web": "var(--bg-surface)",
+            "ios": "Color.bgSurface",
+            "android": "VanGoghTheme.colors.bgSurface"
+          }
+        }
+      }
+    }
+  },
+  "overlay": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0.5,
+      "hex": "#000000"
+    },
+    "$extensions": {
+      "mode": {
+        "Light": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.5,
+          "hex": "#000000"
+        },
+        "Dark": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.7,
+          "hex": "#000000"
+        }
+      },
+      "vangogh": {
+        "id": "VariableID:2:3",
+        "collection": "VariableCollectionId:2:1"
+      }
+    }
+  },
+  "label": {
+    "greeting": {
+      "$type": "string",
+      "$value": "Good morning",
+      "$extensions": {
+        "mode": {
+          "Light": "Good morning",
+          "Dark": "Good evening"
+        },
+        "vangogh": {
+          "id": "VariableID:2:4",
+          "collection": "VariableCollectionId:2:1",
+          "scopes": [
+            "TEXT_CONTENT"
+          ]
+        }
+      }
+    }
+  },
+  "feature": {
+    "shadows": {
+      "$type": "boolean",
+      "$value": true,
+      "$extensions": {
+        "mode": {
+          "Light": true,
+          "Dark": false
+        },
+        "vangogh": {
+          "id": "VariableID:2:5",
+          "collection": "VariableCollectionId:2:1"
+        }
+      }
+    }
+  }
+}

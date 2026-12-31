@@ -1,0 +1,452 @@
+/* @vangogh/ui component styles. Class prefix: bui- */
+
+/* ---------- Button ---------- */
+.bui-btn {
+  --h: var(--ui-control);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-inline);
+  height: var(--h); padding: 0 var(--ui-inset); border-radius: var(--ui-radius-control);
+  font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); white-space: nowrap; user-select: none;
+  border: var(--ui-line) solid transparent;
+  transition: background var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast), box-shadow var(--ui-dur-fast) var(--ui-ease), transform var(--ui-dur-fast) var(--ui-ease);
+}
+.bui-btn[data-size="sm"] { --h: var(--ui-size-24); padding: 0 var(--ui-space-8); font-size: var(--ui-fs-label); }
+.bui-btn[data-size="lg"] { --h: var(--ui-size-32); padding: 0 var(--ui-space-14); font-size: var(--ui-fs-title); }
+/* Unavailable stays legible: disabled text at full opacity on the raised surface, not a faded group. */
+.bui-btn:disabled, .bui-btn[aria-disabled="true"] { pointer-events: none; color: var(--ui-text-disabled); background-color: var(--ui-header); border-color: var(--ui-button-edge); box-shadow: none; }
+.bui-btn svg { width: var(--ui-icon); height: var(--ui-icon); }
+/* Buttons feel like keys: a hairline of light on top and a tight contact shadow at rest; pressed, they
+   sink (inner shadow, a hair smaller). No outlines: keyboard focus is the only ring. */
+.bui-btn:is([data-variant="primary"], [data-variant="secondary"], [data-variant="danger"]) { box-shadow: var(--ui-button-lift); }
+.bui-btn:active:not(:disabled) { box-shadow: var(--ui-shadow-inset); transform: scale(0.97); transition-duration: var(--ui-dur-press); }
+@media (prefers-reduced-motion: reduce) { .bui-btn:active:not(:disabled) { transform: none; } }
+/* Keyboard focus: an opaque blue ring with a 2 px gap, so a focused button keeps its own fill (DS-05 610:1). */
+.bui-btn:focus-visible, .bui-iconbtn:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus-color);
+  outline-offset: var(--ui-focus-offset);
+  box-shadow: none;
+}
+/* C-01 §3: every action label is Interface 13/500, the primary key included (its fill carries the emphasis). */
+.bui-btn[data-variant="primary"] { background-color: var(--ui-accent); color: var(--ui-on-accent); }
+.bui-btn[data-variant="primary"]:hover { background-color: var(--ui-accent-hover); }
+.bui-btn[data-variant="primary"]:active { background-color: var(--ui-accent-pressed); }
+/* Secondary: a solid raised fill and no visible edge (no rings); hover lifts the fill. HC keeps an edge. */
+.bui-btn[data-variant="secondary"] { background-color: var(--ui-button-fill); border-color: var(--ui-button-edge); color: var(--ui-text); }
+.bui-btn[data-variant="secondary"]:hover { background-color: var(--ui-button-hover); }
+/* DS-07 §5: a pressed secondary is primary text on the pressed fill over its own raised surface. */
+.bui-btn[data-variant="secondary"]:active { background-color: var(--ui-button-fill); background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed)); color: var(--ui-text); }
+.bui-btn[data-variant="ghost"] { color: var(--ui-text); }
+.bui-btn[data-variant="ghost"]:hover { background-color: var(--ui-hover); }
+.bui-btn[data-variant="ghost"]:active { background-color: var(--ui-pressed); }
+.bui-btn[data-variant="danger"] { background-color: var(--ui-danger-fill); color: var(--ui-on-accent); }
+.bui-btn[data-variant="danger"]:hover { background-color: var(--ui-danger-hover); }
+.bui-btn[data-variant="danger"]:active { background-color: var(--ui-danger-pressed); }
+
+/* ---------- IconButton ---------- */
+.bui-iconbtn {
+  --s: var(--ui-control);
+  display: inline-grid; place-items: center; width: var(--s); height: var(--s);
+  border-radius: var(--ui-radius-control); color: var(--ui-text-muted); flex: none;
+  transition: background var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast);
+}
+.bui-iconbtn[data-size="sm"] { --s: var(--ui-size-24); }
+.bui-iconbtn[data-size="lg"] { --s: var(--ui-size-32); }
+.bui-iconbtn svg { width: var(--ui-icon); height: var(--ui-icon); }
+.bui-iconbtn:hover { background-color: var(--ui-hover); color: var(--ui-text); }
+.bui-iconbtn:active { background-color: var(--ui-pressed); }
+.bui-iconbtn[data-active="true"] { background-color: var(--ui-accent-subtle); color: var(--ui-text); }
+.bui-iconbtn:disabled { color: var(--ui-text-disabled); pointer-events: none; }
+
+/* ---------- Input ---------- */
+.bui-input {
+  display: flex; align-items: center; gap: var(--ui-inline); height: var(--ui-control);
+  border-radius: var(--ui-radius-control);
+  padding: 0 calc(var(--ui-field-pad) - var(--ui-line)); color: var(--ui-text); min-width: 0;
+}
+/* The field family (tokens.css --ui-field-*): one rest, hover and focus language for every text entry. */
+.bui-input, .bui-num, .bui-select[data-variant="field"] {
+  background: var(--ui-field-fill); border: var(--ui-line) solid var(--ui-field-edge);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease);
+}
+:is(.bui-input, .bui-num, .bui-select[data-variant="field"]):hover { background: var(--ui-field-hover); border-color: var(--ui-field-hover-edge); }
+:is(.bui-input, .bui-num):active:not(:focus-within), .bui-select[data-variant="field"]:active { background: var(--ui-field-press); transition-duration: var(--ui-dur-press); }
+:is(.bui-input, .bui-num):focus-within, .bui-select[data-variant="field"]:is(:focus-visible, [data-state="open"]) {
+  background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); outline: none;
+  transition-duration: var(--ui-dur);
+}
+.bui-input[data-invalid="true"]:not(:focus-within) { border-color: var(--ui-danger); }
+.bui-input input { flex: 1; min-width: 0; background: none; border: 0; outline: none; height: 100%; }
+.bui-input input::placeholder { color: var(--ui-text-muted); opacity: 1; }
+.bui-input input:focus-visible { box-shadow: none; }
+.bui-input > svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; }
+.bui-input[data-size="lg"] { height: calc(var(--ui-control) + var(--ui-size-4)); }
+
+/* ---------- NumberInput ---------- */
+.bui-num {
+  display: flex; align-items: center; height: var(--ui-control); min-width: 0;
+  border-radius: var(--ui-radius-control);
+  font-variant-numeric: tabular-nums;
+}
+.bui-num__label {
+  display: grid; place-items: center; width: var(--ui-size-24); height: 100%; flex: none;
+  color: var(--ui-text-muted); font-size: var(--ui-fs-label); cursor: ew-resize; user-select: none;
+}
+.bui-num__label svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.bui-num__label:hover, .bui-num[data-scrubbing="true"] .bui-num__label { color: var(--ui-text); }
+.bui-num input {
+  flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none;
+  padding-right: calc(var(--ui-inline) - var(--ui-line)); font-variant-numeric: tabular-nums;
+}
+.bui-num input:focus-visible { box-shadow: none; }
+.bui-num input[data-alt-scrub="true"] { cursor: ew-resize; }
+.bui-num input::placeholder { color: var(--ui-text-muted); opacity: 1; }
+.bui-num__suffix { color: var(--ui-text-muted); padding-right: var(--ui-space-8); font-size: var(--ui-fs-label); }
+/* A bound field: the variable as a chip (Figma's grey pill); hover shows Detach. Unbound fields
+   that take variables show the hexagon (Apply variable) on hover. */
+.bui-num { position: relative; }
+.bui-num__token { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 var(--ui-space-2) 0 0; border: 0; background: none; color: var(--ui-text); font: inherit; text-align: left; cursor: default; }
+.bui-num__chip { max-width: 100%; height: var(--ui-size-20); line-height: var(--ui-size-20); padding: 0 var(--ui-space-6); border-radius: var(--ui-size-4); background: var(--ui-header); }
+.bui-num__token:hover .bui-num__chip { background: color-mix(in srgb, var(--ui-text) 10%, var(--ui-header)); }
+.bui-num__token:focus-visible { outline: none; }
+.bui-num__token:focus-visible .bui-num__chip { box-shadow: var(--ui-focus); }
+/* A control inside the field (24 px, 4 px in, concentric with it), over the field's right end, not beside it: hidden, it takes no room from the value (a W field with Hug
+   kept only "30." of "30.02"). Opaque, so it covers the value's end while shown. */
+.bui-num__side { position: absolute; right: calc(var(--ui-segment-inset) - var(--ui-line)); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: var(--ui-segment); height: var(--ui-segment); padding: 0; border: 0; border-radius: var(--ui-radius-inset); background: var(--ui-canvas); color: var(--ui-text-muted); opacity: 0; transition: opacity var(--ui-dur-fast); }
+.bui-num__side svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.bui-num:hover .bui-num__side, .bui-num__side:focus-visible { opacity: 1; }
+.bui-num__side:hover { color: var(--ui-text); background: var(--ui-hover); }
+.bui-num[data-bindable]:hover .bui-num__suffix { display: none; }
+
+/* ---------- Select (dropdown) ---------- */
+/* M-01 §4: an 8 px gap and a 16 px disclosure; open turns the disclosure up and keeps the trigger's width. */
+.bui-select {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ui-inline);
+  height: var(--ui-control); padding: 0 var(--ui-inline) 0 var(--ui-inset); min-width: 0; width: 100%;
+  background: var(--ui-canvas); border: var(--ui-line) solid transparent; border-radius: var(--ui-radius-control);
+  color: var(--ui-text); text-align: left;
+}
+/* Fields keep the field family's inset, so a select's text sits on the same line as the inputs around it. */
+.bui-select[data-variant="field"] { padding: 0 calc(var(--ui-field-pad) - var(--ui-line)); }
+/* Other selects are quiet triggers: hover and open deepen the fill; no edge, keyboard focus is the outline. */
+.bui-select:not([data-variant="field"]) { transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.bui-select:not([data-variant="field"]):focus-visible { box-shadow: none; outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); }
+.bui-select:not([data-variant="field"]):hover { background-color: var(--ui-hover); }
+.bui-select:not([data-variant="field"]):active { background-color: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.bui-select:not([data-variant="field"])[data-state="open"] { background-color: var(--ui-pressed); }
+.bui-select svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.bui-select[data-state="open"] > svg:last-child { transform: rotate(180deg); }
+/* Unavailable: disabled ink at full opacity, no hover, skipped by the pointer. */
+.bui-select:disabled { color: var(--ui-text-disabled); pointer-events: none; }
+.bui-select:disabled svg { color: var(--ui-text-disabled); }
+/* Dense chips: 24 px, the dense ladder's control. */
+.bui-select[data-variant="chip"] {
+  height: var(--ui-size-24); gap: var(--ui-space-4); padding: 0 var(--ui-space-4) 0 var(--ui-inline); width: auto; background: var(--ui-header);
+  font-size: var(--ui-fs-label);
+}
+.bui-select[data-variant="chip"]:hover { background: var(--ui-hover); }
+.bui-select[data-variant="chip"] svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.bui-select[data-variant="ghost"] { background: none; width: auto; }
+.bui-select[data-variant="ghost"]:hover { background: var(--ui-hover); }
+
+/* ---------- Menu (dropdown + context) ---------- */
+/* M-01 839:1. A 10 px surface; 32 px rows 4 in and 4 apart with 6 px corners (6 + 4 = 10, concentric). The
+   surface fits its longest row, at least the trigger and 176 px, at most 320 px and the window's room. The rows
+   scroll inside it (Menu.tsx MenuList) under a pinned header; a 16 px cue marks each edge with more past it. */
+.bui-menu {
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+  min-width: max(var(--ui-menu-min), var(--radix-dropdown-menu-trigger-width, var(--ui-menu-min)));
+  max-width: min(var(--ui-menu-max), var(--radix-dropdown-menu-content-available-width, var(--radix-context-menu-content-available-width, var(--ui-menu-max))));
+  background: var(--ui-panel); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-menu);
+  box-shadow: var(--ui-shadow-float); z-index: var(--ui-z-float);
+  max-height: var(--radix-dropdown-menu-content-available-height, var(--radix-context-menu-content-available-height, none));
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-context-menu-content-transform-origin));
+}
+.bui-menu__body { position: relative; display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.bui-menu__list {
+  position: relative; display: flex; flex-direction: column; gap: var(--ui-menu-inset); padding: calc(var(--ui-menu-inset) - var(--ui-line)); /* the hairline is part of the 4 px inset */
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.bui-menu__list::-webkit-scrollbar { display: none; }
+.bui-menu [role="group"] { display: flex; flex-direction: column; gap: var(--ui-menu-inset); }
+/* The cue lanes: the bottom one is reserved while the list overflows, the top one covers rows scrolled past.
+   A quiet shadow toward the rows and a 16 px chevron, only where there is more. */
+.bui-menu__scroll-button {
+  display: grid; place-items: center; flex: none; height: var(--ui-menu-cue); color: var(--ui-text-muted); background: var(--ui-panel); pointer-events: none;
+  transition: opacity var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease);
+}
+.bui-menu__scroll-button svg { width: var(--ui-icon); height: var(--ui-icon); }
+.bui-menu__scroll-button[data-on] { pointer-events: auto; }
+.bui-menu__scroll-button[data-on]:hover { color: var(--ui-text); }
+.bui-menu__scroll-button[data-edge="top"] { position: absolute; inset: 0 0 auto; opacity: 0; }
+.bui-menu__scroll-button[data-edge="top"][data-on] { opacity: 1; box-shadow: var(--ui-shadow-cue-up); }
+.bui-menu__scroll-button[data-edge="bottom"] > svg { opacity: 0; transition: opacity var(--ui-dur-fast) var(--ui-ease); }
+.bui-menu__scroll-button[data-edge="bottom"][data-on] { box-shadow: var(--ui-shadow-cue-down); }
+.bui-menu__scroll-button[data-edge="bottom"][data-on] > svg { opacity: 1; }
+/* A pinned search: 40 px, its icon and text on the rows' icon and text lines, a divider under it. */
+.bui-menu__search {
+  display: flex; align-items: center; gap: var(--ui-inline); flex: none; height: var(--ui-menu-search);
+  padding: 0 calc(var(--ui-menu-inset) - var(--ui-line)) 0 calc(var(--ui-menu-inset) + var(--ui-inline) - var(--ui-line)); border-bottom: var(--ui-line) solid var(--ui-border); color: var(--ui-text-muted);
+}
+.bui-menu__search > svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.bui-menu__search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: var(--ui-text); font-size: var(--ui-fs-body); }
+.bui-menu__search input::placeholder { color: var(--ui-text-muted); opacity: 1; }
+.bui-menu__search input::-webkit-search-cancel-button { display: none; }
+.bui-menu__search input:focus-visible { box-shadow: none; }
+.bui-menu__clear { display: grid; place-items: center; width: var(--ui-control); height: var(--ui-control); flex: none; border-radius: var(--ui-radius-control); color: var(--ui-text-muted); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.bui-menu__clear svg { width: var(--ui-icon); height: var(--ui-icon); }
+.bui-menu__clear:hover { background: var(--ui-hover); color: var(--ui-text); }
+.bui-menu__clear:focus-visible { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.bui-menu__item {
+  display: flex; align-items: center; gap: var(--ui-inline); flex: none; height: var(--ui-row); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control);
+  color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); outline: none; user-select: none; position: relative; scroll-margin-block: var(--ui-menu-inset);
+}
+/* DS-07 §7: the highlighted command owns its row. Accent and on-accent for every tone, and every
+   descendant (icon, hint, shortcut, check, disclosure) inherits the row's foreground. Moving is immediate. */
+.bui-menu__item[data-highlighted] { background: var(--ui-accent); color: var(--ui-on-accent); }
+.bui-menu__item[data-highlighted] * { color: inherit; opacity: 1; }
+/* The highlight is the focus indicator for commands: no blue ring on the yellow row. */
+.bui-menu__item:focus-visible, .bui-menu__item[data-highlighted] { box-shadow: none; outline: none; }
+/* Options (a choice, not a command): the current one is the selected surface with a trailing check; the
+   pointer gives a quiet hover, the keyboard the 2 px ring (it reaches the surface edge and the next row). */
+.bui-menu__item[data-kind="option"][data-highlighted] { background: var(--ui-hover); color: var(--ui-text); }
+.bui-menu__item[data-kind="option"][data-state="checked"] { background: var(--ui-accent-subtle); color: var(--ui-text); }
+.bui-menu__item[data-kind="option"][data-state="checked"][data-highlighted] { background-image: linear-gradient(var(--ui-hover), var(--ui-hover)); }
+.bui-menu__item[data-kind="option"][data-highlighted] .bui-menu__hint { color: var(--ui-text-muted); }
+.bui-menu[data-nav="keys"] .bui-menu__item[data-kind="option"][data-highlighted] { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(var(--ui-menu-inset) - var(--ui-line) - var(--ui-focus-width)); } /* the ring fills the inset up to the hairline */
+.bui-menu__check { display: grid; place-items: center; width: var(--ui-icon); height: var(--ui-icon); flex: none; margin-left: auto; color: var(--ui-focus-color); opacity: 0; transition: opacity var(--ui-dur-fast) var(--ui-ease); }
+.bui-menu__check svg { width: var(--ui-icon); height: var(--ui-icon); }
+.bui-menu__item[data-state="checked"] .bui-menu__check { opacity: 1; }
+.bui-menu__item[data-kind="option"] .bui-menu__check, .bui-menu__item[data-kind="option"][data-highlighted] .bui-menu__check { color: var(--ui-focus-color); }
+.bui-menu__item[data-kind="option"]:not([data-state="checked"])[data-highlighted] .bui-menu__check { opacity: 0; }
+.bui-menu__hint + .bui-menu__check, .bui-kbd + .bui-menu__check { margin-left: 0; }
+.bui-menu__item[data-disabled] { color: var(--ui-text-disabled); pointer-events: none; }
+/* Semantic identity returns at rest, as readable ink; disabled and highlighted rows keep their own pair. */
+.bui-menu__item[data-tone="danger"]:not([data-highlighted], [data-disabled]) { color: var(--ui-danger-text); }
+.bui-menu__item[data-tone="ai"]:not([data-highlighted], [data-disabled]) { color: var(--ui-ai-text); } /* violet is AI; cyan is scope */
+.bui-menu__item > svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.bui-menu__icon-slot { width: var(--ui-icon); flex: none; display: grid; place-items: center; }
+.bui-menu__label-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bui-menu__hint { margin-left: auto; color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bui-menu__item .bui-kbd { margin-left: auto; }
+.bui-menu__hint + .bui-kbd { margin-left: 0; }
+.bui-menu__hint svg { width: var(--ui-icon); height: var(--ui-icon); display: block; }
+/* Dividers sit in an 8 px slot, inset 12 from both surface edges (the rows' text edge). */
+.bui-menu__sep { display: flex; align-items: center; flex: none; height: var(--ui-space-8); margin: 0 var(--ui-inline); }
+.bui-menu__sep::before { content: ""; flex: 1; height: var(--ui-line); background: var(--ui-border); }
+/* Group labels: 24 px, sentence case, label size, on the rows' text edge. */
+.bui-menu__label { display: flex; align-items: center; flex: none; height: var(--ui-size-24); padding: 0 var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); }
+
+/* M-01 §7: open over 160 ms from 98 % at the anchor (Radix's transform origin, after collisions); close over
+   90 ms by opacity alone, and stop taking the pointer at once. Reduced motion shows the final frame. */
+@keyframes bui-pop-in { from { opacity: 0; transform: scale(var(--ui-pop-scale)); } to { opacity: 1; transform: none; } }
+@keyframes bui-pop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes bui-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bui-dialog-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.bui-menu[data-state="open"], .bui-popover[data-state="open"] { animation: bui-pop-in var(--ui-dur-open) var(--ui-ease); }
+.bui-menu[data-state="closed"], .bui-popover[data-state="closed"] { animation: bui-pop-out var(--ui-dur-close) var(--ui-ease) forwards; pointer-events: none; }
+/* Radix places each surface in a wrapper of the same size, which would still take the pointer. */
+[data-radix-popper-content-wrapper]:has(> .bui-menu[data-state="closed"], > .bui-popover[data-state="closed"]) { pointer-events: none; }
+/* A tooltip has nothing to press: a press on it goes to the control it covers. */
+[data-radix-popper-content-wrapper]:has(> .bui-tooltip) { pointer-events: none; }
+
+/* ---------- Popover ---------- */
+/* Placement and motion are the menus' (4 px from the anchor, 8 from the window); padding is the content's own.
+   Tall content scrolls inside the room the window has. */
+.bui-popover {
+  background: var(--ui-panel); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-panel);
+  box-shadow: var(--ui-shadow-float); z-index: var(--ui-z-float); padding: var(--ui-space-6);
+  max-height: var(--radix-popover-content-available-height, none); overflow-y: auto; overscroll-behavior: contain;
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+/* ---------- Tooltip ---------- */
+/* Label size, 4 / 8 inset; long text wraps at 320 px. It fades in (no scale) after the shared delay. */
+.bui-tooltip {
+  display: flex; align-items: center; gap: var(--ui-inline); padding: var(--ui-space-4) var(--ui-inline); z-index: var(--ui-z-tooltip);
+  max-width: min(var(--ui-menu-max), var(--radix-tooltip-content-available-width, var(--ui-menu-max)));
+  background: var(--ui-header); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-control);
+  color: var(--ui-text); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); overflow-wrap: anywhere; box-shadow: var(--ui-shadow-float);
+  animation: bui-fade-in var(--ui-dur-fast) var(--ui-ease);
+}
+/* A label that truncates (OverflowText): an end cut, or a middle cut that keeps its last word. */
+.bui-overflow { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bui-overflow[data-middle] { display: flex; }
+.bui-overflow__head { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bui-overflow__tail { flex: none; white-space: pre; }
+
+/* ---------- Kbd ---------- */
+.bui-kbd { display: inline-flex; gap: var(--ui-space-2); color: var(--ui-text-muted); font-family: var(--ui-font); font-size: var(--ui-fs-label); font-variant-numeric: tabular-nums; }
+.bui-kbd[data-boxed="true"] kbd {
+  min-width: var(--ui-size-18); height: var(--ui-size-18); padding: 0 var(--ui-space-4); display: inline-grid; place-items: center;
+  border: var(--ui-line) solid var(--ui-border); border-bottom-width: var(--ui-size-2); border-radius: var(--ui-size-4); background: var(--ui-header);
+  font-family: inherit; font-size: var(--ui-size-10); color: var(--ui-text);
+}
+.bui-kbd kbd { font-family: inherit; }
+
+/* ---------- Tabs ---------- */
+/* Tabs are navigation: the current tab is a filled pill (pressed fill, primary text 600), never an underline (C-01 §5).
+   Panel tabs sit in a row with a structural divider under it; page tabs sit on the page. */
+.bui-tabs__list { display: flex; gap: var(--ui-list-gap); align-items: center; padding: var(--ui-list-gap) var(--ui-inline); border-bottom: var(--ui-line) solid var(--ui-border); flex: none; }
+.bui-tabs__trigger {
+  display: flex; align-items: center; gap: var(--ui-space-6); height: var(--ui-control); padding-inline: var(--ui-inline); border-radius: var(--ui-radius-control);
+  color: var(--ui-text-muted-header); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); white-space: nowrap; position: relative;
+  transition: color var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.bui-tabs__trigger:hover { color: var(--ui-text); background: var(--ui-hover); }
+.bui-tabs__trigger[data-state="active"] { color: var(--ui-text); background: var(--ui-pressed); font-weight: var(--ui-weight-semibold); }
+.bui-tabs__trigger:focus-visible { box-shadow: none; outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); }
+/* Page sections are navigation, so they use the navigation state: the current section is a filled
+   pill (like the sidebar and Settings), never an underline. Pills sit a list gap apart. */
+.bui-tabs__list[data-variant="page"] { background: none; padding: 0; border-bottom: 0; gap: var(--ui-list-gap); height: auto; align-items: center; scroll-padding-inline: var(--ui-control); }
+.bui-tabs__list[data-variant="page"] .bui-tabs__trigger { flex: none; padding-inline: var(--ui-inset); }
+.bui-tabs__list[data-variant="page"] .bui-tabs__trigger:active:not([data-state="active"]) { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.bui-tabs__content { outline: none; }
+.bui-tabs__content:focus-visible { box-shadow: none; }
+
+/* ---------- Dialog ---------- */
+.bui-overlay { position: fixed; inset: 0; background: var(--ui-overlay); z-index: var(--ui-z-overlay); animation: bui-fade-in var(--ui-dur) var(--ui-ease); }
+/* Q-04 §6: one template. 22 px corners around a 16 px inset (inner controls keep 6), float elevation and the quiet
+   float hairline (no outline). Header 32, title 16/19 600, description 13/20 four below, 20 to the body, groups
+   16 apart, 20 to the footer of 32 px actions 8 apart. Only the body scrolls: the title, close and decisions stay. */
+.bui-dialog { --dialog-width: var(--ui-size-480); --dialog-inset: var(--ui-edge-panel); /* 16 from the outer edge: the hairline counts */ --dialog-gap: var(--ui-space-20); }
+.bui-dialog[data-width="small"] { --dialog-width: var(--ui-size-440); }
+.bui-dialog[data-width="medium"] { --dialog-width: var(--ui-size-480); }
+.bui-dialog[data-width="large"] { --dialog-width: var(--ui-size-520); }
+.bui-dialog[data-width="wide"] { --dialog-width: var(--ui-size-620); }
+.bui-dialog {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: var(--ui-z-dialog);
+  display: flex; flex-direction: column; padding-bottom: var(--dialog-inset);
+  width: min(var(--dialog-width), calc(var(--ui-viewport-100vw) - 2 * var(--dialog-inset)));
+  max-height: calc(var(--ui-viewport-100vh) - 2 * var(--dialog-inset)); overflow: hidden;
+  background: var(--ui-panel); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-dialog); box-shadow: var(--ui-shadow-float);
+  animation: bui-dialog-in var(--ui-dur) var(--ui-ease);
+}
+@media (prefers-reduced-motion: reduce) { .bui-dialog, .bui-overlay { animation: none; } }
+.bui-dialog__head { flex: none; display: flex; align-items: center; gap: var(--ui-inset); min-height: var(--ui-control); padding: var(--dialog-inset) var(--dialog-inset) 0; }
+.bui-dialog__icon { flex: none; display: grid; place-items: center; width: var(--ui-size-20); height: var(--ui-size-20); color: var(--ui-text-muted); }
+.bui-dialog__icon svg { width: var(--ui-size-20); height: var(--ui-size-20); --ui-icon-weight: var(--ui-icon-stroke-tool); }
+.bui-dialog__icon[data-tone="review"] { color: var(--ui-review); }
+.bui-dialog__icon[data-tone="ai"] { color: var(--ui-ai); }
+.bui-dialog__icon[data-tone="danger"] { color: var(--ui-danger); }
+.bui-dialog__icon[data-tone="success"] { color: var(--ui-success); }
+.bui-dialog__title { flex: 1; min-width: 0; font-size: var(--ui-fs-title); line-height: var(--geist-heading-line-height); font-weight: var(--ui-weight-semibold); overflow-wrap: anywhere; }
+.bui-dialog__title:focus { outline: none; }
+.bui-dialog__close { margin-inline-start: auto; }
+.bui-dialog__desc { flex: none; margin-top: var(--ui-space-4); padding: 0 var(--dialog-inset); color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); overflow-wrap: anywhere; }
+/* The body scrolls inside 4 px of slack top and bottom, so a focused field's 2 px ring + 2 px offset is never clipped. */
+.bui-dialog__body {
+  flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  margin-top: calc(var(--dialog-gap) - var(--ui-space-4)); padding: var(--ui-space-4) var(--dialog-inset);
+  display: flex; flex-direction: column; gap: var(--ui-panel-gap); line-height: var(--ui-size-20);
+}
+.bui-dialog__foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--ui-inline); padding: var(--dialog-gap) var(--dialog-inset) 0; }
+.bui-dialog__body + .bui-dialog__foot { padding-top: calc(var(--dialog-gap) - var(--ui-space-4)); }
+.bui-dialog__foot .bui-btn { --h: var(--ui-control); padding-inline: var(--ui-inset); font-size: var(--ui-fs-body); }
+/* Fields in a dialog: a 13 px semibold label 8 above a 32 px field. */
+.bui-dialog .bui-field { gap: var(--ui-inline); }
+.bui-dialog .bui-field__label { color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-16); }
+.bui-dialog :is(.bui-input, .bui-input[data-size="lg"], .bui-select[data-variant="field"]) { height: var(--ui-control); }
+/* Phones and touch: 16 px from the window, 44 px fields and decisions; decisions stack when they can't fit. */
+@media (pointer: coarse), (max-width: --workspace-small) {
+  .bui-dialog :is(.bui-input, .bui-input[data-size="lg"], .bui-select[data-variant="field"]), .bui-dialog__foot .bui-btn { height: var(--ui-touch); --h: var(--ui-touch); }
+  .bui-dialog__close { --s: var(--ui-touch); margin-block: calc((var(--ui-control) - var(--ui-touch)) / 2); margin-inline-end: calc((var(--ui-control) - var(--ui-touch)) / 2); }
+}
+.bui-field { display: flex; flex-direction: column; gap: var(--ui-space-8); }
+.bui-field__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); }
+.bui-field__error { color: var(--ui-danger); font-size: var(--ui-size-12); line-height: var(--ui-size-16); }
+
+/* ---------- Status dot + Badge ---------- */
+/* One hue = one job, and a shape per state so it reads without colour (xo-swim grammar, S4.2):
+   ○ ring working · ◆ needs you · ✓ applied · ■ failed · hollow ○ idle. */
+.bui-dot { width: var(--ui-size-8); height: var(--ui-size-8); flex: none; display: inline-block; box-sizing: border-box; }
+.bui-dot[data-state="running"] { border-radius: 50%; border: var(--ui-size-2) solid var(--ui-accent-live); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-accent-live) 60%, transparent); animation: bui-pulse var(--ui-duration-1600) infinite; }
+.bui-dot[data-state="review"] { width: var(--ui-size-7); height: var(--ui-size-7); margin: var(--ui-size-0-5); background: var(--ui-warning); transform: rotate(45deg); border-radius: var(--ui-line); }
+.bui-dot[data-state="applied"] { width: var(--ui-size-5); height: var(--ui-size-8); margin: 0 var(--ui-size-1-5); border: solid var(--ui-success); border-width: 0 var(--ui-size-2) var(--ui-size-2) 0; transform: translateY(calc(-1 * var(--ui-line))) rotate(45deg); }
+.bui-dot[data-state="failed"] { width: var(--ui-size-7); height: var(--ui-size-7); margin: var(--ui-size-0-5); background: var(--ui-danger); border-radius: var(--ui-line); }
+.bui-dot[data-state="idle"] { border-radius: 50%; border: var(--ui-size-1-5) solid var(--ui-text-muted); }
+@media (prefers-reduced-motion: reduce) { .bui-dot[data-state="running"] { animation: none; } }
+@keyframes bui-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-accent-live) 55%, transparent); } 70% { box-shadow: 0 0 0 var(--ui-size-6) transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.bui-badge {
+  display: inline-flex; align-items: center; gap: var(--ui-space-4); height: var(--ui-size-20); padding: 0 var(--ui-space-6); border-radius: var(--ui-size-4);
+  font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); white-space: nowrap;
+  background: var(--ui-header); color: var(--ui-text-muted-header); border: var(--ui-line) solid transparent;
+}
+.bui-badge svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.bui-badge[data-tone="accent"] { background: var(--ui-accent-subtle); color: var(--ui-text); border-color: transparent; }
+.bui-badge[data-tone="warning"] { background: var(--ui-warning); color: var(--ui-on-accent); border-color: transparent; }
+.bui-badge[data-tone="success"] { background: var(--ui-success-subtle); color: var(--ui-text); border-color: transparent; }
+.bui-badge[data-tone="danger"] { background: var(--ui-danger-subtle); color: var(--ui-text); border-color: transparent; }
+.bui-badge[data-tone="scope"] { background: var(--ui-scope-subtle); color: var(--ui-scope-text); border-color: transparent; }
+
+/* ---------- Panel / Section ---------- */
+.bui-panel-header {
+  display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-36); padding: 0 var(--ui-space-8) 0 var(--ui-space-12); flex: none;
+  background: var(--ui-header); border-bottom: var(--ui-line) solid var(--ui-border);
+}
+.bui-panel-header__title { flex: 1; font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.bui-section { border-bottom: var(--ui-line) solid var(--ui-border); padding: var(--ui-space-8) var(--ui-space-12) var(--ui-space-12); display: flex; flex-direction: column; gap: var(--ui-space-8); }
+.bui-section__head { display: flex; align-items: center; height: var(--ui-size-24); gap: var(--ui-space-4); margin-right: calc(-1 * var(--ui-space-6)); }
+.bui-section__title { flex: 1; font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.bui-section__toggle { display: flex; align-items: center; gap: var(--ui-space-4); flex: 1; font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); height: var(--ui-size-24); }
+.bui-section__toggle svg { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-text-muted); transition: transform var(--ui-dur-fast); }
+.bui-section[data-collapsed="true"] .bui-section__toggle svg { transform: rotate(-90deg); }
+.bui-section[data-collapsed="true"], .bui-section[data-empty="true"] { padding-bottom: var(--ui-space-8); }
+
+/* ---------- Empty state ---------- */
+/* C-01 789:60: on the content edge, the sentence then its action 12 below; no centred icon tile. */
+.bui-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-list-gap); text-align: start; padding: var(--ui-panel-gap); color: var(--ui-text-muted); }
+.bui-empty__icon { display: none; }
+.bui-empty__title { color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.bui-empty__desc { max-width: var(--ui-size-360); }
+.bui-empty__action { margin-top: calc(var(--ui-stack) - var(--ui-list-gap)); display: flex; gap: var(--ui-inline); }
+
+/* ---------- Toast ---------- */
+/* Q-04 §7 (885:1): bottom centre, 16 above the page (the editor lifts it over its dock and status line), 8 apart.
+   400 wide (the window less 16 a side on a phone), 48 high for one line and 56 with a detail; 8/8/8/16 padding. */
+.bui-toaster { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--ui-toast-bottom, var(--ui-panel-gap)); z-index: var(--ui-z-toast); display: flex; flex-direction: column; align-items: center; gap: var(--ui-inline); pointer-events: none; }
+.bui-toast {
+  pointer-events: auto; box-sizing: border-box; width: min(var(--ui-size-400), calc(var(--ui-viewport-100vw) - 2 * var(--ui-panel-gap))); min-height: var(--ui-size-48);
+  display: flex; gap: var(--ui-inline); align-items: center; padding: calc(var(--ui-inline) - var(--ui-line)) calc(var(--ui-inline) - var(--ui-line)) calc(var(--ui-inline) - var(--ui-line)) var(--ui-edge-panel); /* 8/8/8/16 from the outer edge */
+  background: var(--ui-header); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-panel); box-shadow: var(--ui-shadow-float);
+  animation: bui-toast-in var(--ui-dur) var(--ui-ease);
+}
+.bui-toast[data-detail] { min-height: var(--ui-size-56); }
+.bui-toast__icon { flex: none; display: grid; place-items: center; width: var(--ui-size-20); height: var(--ui-size-20); color: var(--ui-text); }
+.bui-toast__icon svg { width: var(--ui-size-20); height: var(--ui-size-20); --ui-icon-weight: var(--ui-icon-stroke-tool); }
+.bui-toast[data-tone="success"] .bui-toast__icon { color: var(--ui-success); }
+.bui-toast[data-tone="danger"] .bui-toast__icon { color: var(--ui-danger); }
+.bui-toast[data-tone="warning"] .bui-toast__icon { color: var(--ui-review); }
+.bui-toast__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ui-space-4); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); overflow-wrap: anywhere; }
+.bui-toast__title { font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.bui-toast__desc { font-weight: var(--ui-weight-medium); color: var(--ui-text-muted); }
+/* The recovery action reads as the region's one action: accent ink on a quiet key. */
+.bui-toast__action { flex: none; color: var(--ui-accent); font-weight: var(--ui-weight-semibold); }
+.bui-toast[data-tone="warning"] .bui-toast__action, .bui-toast[data-tone="danger"] .bui-toast__action { color: var(--ui-text); }
+.bui-toast__dismiss { flex: none; }
+@media (pointer: coarse) {
+  .bui-toast { min-height: var(--ui-size-60); }
+  .bui-toast__action { --h: var(--ui-touch); }
+  .bui-toast__dismiss { --s: var(--ui-touch); }
+}
+@keyframes bui-toast-in { from { opacity: 0; transform: translateY(var(--ui-size-8)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bui-toast { animation: none; } }
+
+/* ---------- Spinner + Skeleton ---------- */
+.bui-spinner { width: var(--ui-size-14); height: var(--ui-size-14); border-radius: 50%; border: var(--ui-size-2) solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: bui-spin var(--ui-duration-700) var(--ui-linear) infinite; flex: none; }
+@keyframes bui-spin { to { transform: rotate(360deg); } }
+.bui-skeleton { background: linear-gradient(90deg, var(--ui-header) 0%, var(--ui-border) 50%, var(--ui-header) 100%); background-size: 200% 100%; animation: bui-shimmer var(--ui-duration-1400) var(--ui-ease-pulse) infinite; border-radius: var(--ui-radius-control); }
+@keyframes bui-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ---------- Scroll area ---------- */
+.bui-scroll { overflow: hidden; min-height: 0; flex: 1; }
+.bui-scroll__viewport {
+  width: 100%; height: 100%; overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+.bui-scroll__viewport:not(:hover, :focus-within) { scrollbar-color: transparent transparent; }
+@media (forced-colors: active) {
+  .bui-scroll__viewport:not(:hover, :focus-within) { scrollbar-color: auto; }
+}
+
+.bui-menu__icon-slot svg { width: var(--ui-icon); height: var(--ui-icon); }
+.bui-menu__item[data-tone="ai"] .bui-menu__icon-slot svg { color: inherit; }

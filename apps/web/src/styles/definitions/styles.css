@@ -1,0 +1,33 @@
+/* ---------- Styles (P5 5.W2) ---------- */
+/* Style swatches are round (variables square), as in Figma's pickers. */
+.style-swatch { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; border-radius: 50%; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-14); background-color: var(--ui-header); }
+.style-glyph { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; display: grid; place-items: center; color: var(--ui-text-muted); }
+.style-glyph--text { font-size: var(--ui-size-10); font-weight: var(--ui-weight-semibold); letter-spacing: calc(-1 * var(--ui-tracking-0-02)); }
+.style-glyph--grid { background: linear-gradient(90deg, currentColor var(--ui-line), transparent var(--ui-line)) 0 0 / var(--ui-size-4-5) 100%, linear-gradient(currentColor var(--ui-line), transparent var(--ui-line)) 0 0 / 100% var(--ui-size-4-5); opacity: var(--ui-opacity-0-6); border-radius: var(--ui-size-2); }
+.vpick__item[aria-selected="true"] .style-glyph { color: inherit; }
+.vpick__head { gap: var(--ui-space-4); }
+.vpick__head .vpick__title { flex: 1; }
+.style-form { display: grid; gap: var(--ui-space-6); padding: var(--ui-space-10) var(--ui-space-12) var(--ui-space-12); }
+.style-form .bui-btn { justify-self: end; margin-top: var(--ui-space-4); }
+.style-row { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-control); padding: 0 var(--ui-space-2) 0 var(--ui-space-8); border-radius: var(--ui-size-4); background: var(--ui-canvas); min-width: 0; }
+.style-row__name { flex: 1; min-width: 0; }
+.style-row__detail, .lstyles__detail { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-variant-numeric: tabular-nums; flex: none; }
+.style-row__btn { opacity: 0; flex: none; }
+.style-row:hover .style-row__btn, .style-row__btn:focus-visible, .style-row__btn[data-state="open"] { opacity: 1; }
+.style-text, .style-fx { display: grid; gap: var(--ui-space-6); }
+.style-fx__shadow { display: grid; gap: var(--ui-space-6); padding-bottom: var(--ui-space-6); border-bottom: var(--ui-line) solid var(--ui-border); }
+.style-fx__shadow:last-child { border-bottom: 0; }
+.lstyles { display: grid; padding-bottom: var(--ui-space-6); }
+.lstyles__label { padding: var(--ui-space-2) 0 var(--ui-space-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.lstyles__row { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-28); padding-right: var(--ui-space-2); margin: 0 calc(-1 * var(--ui-space-6)); border-radius: var(--ui-radius-control); cursor: default; min-width: 0; }
+.lstyles__row:hover { background: var(--ui-hover); }
+.lstyles__row[data-drop] { box-shadow: inset 0 var(--ui-size-2) 0 var(--ui-accent); }
+.lstyles__row[data-hidden] .lstyles__name { color: var(--ui-text-muted); }
+.lstyles__name { flex: 1; min-width: 0; }
+.lstyles__edit { opacity: 0; }
+.lstyles__row:hover .lstyles__edit, .lstyles__edit:focus-visible, .lstyles__edit[data-state="open"] { opacity: 1; }
+.lstyles__folder { display: flex; align-items: center; gap: var(--ui-space-4); height: var(--ui-size-26); margin: 0 calc(-1 * var(--ui-space-6)); padding-right: var(--ui-space-6); border: 0; border-radius: var(--ui-radius-control); background: none; color: var(--ui-text); font: inherit; text-align: left; cursor: default; }
+.lstyles__folder:hover { background: var(--ui-hover); }
+.lstyles__folder svg { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-text-muted); transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.lstyles__folder[data-open] svg { transform: rotate(90deg); }
+.vedit__body[hidden] { display: none; }

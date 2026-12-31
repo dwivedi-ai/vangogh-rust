@@ -1,0 +1,60 @@
+{
+  "name": "ds-swap-variant",
+  "description": "Switch an instance's variant: the delete button becomes the danger kind and keeps its label.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"File settings\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "setup": [
+    [
+      "instance.create",
+      {
+        "component": "{@Button}",
+        "parent": "{File settings}"
+      }
+    ],
+    [
+      "instance.setProperties",
+      {
+        "id": "{last}",
+        "properties": {
+          "Label": "Delete file"
+        }
+      }
+    ]
+  ],
+  "scope": [
+    "File settings"
+  ],
+  "prompt": "This button deletes the file: make it the destructive button, keeping its label.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "component": "Button",
+      "within": "File settings",
+      "props": {
+        "Kind": "danger",
+        "Label": "Delete file"
+      },
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "component": "Button",
+      "within": "File settings",
+      "max": 1
+    },
+    {
+      "check": "noDetached",
+      "layer": "File settings"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

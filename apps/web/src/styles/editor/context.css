@@ -1,0 +1,30 @@
+/* Context-window meter (P2.2.4b, A-08): compact in the session header; the tooltip has the numbers. */
+.ctx-meter {
+  display: grid; grid-template-columns: var(--ui-size-36) auto; align-items: center; gap: var(--ui-space-6);
+  height: var(--ui-size-24); padding: 0 var(--ui-space-4); border-radius: var(--ui-size-4); font-size: var(--ui-fs-label); color: var(--ui-text-muted-header); cursor: default;
+}
+.ctx-meter:focus-visible { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); } /* the shared keyboard focus (C-02 §8) */
+.ctx-meter__bar { position: relative; height: var(--ui-size-3); border-radius: var(--ui-size-1-5); background: var(--ui-border); overflow: hidden; }
+.ctx-meter__fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--ui-text-muted); transition: width var(--ui-dur) var(--ui-ease); }
+.ctx-meter__value { white-space: nowrap; }
+.ctx-meter__pct { color: var(--ui-text-muted); }
+.ctx-meter[data-full] .ctx-meter__fill { background: var(--ui-danger); } /* red at 85 %, no amber step (S4.3) */
+.ctx-meter[data-full] .ctx-meter__pct { color: var(--ui-danger); }
+.ai-note.ctx-note { margin: 0 var(--ui-space-8) var(--ui-space-8); padding-right: var(--ui-space-4); }
+.ctx-note[data-tone="context"] > svg { color: var(--ui-danger); }
+.ctx-note__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-8); }
+.ctx-note__close { margin-top: calc(-1 * var(--ui-space-4)); }
+.ctx-tip { display: flex; flex-direction: column; gap: var(--ui-space-2); max-width: var(--ui-size-248); line-height: var(--ui-size-16); padding: var(--ui-space-2) 0; }
+.chip-glyph { font-size: var(--ui-size-10); line-height: var(--ui-leading-1); }
+.slash { position: absolute; left: var(--ui-size-8); right: var(--ui-size-8); bottom: calc(100% - var(--ui-size-2)); background: var(--ui-panel); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-size-8); box-shadow: var(--ui-shadow-pop); padding: var(--ui-space-4); display: flex; flex-direction: column; z-index: var(--ui-z-10); }
+.slash__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--ui-space-8); align-items: center; height: var(--ui-size-28); padding: 0 var(--ui-space-8); border-radius: var(--ui-size-4); text-align: left; }
+/* DS-07: the keyboard-highlighted command is accent with on-accent; every part inherits. */
+.slash__item[aria-selected="true"] { background: var(--ui-accent); color: var(--ui-on-accent); }
+.slash__item[aria-selected="true"] * { color: inherit; }
+.slash__source { font-size: var(--ui-fs-label); color: var(--ui-scope); text-transform: capitalize; }
+.slash__glyph { display: grid; place-items: center; width: var(--ui-size-14); color: var(--ui-scope); }
+.slash__where { color: var(--ui-text-muted); font-size: var(--ui-fs-label); max-width: var(--ui-size-110); }
+.slash__empty { margin: 0; padding: var(--ui-space-6) var(--ui-space-8); color: var(--ui-text-muted); }
+.slash__group { display: flex; flex-direction: column; }
+.slash__heading { padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-2); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); }
+.slash__glyph svg { width: var(--ui-size-14); height: var(--ui-size-14); }

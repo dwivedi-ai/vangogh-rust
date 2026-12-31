@@ -1,0 +1,98 @@
+:where(.edgeCases, .edgeCases *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.edgeCases) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.edgeCases) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.edgeCases) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.edgeCases) :where(img, svg) {
+  display: block;
+}
+
+.edgeCases {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: relative;
+  width: 360px;
+  height: 260px;
+  background-color: #FFFFFF;
+  font-optical-sizing: none;
+}
+
+.quotesDoubleSingle {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+  color: #111111;
+}
+
+.scriptAlertXScriptStyle {
+  position: absolute;
+  left: 16px;
+  top: 60px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+  color: #111111;
+}
+
+.emojiUnicode {
+  position: absolute;
+  left: 16px;
+  top: 104px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  letter-spacing: 0.5px;
+  text-align: right;
+  white-space: nowrap;
+  color: #111111;
+}
+
+.lineOneLineTwoIndented {
+  position: absolute;
+  left: 16px;
+  top: 148px;
+  width: 320px;
+  height: 60px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: #111111;
+}
+
+.backslashDollarXBracesEnd {
+  position: absolute;
+  left: 16px;
+  top: 192px;
+  font-family: "Geist", sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+  color: #111111;
+}

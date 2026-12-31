@@ -1,0 +1,13 @@
+{
+  "name": "create-login-screen",
+  "description": "An empty phone screen: build a simple login form inside it.",
+  "fixture": "<Screen name=\"Login\" device=\"phone\"/>",
+  "scope": ["Login"],
+  "prompt": "Create a simple login screen: a title, email and password fields, and a primary 'Sign in' button. Keep 24px side margins.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "layerCount", "min": 5 },
+    { "check": "childrenInside", "layer": "Login" },
+    { "check": "finished" }
+  ]
+}

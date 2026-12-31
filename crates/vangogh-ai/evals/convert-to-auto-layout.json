@@ -1,0 +1,43 @@
+{
+  "name": "convert-to-auto-layout",
+  "description": "A hand-placed profile card (12 px gaps, 24 px padding): convert it to auto layout without moving anything.",
+  "fixture": "<Screen name=\"Profile\" device=\"phone\"><Frame name=\"Card\" x=16 y=96 w=361 h=157 fill=\"#FFFFFF\" radius=12 constraints=\"leftRight top\"><Text name=\"Name\" x=24 y=24 size=20 weight=600 fill=\"#1E1E1E\">Jane Doe</Text><Text name=\"Role\" x=24 y=60 size=14 fill=\"#5C6370\">Product designer</Text><Rect name=\"Follow\" x=24 y=89 w=313 h=44 fill=\"#1473E6\" radius=8 constraints=\"left top\"/></Frame></Screen>",
+  "scope": [
+    "Card"
+  ],
+  "skill": "convert-to-auto-layout",
+  "prompt": "Convert this card to auto layout.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "equals",
+      "layer": "Card",
+      "path": "autoLayout.mode",
+      "value": "vertical"
+    },
+    {
+      "check": "looksSame",
+      "layer": "Card"
+    },
+    {
+      "check": "evenSpacing",
+      "layer": "Card",
+      "gap": 12.0
+    },
+    {
+      "check": "equals",
+      "layer": "Follow",
+      "path": "layout.sizingH",
+      "value": "fill"
+    },
+    {
+      "check": "layerCount",
+      "max": 5
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

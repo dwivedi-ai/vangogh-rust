@@ -1,0 +1,27 @@
+{
+  "engine/vangogh_engine.wasm": {
+    "raw": 10458448,
+    "gzip": 3958405,
+    "brotli": 2894017
+  },
+  "engine/vangogh-engine.js": {
+    "raw": 106645,
+    "gzip": 27062,
+    "brotli": 24087
+  },
+  "layout/vangogh_layout_bg.wasm": {
+    "raw": 745120,
+    "gzip": 275630,
+    "brotli": 213564
+  },
+  "web/initial (entry + static imports)": {
+    "raw": 661656,
+    "gzip": 208583,
+    "brotli": 179262
+  },
+  "web/lazy (dynamic imports, workers)": {
+    "raw": 958384,
+    "gzip": 308150,
+    "brotli": 254635
+  }
+}

@@ -1,0 +1,159 @@
+/* Atelier export. Regenerate with pnpm --filter @vangogh/web theme:export. */
+:root, [data-theme~="dark"] {
+  --color-bg-canvas: #1E1E1E;
+  --color-bg-surface: #262626;
+  --color-bg-raised: #303030;
+  --color-bg-hover: #FFFFFF0F;
+  --color-bg-pressed: #FFFFFF1F;
+  --color-border-default: #484848;
+  --color-border-strong: #666D89;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #BDBDBD;
+  --color-text-disabled: #999999;
+  --color-text-on-primary: #101010;
+  --color-action-primary: #F2C230;
+  --color-action-primary-hover: #F5CE52;
+  --color-action-primary-pressed: #D9AB1F;
+  --color-state-focus: #8DB4FF;
+  --color-state-focus-subtle: #FFFFFF1F;
+  --color-state-ai: #B599FF;
+  --color-state-ai-subtle: #A57BFF29;
+  --color-state-scope: #3CC8D8;
+  --color-state-review: #F08A3C;
+  --color-state-review-subtle: #F08A3C29;
+  --color-state-success: #46C285;
+  --color-state-success-subtle: #3FBF7F29;
+  --color-state-danger: #FF7070;
+  --color-state-danger-subtle: #E5484D29;
+  --color-state-component: #E866C9;
+  --color-bg-secondary-pressed: #585858;
+}
+
+[data-theme~="dark-high-contrast"] {
+  --color-bg-canvas: #000000;
+  --color-bg-surface: #000000;
+  --color-bg-raised: #0B0B0F;
+  --color-bg-hover: #FFFFFF26;
+  --color-bg-pressed: #FFFFFF40;
+  --color-border-default: #8A8D9C;
+  --color-border-strong: #FFFFFF;
+  --color-text-primary: #F7F3EA;
+  --color-text-secondary: #E6E7EC;
+  --color-text-disabled: #8A8D9C;
+  --color-text-on-primary: #000000;
+  --color-action-primary: #F2C230;
+  --color-action-primary-hover: #F5CE52;
+  --color-action-primary-pressed: #D9AB1F;
+  --color-state-focus: #7FA2FF;
+  --color-state-focus-subtle: #7FA2FF40;
+  --color-state-ai: #C4A8FF;
+  --color-state-ai-subtle: #C4A8FF40;
+  --color-state-scope: #5FE3F2;
+  --color-state-review: #FFAA66;
+  --color-state-review-subtle: #FFD85940;
+  --color-state-success: #5FE09C;
+  --color-state-success-subtle: #5FE09C40;
+  --color-state-danger: #FF7A77;
+  --color-state-danger-subtle: #FF7A7740;
+  --color-state-component: #FF8FE0;
+  --color-bg-secondary-pressed: #FFFFFF;
+}
+
+[data-theme~="light"] {
+  --color-bg-canvas: #F7F5F0;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-raised: #F1EEE7;
+  --color-bg-hover: #0E1A3D0D;
+  --color-bg-pressed: #0E1A3D17;
+  --color-border-default: #E4DFD4;
+  --color-border-strong: #898479;
+  --color-text-primary: #0E1A3D;
+  --color-text-secondary: #4A4A55;
+  --color-text-disabled: #696973;
+  --color-text-on-primary: #FFFFFF;
+  --color-action-primary: #2A4BA0;
+  --color-action-primary-hover: #233F8A;
+  --color-action-primary-pressed: #1C3372;
+  --color-state-focus: #2F5BD3;
+  --color-state-focus-subtle: #2F5BD31F;
+  --color-state-ai: #6A3FD4;
+  --color-state-ai-subtle: #6A3FD41A;
+  --color-state-scope: #0B7F8C;
+  --color-state-review: #B0520C;
+  --color-state-review-subtle: #F08A3C26;
+  --color-state-success: #1D7F4E;
+  --color-state-success-subtle: #1D7F4E1F;
+  --color-state-danger: #C42F2E;
+  --color-state-danger-subtle: #C42F2E1A;
+  --color-state-component: #B0308F;
+  --color-bg-secondary-pressed: #898479;
+}
+
+:root, [data-theme~="default"] {
+  --size-control: 32;
+  --size-row: 32;
+  --size-icon: 16;
+  --size-radius: 6;
+  --space-inline: 8;
+  --space-inset: 12;
+  --space-stack: 12;
+  --space-panel: 16;
+  --text-ui: 0.8125rem;
+  --text-label: 0.75rem;
+}
+
+[data-theme~="compact"] {
+  --size-control: 24;
+  --size-row: 24;
+  --size-icon: 14;
+  --size-radius: 4;
+  --space-inline: 4;
+  --space-inset: 8;
+  --space-stack: 8;
+  --space-panel: 8;
+  --text-ui: 0.75rem;
+  --text-label: 0.625rem;
+}
+
+:root {
+  --geist-display-font-family: "Geist";
+  --geist-display-font-size: 3rem;
+  --geist-display-font-weight: 700;
+  --geist-display-letter-spacing: -0.09rem;
+  --geist-display-line-height: 1.2;
+  --geist-title-font-family: "Geist";
+  --geist-title-font-size: 1.5rem;
+  --geist-title-font-weight: 700;
+  --geist-title-letter-spacing: -0.015rem;
+  --geist-title-line-height: 1.2;
+  --geist-heading-font-family: "Geist";
+  --geist-heading-font-size: 1rem;
+  --geist-heading-font-weight: 600;
+  --geist-heading-letter-spacing: 0rem;
+  --geist-heading-line-height: 1.2;
+  --geist-body-font-family: "Geist";
+  --geist-body-font-size: 1rem;
+  --geist-body-font-weight: 400;
+  --geist-body-letter-spacing: 0rem;
+  --geist-body-line-height: 1.5;
+  --geist-interface-font-family: "Geist";
+  --geist-interface-font-size: var(--text-ui);
+  --geist-interface-font-weight: 500;
+  --geist-interface-letter-spacing: 0rem;
+  --geist-interface-line-height: 1.2;
+  --geist-label-font-family: "Geist";
+  --geist-label-font-size: var(--text-label);
+  --geist-label-font-weight: 500;
+  --geist-label-letter-spacing: 0.12rem;
+  --geist-label-line-height: 1.2;
+  --geist-section-font-family: "Geist";
+  --geist-section-font-size: 2rem;
+  --geist-section-font-weight: 700;
+  --geist-section-letter-spacing: -0.04rem;
+  --geist-section-line-height: 1.2;
+  --geist-chapter-font-family: "Geist";
+  --geist-chapter-font-size: 4.5rem;
+  --geist-chapter-font-weight: 700;
+  --geist-chapter-letter-spacing: -0.135rem;
+  --geist-chapter-line-height: 1.2;
+}

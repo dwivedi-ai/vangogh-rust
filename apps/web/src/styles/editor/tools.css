@@ -1,0 +1,56 @@
+/* F6 moves focus into the dock. Overflow remains keyboard scrollable for custom sets. */
+.toolbar {
+  /* Floats over the canvas (Q-04 §7, E-01b): the canvas runs to the footer under it. Centred by
+     its insets and auto margins, never a transform, so its entrance can't slide sideways. */
+  position: absolute; inset-inline: 0; bottom: calc(var(--ui-editor-footer) + var(--ui-panel-gap)); margin: 0 auto;
+  z-index: var(--ui-z-20);
+  display: flex; align-items: center; gap: var(--ui-space-4);
+  padding: calc(var(--ui-inline) - var(--ui-line));
+  width: max-content; max-width: calc(100% - var(--ui-panel-gap)); overflow: auto; scrollbar-width: none;
+  background: var(--ui-panel); border: var(--ui-line) solid var(--ui-float-edge); /* floating: depth, never a ring */
+  /* Concentric with the selected tool in both densities: inner radius + inset. */
+  border-radius: calc(var(--ui-radius-toolbar) + var(--ui-inline)); box-shadow: var(--ui-shadow-float);
+}
+.toolbar > * { flex: none; }
+.tb-btn,.tb-chev { display: grid; align-content: center; justify-items: center; color: var(--ui-text); height: var(--ui-size-56); border-radius: var(--ui-radius-toolbar); gap: var(--ui-space-4); }
+.tb-btn { min-width: var(--ui-size-64); padding-inline: var(--ui-inline); }
+.tb-btn svg { width: var(--ui-icon-tool); height: var(--ui-icon-tool); --ui-icon-weight: var(--ui-icon-stroke-tool); }
+.tb-btn:hover,.tb-btn[data-state="open"],.tb-chev:hover,.tb-chev[data-state="open"] { background: var(--ui-hover); }
+.tb-btn:active { background: var(--ui-pressed); }
+/* DS-07 §2: the active tool is solid selection blue, and the target that carries it (a tile, or a
+   split tool's whole group) owns the foreground of everything inside it: label, icon, companion. */
+.toolbar .tb-btn[data-active],
+.toolbar .tb-split:has(.tb-btn[data-active]) { background: var(--ui-selection-fill); color: var(--ui-on-accent); }
+/* Atelier 419:1: a split tool is one 64 px tile. The chevron sits beside the icon and the label
+   centres under both, so split and single tools share a width (the dock measures 656 × 72). */
+.tb-split { position: relative; display: flex; border-radius: var(--ui-radius-toolbar); align-items: center; }
+.tb-split .tb-btn svg { translate: calc(-1 * var(--ui-space-6)) 0; }
+.tb-chev { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: var(--ui-size-24); height: var(--ui-size-36); padding-block-start: var(--ui-space-2); color: inherit; border-radius: 0 var(--ui-radius-toolbar) 0 var(--ui-radius-control); }
+.tb-chev svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+/* An active split tool is one surface: neither half paints its own hover, press or open fill over it. */
+.toolbar .tb-split:has(.tb-btn[data-active]) :is(.tb-btn, .tb-chev) { background: transparent; color: inherit; }
+.toolbar :is(.tb-btn[data-active], .tb-split:has(.tb-btn[data-active])) :is(.tb-label, svg, .pixel-companion) { color: inherit; opacity: 1; }
+/* AI identity belongs to resting controls only: hover, press, open and active use the shared pairs.
+   Ask AI is an action, not a mode, so it keeps a quiet violet surface at rest. */
+.tb-btn[data-accent="ai"] { min-width: var(--ui-size-72); }
+.toolbar .tb-btn:is([data-accent="ai"], [data-group="ai"]):not([data-active], :hover, :active, [data-state="open"]) { color: var(--ui-ai-text); }
+.toolbar .tb-btn[data-accent="ai"]:not([data-active], :hover, :active, [data-state="open"]) { background: var(--ui-ai-subtle); }
+/* The hairline takes no room of its own: the tools either side stay one 8 px step apart (4 + 4). */
+.tb-sep { width: var(--ui-line); height: var(--ui-control); margin-inline: calc(var(--ui-line) / -2); background: var(--ui-border); }
+
+/* Compact docks (Toolbar.tsx CompactToolbar, Atelier E-01b). Targets keep their size; the dock
+   keeps fewer tools. Touch: 44 px targets in a 60 px dock, 12 px above the footer. Minimal: 36 px
+   targets in a 52 px dock while a drawer covers the canvas. */
+.toolbar[data-tier] { gap: var(--ui-space-4); padding: calc(var(--ui-inline) - var(--ui-line)); }
+.toolbar[data-tier] .tb-btn { min-width: 0; padding: 0; display: grid; place-items: center; align-content: center; }
+.toolbar[data-tier="touch"] { bottom: calc(var(--ui-editor-footer) + var(--ui-inset)); border-radius: calc(var(--ui-radius-toolbar) + var(--ui-inline)); }
+.toolbar[data-tier="touch"] .tb-btn { width: var(--ui-size-44); height: var(--ui-size-44); border-radius: var(--ui-radius-toolbar); }
+.toolbar[data-tier="touch"] .tb-btn svg { width: var(--ui-size-18); height: var(--ui-size-18); --ui-icon-weight: var(--ui-icon-stroke); }
+.toolbar[data-tier="minimal"] { border-radius: calc(var(--ui-size-10) + var(--ui-inline)); }
+.toolbar[data-tier="minimal"] .tb-btn { width: var(--ui-size-36); height: var(--ui-size-36); border-radius: var(--ui-size-10); }
+.toolbar[data-tier] .tb-btn[data-accent="ai"] { min-width: 0; }
+.tb-more { min-width: var(--ui-size-248); }
+/* With Layers over the canvas, the dock centres in the exposed part (the camera never moves). */
+@media (min-width: --editor-small) {
+  .editor[data-drawer="left"] .toolbar[data-tier="minimal"] { translate: calc(var(--left) / 2) 0; }
+}

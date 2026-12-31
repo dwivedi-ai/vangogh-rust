@@ -1,0 +1,64 @@
+{
+  "name": "generate-states",
+  "description": "Skill generate-states: hover, pressed and disabled copies of a button, same size, next to it; the original stays as it is.",
+  "fixture": "<Screen name=\"Login\" device=\"phone\"><Frame name=\"Sign in\" x=24 y=700 w=160 h=48 radius=12 fill=\"#1473E6\"><Text name=\"Sign in label\" x=50 y=14 size=16 weight=600 fill=\"#FFFFFF\">Sign in</Text></Frame></Screen>",
+  "scope": [
+    "Sign in"
+  ],
+  "skill": "generate-states",
+  "prompt": "",
+  "checks": [
+    {
+      "check": "matches",
+      "layer": "Sign in / Hover",
+      "like": "Sign in",
+      "path": "size"
+    },
+    {
+      "check": "matches",
+      "layer": "Sign in / Pressed",
+      "like": "Sign in",
+      "path": "size"
+    },
+    {
+      "check": "matches",
+      "layer": "Sign in / Disabled",
+      "like": "Sign in",
+      "path": "size"
+    },
+    {
+      "check": "matches",
+      "layer": "Sign in / Hover",
+      "like": "Sign in",
+      "path": "fills",
+      "differ": true
+    },
+    {
+      "check": "matches",
+      "layer": "Sign in / Pressed",
+      "like": "Sign in / Hover",
+      "path": "fills",
+      "differ": true
+    },
+    {
+      "check": "range",
+      "layer": "Sign in / Disabled",
+      "path": "opacity",
+      "min": 0.3,
+      "max": 0.7
+    },
+    {
+      "check": "unchanged",
+      "layer": "Sign in",
+      "path": "fills"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Sign in",
+      "path": "transform"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "1:1",
+    "kind": "box",
+    "name": "Edge cases",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 360.0,
+        "height": 260.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "fixed"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "raw",
+            "value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "shape": "rectangle",
+    "notes": [
+      {
+        "code": "absoluteLayout",
+        "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+      }
+    ],
+    "children": [
+      {
+        "source": "1:2",
+        "kind": "text",
+        "name": "Quotes \"double\" & 'single'",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 16.0,
+            "width": 320.0,
+            "height": 20.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 14.0
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "semantics": {
+          "label": "A \"quoted\" label & more"
+        },
+        "text": {
+          "content": "Quotes \"double\" & 'single'"
+        },
+        "children": []
+      },
+      {
+        "source": "1:3",
+        "kind": "text",
+        "name": "<script>alert('x')</script> & </style>",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 60.0,
+            "width": 320.0,
+            "height": 20.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 14.0
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "<script>alert('x')</script> & </style>"
+        },
+        "children": []
+      },
+      {
+        "source": "1:4",
+        "kind": "text",
+        "name": "Emoji 🚀✨ — ünïcödé ✓",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 104.0,
+            "width": 320.0,
+            "height": 20.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 14.0
+            },
+            "letterSpacing": {
+              "type": "raw",
+              "value": 0.5
+            },
+            "align": "right",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Emoji 🚀✨ — ünïcödé ✓"
+        },
+        "children": []
+      },
+      {
+        "source": "1:5",
+        "kind": "text",
+        "name": "Line one\nLine two\n  indented",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 148.0,
+            "width": 320.0,
+            "height": 60.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 14.0
+            },
+            "lineHeight": {
+              "type": "raw",
+              "value": 20.0
+            },
+            "align": "left",
+            "resize": "fixed"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Line one\nLine two\n  indented"
+        },
+        "children": []
+      },
+      {
+        "source": "1:6",
+        "kind": "text",
+        "name": "Backslash \\ $dollar ${x} {braces} */ -- end",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 192.0,
+            "width": 320.0,
+            "height": 20.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 14.0
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Backslash \\ $dollar ${x} {braces} */ -- end"
+        },
+        "children": []
+      }
+    ]
+  }
+}

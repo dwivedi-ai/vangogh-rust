@@ -1,0 +1,94 @@
+/* ---------- Canvas ---------- */
+.canvas { position: relative; flex: 1; overflow: hidden; background: var(--ui-canvas); touch-action: none; user-select: none; outline: none; }
+/* Rich text as HTML (the in-place editor, `richTextHtml.ts`). */
+.rich-text { font-kerning: normal; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; }
+.canvas__overlay { position: absolute; inset: 0; pointer-events: none; }
+.canvas__overlay [data-overlay] { pointer-events: auto; }
+.canvas__empty, .canvas__loading { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: var(--ui-space-6); color: var(--ui-text); pointer-events: none; }
+.canvas__empty kbd { font: inherit; font-weight: var(--ui-weight-semibold); padding: 0 var(--ui-space-5); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-size-4); background: var(--ui-header); color: var(--ui-text); }
+.canvas[data-dragging] .screen-header, .canvas[data-dragging] .ve { pointer-events: none; }
+
+.cv-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cv-outline { fill: none; vector-effect: non-scaling-stroke; }
+.cv-outline[data-kind="selection"] { stroke: var(--ui-focus-color); stroke-width: 1.5; }
+.cv-outline[data-kind="group"] { stroke: var(--ui-focus-color); stroke-width: 1; }
+.cv-outline[data-kind="hover"] { stroke: var(--ui-focus-color); stroke-width: 1.5; }
+.cv-handles [data-handle] { pointer-events: all; }
+.cv-hit { fill: transparent; }
+/* The squares only show the corners: the grab zones (doc/handleZones.ts) decide what a press resizes,
+   so on a tiny selection the squares (bigger than it) never cover its body (UF2.10). */
+/* Handles paint after every outline (SelectionOverlay draws them last), so the selection stroke never
+   crosses their white interiors at any zoom (E-02 §5). */
+.cv-handle { fill: var(--ui-white); stroke: var(--ui-focus-color); stroke-width: 1.5; pointer-events: none; }
+[data-handle]:hover .cv-handle { fill: color-mix(in srgb, var(--ui-focus-color) 12%, var(--ui-white)); }
+.cv-marquee { fill: color-mix(in srgb, var(--ui-focus-color) 10%, transparent); stroke: var(--ui-focus-color); stroke-width: 1; }
+.cv-create { fill: color-mix(in srgb, var(--ui-focus-color) 8%, transparent); stroke: var(--ui-focus-color); stroke-width: 1.5; }
+.cv-size {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  background: var(--ui-focus-color); color: var(--ui-on-accent); font-size: var(--ui-size-10); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); padding: 0 var(--ui-space-5); border-radius: var(--ui-size-3);
+}
+.cv-badge {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; max-width: var(--ui-size-280); overflow: hidden; text-overflow: ellipsis;
+  display: inline-flex; align-items: center; gap: var(--ui-space-6);
+  background: var(--ui-focus-color); color: var(--ui-on-accent); font-size: var(--ui-size-11); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-18); padding: 0 var(--ui-space-6); border-radius: var(--ui-size-4);
+}
+.cv-badge__kind { opacity: var(--ui-opacity-0-75); font-weight: var(--ui-weight-normal); }
+.cv-anchor { position: absolute; left: 0; top: 0; pointer-events: none !important; }
+.cv-text-editor {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; outline-style: solid; outline-color: var(--ui-focus-color); outline-offset: var(--ui-line);
+  caret-color: var(--ui-focus-color); cursor: text; user-select: text; background: transparent;
+}
+.cv-text-editor::selection, .cv-text-editor ::selection { background: var(--ui-text-selection); }
+/* The text selection stays visible while the Type panel has focus (CSS custom highlight). */
+::highlight(vangogh-text-selection) { background-color: color-mix(in srgb, var(--ui-focus-color) 28%, transparent); }
+
+/* Screen headers (ScreenHeader.tsx, Atelier 419:1): device icon and full name first, a quiet device
+   disclosure, then indicators only when relevant. Selection uses the selection role, never the primary. */
+.screen-header { position: absolute; left: 0; top: 0; height: var(--ui-size-24); display: flex; align-items: center; gap: var(--ui-space-2); font-size: var(--ui-fs-label); color: var(--ui-text-muted); min-width: 0; }
+.screen-header__name { display: flex; align-items: center; gap: var(--ui-space-4); flex: 0 1 auto; min-width: 0; text-align: left; height: var(--ui-size-24); padding: 0 var(--ui-space-2); border-radius: var(--ui-size-4); cursor: default; }
+.screen-header:not([data-plain]) .screen-header__name { color: var(--ui-text); font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); }
+.screen-header__name:hover { color: var(--ui-text); }
+/* DS-07 row 66: a selected screen's name is selection ink (readable on any canvas); its icon follows it. */
+.screen-header[data-selected] .screen-header__name, .screen-header[data-selected] .screen-header__name:hover { color: var(--ui-selection-text); font-weight: var(--ui-weight-semibold); }
+.screen-header__icon { display: grid; place-items: center; flex: none; color: var(--ui-text-muted); }
+.screen-header__icon svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.screen-header[data-selected] .screen-header__icon { color: inherit; }
+.screen-header__rename { height: var(--ui-size-24); font-size: var(--ui-fs-label); flex: 1; }
+/* Glyphs stay small; each target is 24 × 24. */
+.screen-header__device, .screen-header__more { display: grid; place-items: center; width: var(--ui-size-24); height: var(--ui-size-24); border-radius: var(--ui-size-4); color: var(--ui-text-muted); flex: none; }
+.screen-header__device svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.screen-header__more svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.screen-header__device:hover, .screen-header__device[data-state="open"], .screen-header__more:hover, .screen-header__more[data-state="open"] { background: var(--ui-hover); color: var(--ui-text); }
+.screen-header__pending { width: var(--ui-size-6); height: var(--ui-size-6); border-radius: var(--ui-radius-pill); background: var(--ui-review); flex: none; margin-inline: var(--ui-space-2); }
+.screen-header__spacer { flex: 1; min-width: 0; align-self: stretch; }
+/* With nothing after it (plain frames, narrow headers), the name fills the bar so all of it selects. */
+.screen-header__name:last-child { flex: 1; }
+/* Metadata gives way before the name truncates: it shrinks (and clips) long before the name does. */
+.screen-header__comments { display: inline-flex; align-items: center; gap: var(--ui-space-4); flex: 0 1000 auto; min-width: 0; overflow: hidden; padding-inline: var(--ui-space-4); font-variant-numeric: tabular-nums; }
+.screen-header__comments svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.device-menu { min-width: var(--ui-size-248); }
+
+.el-popover { width: var(--ui-size-248); }
+.el-popover__head { padding: var(--ui-space-6) var(--ui-space-8) var(--ui-space-8); margin-bottom: var(--ui-space-4); border-bottom: var(--ui-line) solid var(--ui-border); }
+.el-popover__title { font-weight: var(--ui-weight-semibold); display: flex; gap: var(--ui-space-6); align-items: center; }
+.el-popover__sub { color: var(--ui-text-muted); font-size: var(--ui-fs-label); margin-top: var(--ui-space-2); }
+
+.ve { position: absolute; left: 0; top: 0; width: var(--ui-size-320); background: var(--ui-panel); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-size-10); box-shadow: var(--ui-shadow-pop); padding: var(--ui-space-8); display: flex; flex-direction: column; gap: var(--ui-space-8); animation: bui-pop-in var(--ui-dur) var(--ui-ease); }
+.ve__row { display: flex; align-items: center; gap: var(--ui-space-8); }
+.ve__label { width: var(--ui-size-36); color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.ve__swatches { display: flex; gap: var(--ui-space-6); }
+.ve__swatch { width: var(--ui-size-20); height: var(--ui-size-20); border-radius: var(--ui-size-5); border: var(--ui-line) solid var(--ui-text-alpha-18); }
+.ve__swatch[aria-checked="true"] { box-shadow: 0 0 0 var(--ui-size-2) var(--ui-panel), 0 0 0 var(--ui-size-3-5) var(--ui-focus-color); }
+.ve__swatch:hover { transform: scale(1.08); }
+.ve__nums { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.ve__nums[data-text] { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr) var(--ui-size-28); grid-auto-flow: row; }
+.ve__align { display: flex; align-items: center; gap: var(--ui-space-2); flex: 1; min-width: 0; }
+.ve__align .seg { margin-right: var(--ui-space-6); }
+.ve__edit { width: var(--ui-size-28); height: var(--ui-control); display: grid; place-items: center; border-radius: var(--ui-size-4); color: var(--ui-text); background: var(--ui-header); border: var(--ui-line) solid var(--ui-border); }
+.ve__edit:hover { background: var(--ui-hover); }
+.ve__edit svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.ve__ai { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-30); padding: 0 var(--ui-space-8); border-radius: var(--ui-radius-control); background: var(--ui-scope-subtle); border: var(--ui-line) solid color-mix(in srgb, var(--ui-scope) 35%, transparent); }
+.ve__ai svg { width: var(--ui-size-14); height: var(--ui-size-14); color: var(--ui-scope); flex: none; }
+.ve__ai input { flex: 1; background: none; border: 0; outline: none; }
+.ve__ai input:focus-visible { box-shadow: none; }
+.ve__ai input::placeholder { color: color-mix(in srgb, var(--ui-scope) 75%, var(--ui-text-muted)); }

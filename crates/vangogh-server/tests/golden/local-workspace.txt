@@ -1,0 +1,63 @@
+## 1 edits in the op log
+Golden/
+Golden/.vangogh/
+Golden/.vangogh/blobs/
+Golden/.vangogh/blobs/9b26468d0058c2b50f909b808d190a0f19d7fe79036ee39c04f821b7297e6155 71 9b26468d0058c2b5
+Golden/.vangogh/history/
+Golden/.vangogh/history/<ULID>.jsonl 893 f6262f7d44a17492
+Golden/.vangogh/ids/
+Golden/.vangogh/ids/<ULID>.json 18 fc0a1c5edca6925e
+Golden/.vangogh/oplog/
+Golden/.vangogh/oplog/<ULID>.base 1113 1cb487617284a5d3
+Golden/.vangogh/oplog/<ULID>.log 3003 b91847cd7d35ba44
+Golden/Main.vangogh 1113 1cb487617284a5d3
+Golden/assets/
+Golden/vangogh.project.json 383 83e01a984dfb6e91
+## 2 snapshot
+Golden/
+Golden/.vangogh/
+Golden/.vangogh/blobs/
+Golden/.vangogh/blobs/9b26468d0058c2b50f909b808d190a0f19d7fe79036ee39c04f821b7297e6155 71 9b26468d0058c2b5
+Golden/.vangogh/history/
+Golden/.vangogh/history/<ULID>.jsonl 893 f6262f7d44a17492
+Golden/.vangogh/ids/
+Golden/.vangogh/ids/<ULID>.json 18 fc0a1c5edca6925e
+Golden/.vangogh/oplog/
+Golden/.vangogh/oplog/<ULID>.log 0 e3b0c44298fc1c14
+Golden/Main.vangogh 4202 b8c9aee79538be2f
+Golden/assets/
+Golden/vangogh.project.json 382 98634d053905b6bc
+## 3 recovered after a crash, edited
+Golden/
+Golden/.vangogh/
+Golden/.vangogh/blobs/
+Golden/.vangogh/blobs/9b26468d0058c2b50f909b808d190a0f19d7fe79036ee39c04f821b7297e6155 71 9b26468d0058c2b5
+Golden/.vangogh/history/
+Golden/.vangogh/history/<ULID>.jsonl 1195 78dda017973c04dc
+Golden/.vangogh/ids/
+Golden/.vangogh/ids/<ULID>.json 18 99aaf963bc0b6ae5
+Golden/.vangogh/oplog/
+Golden/.vangogh/oplog/<ULID>.base 4979 dfc5f310ad606f38
+Golden/.vangogh/oplog/<ULID>.log 551 b8526e954d8bc7a4
+Golden/Main.vangogh 4979 dfc5f310ad606f38
+Golden/assets/
+Golden/vangogh.project.json 382 98634d053905b6bc
+## 4 renamed, duplicated, trashed, flushed
+Golden/
+Golden/.vangogh/
+Golden/.vangogh/blobs/
+Golden/.vangogh/blobs/9b26468d0058c2b50f909b808d190a0f19d7fe79036ee39c04f821b7297e6155 71 9b26468d0058c2b5
+Golden/.vangogh/history/
+Golden/.vangogh/history/<ULID>.jsonl 1195 78dda017973c04dc
+Golden/.vangogh/ids/
+Golden/.vangogh/ids/<ULID>.json 18 99aaf963bc0b6ae5
+Golden/.vangogh/oplog/
+Golden/.vangogh/oplog/<ULID>.log 0 e3b0c44298fc1c14
+Golden/.vangogh/trash/
+Golden/.vangogh/trash/<ULID> Renamed copy.vangogh 5757 65995c6f37f2a9cc
+Golden/.vangogh/trash/<ULID>.json 280 8c7858e1deac1da4
+Golden/.vangogh/versions.git/ (git, not compared)
+Golden/.vangogh/versions.lock 0 e3b0c44298fc1c14
+Golden/Renamed.vangogh 5757 65995c6f37f2a9cc
+Golden/assets/
+Golden/vangogh.project.json 388 3b7211c23ca99263

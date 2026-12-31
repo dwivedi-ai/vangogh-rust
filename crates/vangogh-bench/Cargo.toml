@@ -1,0 +1,21 @@
+[package]
+name = "vangogh-bench"
+description = "The docs/14 performance budgets as runnable scenarios over vanGogh's public APIs, with a --check gate for CI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+vangogh-commands.workspace = true
+vangogh-io.workspace = true
+vangogh-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+toml = "1"

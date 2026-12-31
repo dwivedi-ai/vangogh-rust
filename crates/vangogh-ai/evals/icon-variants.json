@@ -1,0 +1,15 @@
+{
+  "name": "icon-variants",
+  "description": "Draw matching variants of a simple vector icon next to it.",
+  "fixture": "<Frame name=\"Icons\" x=0 y=0 w=320 h=120 fill=\"#FFFFFF\"><Vector name=\"Heart\" x=24 y=36 d=\"M24 42 C24 42 4 30 4 16 C4 9 9 4 16 4 C20 4 23 6 24 9 C25 6 28 4 32 4 C39 4 44 9 44 16 C44 30 24 42 24 42 Z\" stroke=\"#1E1E1E\" strokeWeight=2 fill=\"none\"/></Frame>",
+  "scope": ["Icons"],
+  "skill": "icon-variants",
+  "prompt": "Add a filled variant and a bold variant of the heart icon beside it, same size.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "countKind", "kind": "vector", "within": "Icons", "min": 3 },
+    { "check": "childrenInside", "layer": "Icons" },
+    { "check": "unchanged", "layer": "Heart", "path": "vector" },
+    { "check": "finished" }
+  ]
+}

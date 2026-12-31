@@ -1,0 +1,5 @@
+<!-- Icon/toggle-on · I-01 master 781:30 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8.5 5.5L15.5 5.5C19.833 5.5 22 7.667 22 12C22 16.333 19.833 18.5 15.5 18.5L8.5 18.5C4.167 18.5 2 16.333 2 12C2 7.667 4.167 5.5 8.5 5.5Z"/>
+  <path d="M12.5 12C12.5 10.343 13.843 9 15.5 9C17.157 9 18.5 10.343 18.5 12C18.5 13.657 17.157 15 15.5 15C13.843 15 12.5 13.657 12.5 12Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+</svg>

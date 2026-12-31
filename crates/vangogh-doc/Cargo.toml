@@ -1,0 +1,29 @@
+[package]
+name = "vangogh-doc"
+description = "vanGogh document store: operations, transactions, undo/redo, drafts, validation and queries."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-layout.workspace = true
+vangogh-tokens.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+schemars.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "doc"
+harness = false

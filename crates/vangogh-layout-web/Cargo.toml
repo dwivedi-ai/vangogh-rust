@@ -1,0 +1,25 @@
+[package]
+name = "vangogh-layout-web"
+description = "The document's auto layout pass (vangogh_doc::layout) for the browser: live re-layout previews during drags and scrubs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vangogh-doc.workspace = true
+vangogh-schema.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "0.2"
+
+# ulid (through vangogh-doc) needs randomness; in the browser it comes from crypto.getRandomValues.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz"]

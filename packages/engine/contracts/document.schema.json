@@ -1,0 +1,3506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document",
+  "description": "A design file's content: a flat, normalized map of nodes. Tree structure is expressed only\nby each node's `parent` + `index`.",
+  "type": "object",
+  "properties": {
+    "derived": {
+      "description": "The rules (`vangogh_doc::DERIVE_RULES`) its derived geometry — auto layout, group boxes,\ntext sizes — is up to date with. Loading normalizes documents without it or with older\nrules and skips the ones already current (the full layout pass is most of a load).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0
+    },
+    "format": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[0-9]+:[0-9]+$": {
+          "$ref": "#/$defs/Node"
+        }
+      }
+    }
+  },
+  "required": [
+    "format",
+    "nodes"
+  ],
+  "$defs": {
+    "Affine": {
+      "description": "2D affine transform in SVG/Canvas order: `[a c e; b d f; 0 0 1]`.",
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number",
+          "format": "double"
+        },
+        "b": {
+          "type": "number",
+          "format": "double"
+        },
+        "c": {
+          "type": "number",
+          "format": "double"
+        },
+        "d": {
+          "type": "number",
+          "format": "double"
+        },
+        "e": {
+          "type": "number",
+          "format": "double"
+        },
+        "f": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    "AliasType": {
+      "description": "Tag of an alias value (Figma's `\"VARIABLE_ALIAS\"`).",
+      "type": "string",
+      "enum": [
+        "variableAlias"
+      ]
+    },
+    "ArcData": {
+      "description": "An ellipse's arc (Figma's arc handles): a pie or a ring. Angles in radians from the +x axis,\nclockwise (y points down); `inner_radius` is the hole's share of the radius (0 = solid).",
+      "type": "object",
+      "properties": {
+        "endingAngle": {
+          "type": "number",
+          "format": "double",
+          "default": 6.283185307179586
+        },
+        "innerRadius": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "startingAngle": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      }
+    },
+    "AutoLayout": {
+      "description": "Auto layout of a frame (Figma's auto layout).",
+      "type": "object",
+      "properties": {
+        "crossAlign": {
+          "$ref": "#/$defs/CrossAlign",
+          "default": "start"
+        },
+        "crossGap": {
+          "description": "Space between wrapped lines, px.",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "gap": {
+          "description": "Space between children, px (negative overlaps them). Ignored while `mainAlign` is\n`spaceBetween` (except as the minimum when wrapping).",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "grid": {
+          "description": "Tracks for the grid mode.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GridTracks"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mainAlign": {
+          "$ref": "#/$defs/MainAlign",
+          "default": "start"
+        },
+        "mode": {
+          "$ref": "#/$defs/LayoutMode"
+        },
+        "padding": {
+          "$ref": "#/$defs/Padding",
+          "default": {
+            "bottom": 0.0,
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0
+          }
+        },
+        "reverseZ": {
+          "description": "Canvas stacking: the first child is drawn on top (Figma's \"First on top\").",
+          "type": "boolean",
+          "default": false
+        },
+        "strokesInLayout": {
+          "description": "Strokes take up space: the frame's (inside) stroke insets its content, children's strokes\npush their neighbours. Off = strokes are paint only.",
+          "type": "boolean",
+          "default": false
+        },
+        "wrap": {
+          "description": "Children flow onto new lines when they don't fit (horizontal and vertical only).",
+          "type": "boolean",
+          "default": false
+        },
+        "wrapAlign": {
+          "description": "Alignment of wrapped lines inside the frame.",
+          "$ref": "#/$defs/MainAlign",
+          "default": "start"
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "BlendMode": {
+      "description": "How a layer's pixels combine with what is under it (Figma's layer blend modes).",
+      "type": "string",
+      "enum": [
+        "normal",
+        "darken",
+        "multiply",
+        "colorBurn",
+        "lighten",
+        "screen",
+        "colorDodge",
+        "overlay",
+        "softLight",
+        "hardLight",
+        "difference",
+        "exclusion",
+        "hue",
+        "saturation",
+        "color",
+        "luminosity"
+      ]
+    },
+    "BooleanData": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/BooleanOperation"
+        }
+      },
+      "required": [
+        "op"
+      ]
+    },
+    "BooleanOperation": {
+      "description": "How a boolean group combines its children (Figma's four operations).",
+      "oneOf": [
+        {
+          "description": "Everything any child covers.",
+          "type": "string",
+          "const": "union"
+        },
+        {
+          "description": "The bottom child minus all the others.",
+          "type": "string",
+          "const": "subtract"
+        },
+        {
+          "description": "Only where every child overlaps.",
+          "type": "string",
+          "const": "intersect"
+        },
+        {
+          "description": "Where an odd number of children overlap.",
+          "type": "string",
+          "const": "exclude"
+        }
+      ]
+    },
+    "CodeSyntax": {
+      "description": "A variable's name in code per platform (Figma's `codeSyntax`: WEB, ANDROID, iOS).",
+      "type": "object",
+      "properties": {
+        "android": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ios": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "web": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "CollectionData": {
+      "description": "A variable collection (on `VariableCollection` nodes; its variables are the node's children).",
+      "type": "object",
+      "properties": {
+        "defaultModeId": {
+          "description": "One of `modes`: what layers without an explicit mode for this collection use.",
+          "$ref": "#/$defs/NodeId"
+        },
+        "hiddenFromPublishing": {
+          "type": "boolean"
+        },
+        "modes": {
+          "description": "At least one; the order is the order of the mode columns.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VariableMode"
+          }
+        }
+      },
+      "required": [
+        "modes",
+        "defaultModeId"
+      ]
+    },
+    "Color": {
+      "description": "sRGB-encoded color, components in `0..=1` (what designers see in a hex value).",
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "b": {
+          "type": "number",
+          "format": "float"
+        },
+        "g": {
+          "type": "number",
+          "format": "float"
+        },
+        "r": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "required": [
+        "r",
+        "g",
+        "b"
+      ]
+    },
+    "ColorProfile": {
+      "description": "The colour space a document's colours are in (P3.8b, Figma's File ▸ Colour profile). Values\nstay as they are when it changes (Figma's \"assign\"): the same numbers show more saturated in\nDisplay P3. Images are converted into it.",
+      "type": "string",
+      "enum": [
+        "srgb",
+        "displayP3"
+      ]
+    },
+    "ColorStop": {
+      "description": "One color stop of a gradient; `position` runs 0–1 along it.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "position": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "required": [
+        "position",
+        "color"
+      ]
+    },
+    "ComponentData": {
+      "description": "A main component or a component set (on `Component` and `ComponentSet` nodes).",
+      "type": "object",
+      "properties": {
+        "componentPropertyDefinitions": {
+          "description": "The properties instances can set, by key. On a set (variants included) or on a component\noutside a set; a variant has none of its own.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ComponentPropertyDefinition"
+          }
+        },
+        "description": {
+          "description": "What it is and when to use it (shown in the assets panel and given to the AI).",
+          "type": "string"
+        },
+        "documentationLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DocumentationLink"
+          }
+        },
+        "hiddenFromPublishing": {
+          "description": "Figma's Hide when publishing (a main or set): usable in this file, not offered by its\nlibrary.",
+          "type": "boolean"
+        },
+        "propertyOrder": {
+          "description": "The panel order of the non-variant properties, by id (the part of the key after `#`):\nlisted ones first, the rest after them in creation order; ids no property has are skipped.\nVariant properties come first, in the order the variants' names give.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ComponentPropertyDefinition": {
+      "description": "A property a component (or set) declares (Figma's `ComponentPropertyDefinition`).",
+      "type": "object",
+      "properties": {
+        "defaultValue": {
+          "description": "The value instances start with; slots have none.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComponentPropertyValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preferredValues": {
+          "description": "Instance-swap and slot properties: the components offered first.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PreferredValue"
+          }
+        },
+        "slotSettings": {
+          "description": "Slot properties: limits and defaults. (Figma's REST API has no slots yet; a REST export\nleaves slot properties out.)",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlotSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "$ref": "#/$defs/ComponentPropertyType"
+        },
+        "variantOptions": {
+          "description": "Variant properties: the values, in order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "ComponentPropertyReferences": {
+      "description": "Which component properties a layer of a main component is wired to (Figma's\n`componentPropertyReferences`), by property key.",
+      "type": "object",
+      "properties": {
+        "characters": {
+          "description": "A text property giving this text layer's characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mainComponent": {
+          "description": "An instance-swap property choosing this nested instance's component.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slot": {
+          "description": "A slot property: in instances, this frame holds the instance's own layers.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible": {
+          "description": "A boolean property showing or hiding this layer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ComponentPropertyType": {
+      "description": "The type of a component property (Figma's `ComponentPropertyType`, plus vanGogh's `slot`).",
+      "oneOf": [
+        {
+          "description": "Shows or hides a layer (`componentPropertyReferences.visible`).",
+          "type": "string",
+          "const": "boolean"
+        },
+        {
+          "description": "The characters of a text layer (`componentPropertyReferences.characters`).",
+          "type": "string",
+          "const": "text"
+        },
+        {
+          "description": "Which component a nested instance shows (`componentPropertyReferences.mainComponent`).",
+          "type": "string",
+          "const": "instanceSwap"
+        },
+        {
+          "description": "Which variant of the set (a variant property; its key is the bare name).",
+          "type": "string",
+          "const": "variant"
+        },
+        {
+          "description": "A frame whose content each instance fills itself (`componentPropertyReferences.slot`).",
+          "type": "string",
+          "const": "slot"
+        }
+      ]
+    },
+    "ComponentPropertyValue": {
+      "description": "A component property's value: a boolean (boolean), or a string — the text (text), the\ncomponent's id (instance swap) or the variant value (variant).",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Constraint": {
+      "description": "How a layer follows its parent frame when the frame is resized (per axis).",
+      "oneOf": [
+        {
+          "description": "Left (horizontal) or top (vertical): keeps its distance to that edge.",
+          "type": "string",
+          "const": "min"
+        },
+        {
+          "description": "Right or bottom: keeps its distance to that edge.",
+          "type": "string",
+          "const": "max"
+        },
+        {
+          "description": "Left & right or top & bottom: keeps both distances, so it stretches.",
+          "type": "string",
+          "const": "stretch"
+        },
+        {
+          "description": "Keeps its offset from the parent's center.",
+          "type": "string",
+          "const": "center"
+        },
+        {
+          "description": "Position and size scale with the parent.",
+          "type": "string",
+          "const": "scale"
+        }
+      ]
+    },
+    "Constraints": {
+      "description": "Constraints of a layer inside a frame without auto layout (or an absolute child).",
+      "type": "object",
+      "properties": {
+        "horizontal": {
+          "$ref": "#/$defs/Constraint",
+          "default": "min"
+        },
+        "vertical": {
+          "$ref": "#/$defs/Constraint",
+          "default": "min"
+        }
+      }
+    },
+    "CrossAlign": {
+      "description": "Alignment on the cross axis (CSS `align-items` / `align-self`).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ]
+        },
+        {
+          "description": "First text baselines line up (horizontal layouts; elsewhere it acts as start).",
+          "type": "string",
+          "const": "baseline"
+        }
+      ]
+    },
+    "DetachedFrom": {
+      "description": "Where a frame came from when it is a detached instance (vanGogh; Figma keeps no trace): the main\ncomponent the instance showed, and that main's library key when it came from a library (a\nkey holds across files, an id doesn't). Copies of the frame keep it; lint and the design\nchecks report the frame as detached while its layers are still that main's.",
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "componentKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "componentId"
+      ]
+    },
+    "Device": {
+      "description": "Device class of a screen (a top-level frame), shown in its screen header.",
+      "type": "string",
+      "enum": [
+        "desktop",
+        "tablet",
+        "phone",
+        "custom"
+      ]
+    },
+    "DocumentData": {
+      "description": "Document-wide settings, on the root node (`None` = the defaults).",
+      "type": "object",
+      "properties": {
+        "colorProfile": {
+          "$ref": "#/$defs/ColorProfile",
+          "default": "srgb"
+        },
+        "defaultFontFamily": {
+          "description": "Authoring default for future text. Existing layers store their own choices.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "libraries": {
+          "description": "The libraries enabled in this file (Figma's Libraries ▸ This file), in the order enabled.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EnabledLibrary"
+          }
+        }
+      }
+    },
+    "DocumentationLink": {
+      "description": "A link to documentation (Figma's `DocumentationLink`).",
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri"
+      ]
+    },
+    "Effect": {
+      "description": "A layer effect (Figma's Effects section). Shadows follow the layer's visible shape; blur\nradius is Figma's (≈ twice the Gaussian standard deviation).",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "blur": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "showShadowBehindNode": {
+              "description": "Figma's \"Show behind transparent areas\": the shadow also shows through the layer's\ntranslucent parts. Off (the default), the layer's shape cuts it out.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "spread": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "type": {
+              "type": "string",
+              "const": "dropShadow"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            },
+            "x": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "y": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            }
+          },
+          "required": [
+            "type",
+            "color"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "blur": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "spread": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "type": {
+              "type": "string",
+              "const": "innerShadow"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            },
+            "x": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "y": {
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            }
+          },
+          "required": [
+            "type",
+            "color"
+          ]
+        },
+        {
+          "description": "Blurs the layer itself.",
+          "type": "object",
+          "properties": {
+            "blur": {
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "layerBlur"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "type",
+            "blur"
+          ]
+        },
+        {
+          "description": "Blurs what is behind the layer (frosted glass), seen through its fill.",
+          "type": "object",
+          "properties": {
+            "blur": {
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "backgroundBlur"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "type",
+            "blur"
+          ]
+        }
+      ]
+    },
+    "EnabledLibrary": {
+      "description": "A library enabled in a file: the publishing file, and its name when it was enabled.",
+      "type": "object",
+      "properties": {
+        "fileKey": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileKey",
+        "name"
+      ]
+    },
+    "ExportFormat": {
+      "description": "File format of an export setting.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "png",
+            "jpg",
+            "svg"
+          ]
+        },
+        {
+          "description": "Vector PDF (drawn by the local server's Skia renderer).",
+          "type": "string",
+          "const": "pdf"
+        }
+      ]
+    },
+    "ExportSetting": {
+      "description": "One row of a layer's Export section (Figma): scale × format, plus a file-name suffix.",
+      "type": "object",
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/ExportFormat"
+        },
+        "scale": {
+          "description": "Pixel density, e.g. 1, 2 (`@2x`), 0.5. SVG ignores it (always 1).",
+          "type": "number",
+          "format": "double"
+        },
+        "suffix": {
+          "description": "Appended to the file name, e.g. \"-dark\" → `Login-dark@2x.png`.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "scale",
+        "format"
+      ]
+    },
+    "FractionalIndex": {
+      "type": "string"
+    },
+    "GradientKind": {
+      "description": "How a gradient spreads from its handles (Figma's four kinds).",
+      "type": "string",
+      "enum": [
+        "linear",
+        "radial",
+        "angular",
+        "diamond"
+      ]
+    },
+    "GridAlign": {
+      "description": "Where columns or rows sit: across the frame (stretch) or as fixed-size tracks at the start\n(left/top), centre or end (right/bottom).",
+      "type": "string",
+      "enum": [
+        "stretch",
+        "start",
+        "center",
+        "end"
+      ]
+    },
+    "GridLine": {
+      "description": "A grid placement on one axis.",
+      "type": "object",
+      "properties": {
+        "span": {
+          "description": "Tracks spanned (≥ 1).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 1,
+          "minimum": 0
+        },
+        "start": {
+          "description": "0-based first track; omitted = placed automatically.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        }
+      }
+    },
+    "GridPattern": {
+      "description": "What a layout grid draws (Figma: Grid, Columns, Rows).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "columns",
+            "rows"
+          ]
+        },
+        {
+          "description": "Uniform squares of `size`.",
+          "type": "string",
+          "const": "grid"
+        }
+      ]
+    },
+    "GridTrack": {
+      "description": "One grid track (a column or a row).",
+      "oneOf": [
+        {
+          "description": "A fixed size in px.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "fixed"
+            },
+            "size": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "kind",
+            "size"
+          ]
+        },
+        {
+          "description": "A share of the space left over (CSS `fr`).",
+          "type": "object",
+          "properties": {
+            "fr": {
+              "type": "number",
+              "format": "double"
+            },
+            "kind": {
+              "type": "string",
+              "const": "fr"
+            }
+          },
+          "required": [
+            "kind",
+            "fr"
+          ]
+        },
+        {
+          "description": "As large as its largest item (CSS `max-content`).",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "hug"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "GridTracks": {
+      "description": "Columns, rows and gaps of a grid auto layout.",
+      "type": "object",
+      "properties": {
+        "columnGap": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "columns": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GridTrack"
+          }
+        },
+        "rowGap": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "rows": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GridTrack"
+          }
+        }
+      }
+    },
+    "Guide": {
+      "type": "object",
+      "properties": {
+        "axis": {
+          "$ref": "#/$defs/GuideAxis"
+        },
+        "offset": {
+          "description": "From the page's origin, or the frame's top-left (px).",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "axis",
+        "offset"
+      ]
+    },
+    "GuideAxis": {
+      "description": "Which way a guide runs: `x` = a vertical line at x = offset; `y` = a horizontal one.",
+      "type": "string",
+      "enum": [
+        "x",
+        "y"
+      ]
+    },
+    "HandleMirror": {
+      "description": "How a vertex's two handles move together while you drag one (Figma's mirroring).",
+      "oneOf": [
+        {
+          "description": "Independent handles (a corner).",
+          "type": "string",
+          "const": "none"
+        },
+        {
+          "description": "Opposite directions, own lengths.",
+          "type": "string",
+          "const": "angle"
+        },
+        {
+          "description": "Opposite directions, same length (a smooth point).",
+          "type": "string",
+          "const": "angleAndLength"
+        }
+      ]
+    },
+    "ImageFilters": {
+      "description": "Image adjustments (Figma's image settings: Exposure, Contrast, Saturation, Temperature, Tint,\nHighlights, Shadows), each −1…1 with 0 = unchanged. Applied to the image's sRGB values as a\ncolour matrix then a tone curve ([`color_matrix`](Self::color_matrix), [`tone`](Self::tone)), the same\nnumbers in Skia and in the SVG canvas (`feColorMatrix` + `feComponentTransfer`).",
+      "type": "object",
+      "properties": {
+        "contrast": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "exposure": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "highlights": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "saturation": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "shadows": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "temperature": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "tint": {
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        }
+      }
+    },
+    "ImageScaleMode": {
+      "description": "How an image fills its layer (Figma's image scale modes).",
+      "oneOf": [
+        {
+          "description": "Cover the box, cropping the overflow (centered).",
+          "type": "string",
+          "const": "fill"
+        },
+        {
+          "description": "Fit inside the box, letterboxed (centered).",
+          "type": "string",
+          "const": "fit"
+        },
+        {
+          "description": "Show the `crop` part of the image stretched to the box.",
+          "type": "string",
+          "const": "crop"
+        },
+        {
+          "description": "Repeat at `scale` × the image's natural size from the top-left.",
+          "type": "string",
+          "const": "tile"
+        }
+      ]
+    },
+    "InstanceData": {
+      "description": "An instance (on `Instance` nodes). Its layers are materialized copies of the main's, kept in\nstep by `Doc::apply` (D28); the values live on those layers, and this records which of them\nthe instance overrides.",
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "description": "The main component (a `Component` node; a library main lives in `Definitions`). If it\nwas deleted, the instance keeps its layers and shows as missing its main.",
+          "$ref": "#/$defs/NodeId"
+        },
+        "componentProperties": {
+          "description": "Property values set on this instance, by key (unset = the definition's default).",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ComponentPropertyValue"
+          }
+        },
+        "isExposedInstance": {
+          "description": "A nested instance (in a main) whose properties its instances show (Figma's \"expose\").",
+          "type": "boolean"
+        },
+        "overrides": {
+          "description": "Overridden properties per layer: [`override_key`] → property paths (sorted), e.g.\n`{\"2:5\": [\"fills\"], \"2:9\": [\"text.characters\"]}`. Kept for layers the main no longer has\n(hidden, for undo) until the overrides are reset.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "componentId"
+      ]
+    },
+    "LayoutDirection": {
+      "description": "Direction of a layer's content: text, auto layout flow and alignment (`start`/`end`). A node\nwithout one (`None`) inherits its parent's; the root default is left to right.",
+      "type": "string",
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "LayoutGrid": {
+      "description": "One layout grid of a frame.",
+      "type": "object",
+      "properties": {
+        "align": {
+          "$ref": "#/$defs/GridAlign",
+          "default": "stretch"
+        },
+        "color": {
+          "description": "Figma's default: red at 10%.",
+          "$ref": "#/$defs/Color",
+          "default": {
+            "a": 0.10000000149011612,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 1.0
+          }
+        },
+        "count": {
+          "description": "Columns or rows: how many (`None` = Figma's Auto: as many as fit). Unused by `grid`.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "gutter": {
+          "description": "Space between columns or rows.",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "margin": {
+          "description": "Margin from the frame's edges (stretch), or the offset from the aligned edge (start/end).",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "pattern": {
+          "$ref": "#/$defs/GridPattern"
+        },
+        "size": {
+          "description": "A column's width or row's height (fixed alignments and Auto), or the grid's square size.",
+          "type": "number",
+          "format": "double",
+          "default": 10.0
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "pattern"
+      ]
+    },
+    "LayoutItem": {
+      "description": "How a layer sizes itself and sits in its parent's auto layout. Absent = fixed size, in the\nflow, no limits.",
+      "type": "object",
+      "properties": {
+        "absolute": {
+          "description": "Ignores the parent's auto layout and keeps its own position (Figma's \"absolute\nposition\"); it then follows its constraints.",
+          "type": "boolean",
+          "default": false
+        },
+        "alignSelf": {
+          "description": "Overrides the parent's cross-axis alignment for this layer (vertical alignment in a grid\ncell).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CrossAlign"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gridColumn": {
+          "description": "Grid column placement.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GridLine"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gridRow": {
+          "description": "Grid row placement.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GridLine"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "justifySelf": {
+          "description": "Horizontal alignment in a grid cell.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CrossAlign"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxH": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "maxW": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "minH": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "minW": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sizingH": {
+          "description": "Horizontal resizing. For text, Hug/Fixed follow `text.resize` (auto width = hug).",
+          "$ref": "#/$defs/Sizing",
+          "default": "fixed"
+        },
+        "sizingV": {
+          "description": "Vertical resizing. For text, Hug/Fixed follow `text.resize` (auto width/height = hug).",
+          "$ref": "#/$defs/Sizing",
+          "default": "fixed"
+        }
+      }
+    },
+    "LayoutMode": {
+      "description": "Direction of an auto-layout frame.",
+      "oneOf": [
+        {
+          "description": "Children flow left to right (a row).",
+          "type": "string",
+          "const": "horizontal"
+        },
+        {
+          "description": "Children flow top to bottom (a column).",
+          "type": "string",
+          "const": "vertical"
+        },
+        {
+          "description": "Children are placed in grid cells (`grid` tracks).",
+          "type": "string",
+          "const": "grid"
+        }
+      ]
+    },
+    "LibraryRef": {
+      "description": "Where a copied library item came from (D31): the publishing file, the item's stable key\nthere, and the published version it was copied from.",
+      "type": "object",
+      "properties": {
+        "fileKey": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileKey",
+        "key",
+        "version"
+      ]
+    },
+    "LineCap": {
+      "description": "What a line or open path end looks like (Figma's start/end points).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none"
+          ]
+        },
+        {
+          "description": "An open arrowhead (Figma's \"Line arrow\").",
+          "type": "string",
+          "const": "arrow"
+        },
+        {
+          "description": "A filled triangle pointing out of the path (\"Triangle arrow\").",
+          "type": "string",
+          "const": "triangleArrow"
+        },
+        {
+          "description": "A filled triangle pointing back into the path (\"Reversed triangle\").",
+          "type": "string",
+          "const": "reversedTriangle"
+        },
+        {
+          "description": "A filled circle (\"Circle arrow\").",
+          "type": "string",
+          "const": "circleArrow"
+        },
+        {
+          "description": "A filled diamond (\"Diamond arrow\").",
+          "type": "string",
+          "const": "diamondArrow"
+        },
+        {
+          "description": "A half-disc past the end (\"Round\").",
+          "type": "string",
+          "const": "round"
+        },
+        {
+          "description": "A half-square past the end (\"Square\").",
+          "type": "string",
+          "const": "square"
+        }
+      ]
+    },
+    "LineData": {
+      "type": "object",
+      "properties": {
+        "endCap": {
+          "$ref": "#/$defs/LineCap",
+          "default": "none"
+        },
+        "startCap": {
+          "$ref": "#/$defs/LineCap",
+          "default": "none"
+        }
+      }
+    },
+    "ListKind": {
+      "oneOf": [
+        {
+          "description": "• – by indentation level.",
+          "type": "string",
+          "const": "bullet"
+        },
+        {
+          "description": "1. a. i. by indentation level, numbered within consecutive list paragraphs.",
+          "type": "string",
+          "const": "ordered"
+        }
+      ]
+    },
+    "MainAlign": {
+      "description": "Distribution along the main axis (CSS `justify-content`); also the alignment of wrapped lines.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ]
+        },
+        {
+          "description": "Figma's gap \"Auto\": free space goes between the children (`space-between`).",
+          "type": "string",
+          "const": "spaceBetween"
+        }
+      ]
+    },
+    "MaskType": {
+      "description": "How a mask layer masks the layers above it in its parent (Figma's mask types).",
+      "oneOf": [
+        {
+          "description": "The mask's opacity (fills, strokes, effects, transparency) shows the layers through.",
+          "type": "string",
+          "const": "alpha"
+        },
+        {
+          "description": "The mask's outline: everything inside its shape shows, whatever its paint.",
+          "type": "string",
+          "const": "vector"
+        },
+        {
+          "description": "The mask's brightness: white shows, black hides.",
+          "type": "string",
+          "const": "luminance"
+        }
+      ]
+    },
+    "Node": {
+      "description": "A node in the document tree. Kind-specific data lives in optional fields\n(`page`, `text`, `screen`); [`Node::validate`] enforces which kinds may carry what.",
+      "type": "object",
+      "properties": {
+        "arc": {
+          "description": "An ellipse's arc (pie / ring). `None` = the whole ellipse.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArcData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "autoLayout": {
+          "description": "Auto layout (frames only): children are placed and sized by it. `None` = free placement.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AutoLayout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blendMode": {
+          "description": "Layer blend mode; `None` (omitted) = normal.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlendMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boolean": {
+          "description": "The operation of a boolean group (boolean nodes only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BooleanData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boundVariables": {
+          "description": "Variables bound to this node's properties: property path (`fills.0.color`, `cornerRadius`,\n`autoLayout.gap`, `text.fontSize`, `style.text.fontSize` on styles…) → variable. The\nproperty holds the resolved value too (D29).",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NodeId"
+          }
+        },
+        "clipsContent": {
+          "type": "boolean",
+          "default": false
+        },
+        "component": {
+          "description": "A main component's or set's description, links and properties (components and sets).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComponentData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "componentPropertyReferences": {
+          "description": "The component properties this layer of a main is wired to.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComponentPropertyReferences"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "constraints": {
+          "description": "How this layer follows its parent frame when the frame is resized. `None` = left/top.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Constraints"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cornerRadius": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "cornerSmoothing": {
+          "description": "Corner smoothing (Figma's squircle slider, rectangles and frames): 0 = circular corners,\n0.6 = iOS, 1 = fully smoothed. `None` = 0.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "detachedFrom": {
+          "description": "The main component this frame was an instance of, until it was detached.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DetachedFrom"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document": {
+          "description": "Document-wide settings (the root only; P3.8b).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effects": {
+          "description": "Shadows and blurs (the Effects section), bottom to top. `None` = none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Effect"
+          }
+        },
+        "explicitVariableModes": {
+          "description": "Modes chosen on this page or layer for its subtree: collection → mode (Figma's\n`explicitVariableModes`). Collections not listed use the nearest ancestor's choice, then\nthe collection's default.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9]+:[0-9]+$": {
+              "$ref": "#/$defs/NodeId"
+            }
+          }
+        },
+        "exports": {
+          "description": "Export settings (the Export section), saved with the layer. `None` = none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ExportSetting"
+          }
+        },
+        "fills": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Paint"
+          }
+        },
+        "guides": {
+          "description": "A frame's guides (rulers), from its top-left. `None` = none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Guide"
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "index": {
+          "$ref": "#/$defs/FractionalIndex"
+        },
+        "instance": {
+          "description": "The main component, property values and overrides (instances only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InstanceData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instanceSource": {
+          "description": "On every materialized layer inside an instance: the ids of the layers it copies, from the\noutermost instance's main down through nested instances (Figma's `I<instance>;a;b`). What\noverrides are keyed by. `None` on everything else.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/NodeId"
+          }
+        },
+        "kind": {
+          "$ref": "#/$defs/NodeKind"
+        },
+        "layout": {
+          "description": "How this layer sizes itself (Fixed / Hug / Fill per axis, min/max) and sits in its\nparent's auto layout (absolute, alignment, grid cell). `None` = fixed, in the flow.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LayoutItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layoutDirection": {
+          "description": "Content direction; `None` = the parent's (left to right at the top).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LayoutDirection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layoutGrids": {
+          "description": "A frame's layout grids (columns, rows, uniform grid). `None` = none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/LayoutGrid"
+          }
+        },
+        "library": {
+          "description": "The library item this was copied from (collections, variables, styles, components and\nsets in `Definitions`; D31).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LibraryRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "line": {
+          "description": "Line ends (line nodes only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locked": {
+          "type": "boolean",
+          "default": false
+        },
+        "mask": {
+          "description": "This layer is a mask: it isn't drawn itself, it masks the layers above it in its parent\n(up to the next mask). `None` = not a mask.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaskType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "opacity": {
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "page": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent": {
+          "description": "`None` only for the document root.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "polygon": {
+          "description": "Polygon and star geometry (polygon/star nodes only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolygonData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "screen": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenMeta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "semantics": {
+          "description": "Role, accessible name, alt text, intent, code link (docs/12 F9).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Semantics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "$ref": "#/$defs/Size",
+          "default": {
+            "h": 0.0,
+            "w": 0.0
+          }
+        },
+        "strokeStyle": {
+          "description": "Stroke position, dashes, joins and caps; `None` = Figma's defaults (inside for closed\nshapes, center for lines; solid; miter joins; no caps).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "strokeWeight": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "strokes": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Paint"
+          }
+        },
+        "style": {
+          "description": "Type and values (styles only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "styles": {
+          "description": "Styles linked to this layer's paints, text, effects or grids (Figma's `styles`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleRefs"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transform": {
+          "description": "Transform relative to the parent.",
+          "$ref": "#/$defs/Affine",
+          "default": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          }
+        },
+        "variable": {
+          "description": "Type, values per mode, scopes, code syntax (variables only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VariableData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variableCollection": {
+          "description": "Modes and settings (variable collections only).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CollectionData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vector": {
+          "description": "Vertices, segments and regions (vector nodes only), in local pixels.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorNetwork"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "index",
+        "name"
+      ]
+    },
+    "NodeId": {
+      "description": "Node id in the form \"<session>:<counter>\", e.g. \"3:17\".",
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+$"
+    },
+    "NodeKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "document",
+            "page",
+            "frame",
+            "group",
+            "rectangle",
+            "ellipse",
+            "text"
+          ]
+        },
+        {
+          "description": "A straight line from its local origin to (size.w, 0); its direction comes from the transform.",
+          "type": "string",
+          "const": "line"
+        },
+        {
+          "description": "A regular polygon (`polygon.pointCount` corners) stretched to fill its box.",
+          "type": "string",
+          "const": "polygon"
+        },
+        {
+          "description": "A star (`polygon.pointCount` points, `polygon.innerRadius`) stretched to fill its box.",
+          "type": "string",
+          "const": "star"
+        },
+        {
+          "description": "A vector network (`vector`): pen paths, flattened shapes, imported SVG paths.",
+          "type": "string",
+          "const": "vector"
+        },
+        {
+          "description": "A live boolean of its children's shapes (`boolean.op`), drawn with its own paints.",
+          "type": "string",
+          "const": "booleanOp"
+        },
+        {
+          "description": "A section (Figma): a named, coloured area that organizes frames and other layers on a\npage. Only on pages or in other sections; resizing it doesn't touch what it holds.",
+          "type": "string",
+          "const": "section"
+        },
+        {
+          "description": "An export area (Figma's slice): not drawn; exporting it renders what lies inside it.",
+          "type": "string",
+          "const": "slice"
+        },
+        {
+          "description": "The file's design-system definitions (D27): at most one, a child of the document root\nbeside the pages (not a page: `Doc::pages` leaves it out). Holds variable collections,\nstyles, and library components copied into the file (D31).",
+          "type": "string",
+          "const": "definitions"
+        },
+        {
+          "description": "A variable collection (`variableCollection`); its children are its variables.",
+          "type": "string",
+          "const": "variableCollection"
+        },
+        {
+          "description": "A variable (`variable`), in its collection.",
+          "type": "string",
+          "const": "variable"
+        },
+        {
+          "description": "A paint, text, effect or grid style (`style`).",
+          "type": "string",
+          "const": "style"
+        },
+        {
+          "description": "A main component (`component`): a frame whose layers its instances copy.",
+          "type": "string",
+          "const": "component"
+        },
+        {
+          "description": "A set of variant components (`component`: the set's properties).",
+          "type": "string",
+          "const": "componentSet"
+        },
+        {
+          "description": "An instance of a component (`instance`); its layers are materialized copies (D28).",
+          "type": "string",
+          "const": "instance"
+        }
+      ]
+    },
+    "Padding": {
+      "description": "Padding inside an auto-layout frame, px.",
+      "type": "object",
+      "properties": {
+        "bottom": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "left": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "right": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "top": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      }
+    },
+    "PageData": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "description": "The canvas colour the author chose. Without one the editor shows its theme's canvas: the\ntheme is the editor's, not the document's.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guides": {
+          "description": "The page's guides (rulers), from its origin.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Guide"
+          }
+        }
+      }
+    },
+    "Paint": {
+      "description": "A fill or stroke paint.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "opacity": {
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "type": {
+              "type": "string",
+              "const": "solid"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "type",
+            "color"
+          ]
+        },
+        {
+          "description": "A gradient across the layer's box. `handles` are Figma's three gradient handles in box\nunits (0,0 top-left … 1,1 bottom-right): start (center for radial/angular/diamond), end,\nand width (the second axis of radial/diamond, unused by linear).",
+          "type": "object",
+          "properties": {
+            "handles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              }
+            },
+            "kind": {
+              "$ref": "#/$defs/GradientKind"
+            },
+            "opacity": {
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ColorStop"
+              }
+            },
+            "type": {
+              "type": "string",
+              "const": "gradient"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "type",
+            "kind",
+            "stops",
+            "handles"
+          ]
+        },
+        {
+          "description": "An image from the project's blob store (`hash` = SHA-256 of the file).",
+          "type": "object",
+          "properties": {
+            "crop": {
+              "description": "Crop mode: the part of the image shown, in image units 0–1 (default: all of it).",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Rect"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "filters": {
+              "description": "Exposure, contrast, saturation, temperature, tint, highlights and shadows. `None` = none.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ImageFilters"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hash": {
+              "type": "string"
+            },
+            "height": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            },
+            "opacity": {
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "rotation": {
+              "description": "The picture turned clockwise, degrees (Figma's Rotate 90°; any angle draws).",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "scale": {
+              "description": "Tile size as a multiple of the natural size (tile mode; default 1).",
+              "type": "number",
+              "format": "float",
+              "default": 1.0
+            },
+            "scaleMode": {
+              "$ref": "#/$defs/ImageScaleMode",
+              "default": "fill"
+            },
+            "type": {
+              "type": "string",
+              "const": "image"
+            },
+            "visible": {
+              "type": "boolean",
+              "default": true
+            },
+            "width": {
+              "description": "Natural size of the image in pixels.",
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "hash",
+            "width",
+            "height"
+          ]
+        }
+      ]
+    },
+    "ParagraphStyle": {
+      "description": "Settings of one paragraph (a line ending in `\\n`, or the last line).",
+      "type": "object",
+      "properties": {
+        "indent": {
+          "description": "List nesting level, 0–8.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ListKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "PolygonData": {
+      "description": "Corners of a polygon, or points and depth of a star.",
+      "type": "object",
+      "properties": {
+        "innerRadius": {
+          "description": "Stars only: inner radius as a share of the outer one, 0–1 (default 0.382).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "pointCount": {
+          "description": "Corners (polygon) or points (star), 3–60.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pointCount"
+      ]
+    },
+    "PreferredValue": {
+      "description": "A component offered first in an instance-swap property's picker (Figma's\n`InstanceSwapPreferredValue`). `key` is a local node id or a library item's key.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/PreferredValueType"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "PreferredValueType": {
+      "description": "Whether a preferred value is a component or a whole set.",
+      "type": "string",
+      "enum": [
+        "component",
+        "componentSet"
+      ]
+    },
+    "Rect": {
+      "description": "Axis-aligned rectangle. `w`/`h` are never negative for rects produced by this crate.",
+      "type": "object",
+      "properties": {
+        "h": {
+          "type": "number",
+          "format": "double"
+        },
+        "w": {
+          "type": "number",
+          "format": "double"
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    "Role": {
+      "description": "Accessibility roles (the same names as `vangogh_lint::Role` and `vangogh_codegen::IrRole`).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "button",
+            "link",
+            "textField",
+            "checkbox",
+            "radio",
+            "switch",
+            "tab",
+            "menuItem",
+            "slider",
+            "image",
+            "icon",
+            "list",
+            "listItem",
+            "navigation",
+            "header",
+            "footer",
+            "main",
+            "section",
+            "dialog",
+            "card"
+          ]
+        },
+        {
+          "description": "With `level` 1–6.",
+          "type": "string",
+          "const": "heading"
+        },
+        {
+          "description": "Decorative: hidden from assistive technology.",
+          "type": "string",
+          "const": "presentation"
+        }
+      ]
+    },
+    "ScreenMeta": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "$ref": "#/$defs/Device"
+        },
+        "presetId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "description": "The app route it was captured from (\"/pricing\"): Lens screens; Interact opens the live\napp there.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variantOf": {
+          "description": "The screen this one was duplicated from as a device variant.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "device"
+      ]
+    },
+    "Semantics": {
+      "description": "A layer's semantic metadata. Every field is optional; `None` = not said (lint and codegen\ninfer from names and shapes).",
+      "type": "object",
+      "properties": {
+        "alt": {
+          "description": "Alternative text of an image (\"\" = decorative).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "codeLink": {
+          "description": "The code counterpart: a repository path and/or component, e.g. `src/ui/Button.tsx#Button`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Longer accessible description (`aria-describedby`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intent": {
+          "description": "What the layer is for, in the designer's words (\"primary action of the checkout\").",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "description": "Accessible name (`aria-label`), when the visible text doesn't say it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "description": "Heading level 1–6 (headings only).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Size": {
+      "type": "object",
+      "properties": {
+        "h": {
+          "type": "number",
+          "format": "double"
+        },
+        "w": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ]
+    },
+    "Sizing": {
+      "description": "How a layer is sized on one axis (Figma's \"resizing\").",
+      "oneOf": [
+        {
+          "description": "Keeps its size.",
+          "type": "string",
+          "const": "fixed"
+        },
+        {
+          "description": "Sizes to its content: an auto-layout frame to its children plus padding, text to its text.",
+          "type": "string",
+          "const": "hug"
+        },
+        {
+          "description": "Takes the space its auto-layout parent has left on the main axis, or stretches on the\ncross axis. Only for children of auto-layout frames.",
+          "type": "string",
+          "const": "fill"
+        }
+      ]
+    },
+    "SlotSettings": {
+      "description": "How a slot behaves (Figma Plugin API `SlotSettings`). Limits are guidance: a breach shows a\nwarning and never blocks an edit.",
+      "type": "object",
+      "properties": {
+        "allowPreferredValuesOnly": {
+          "type": "boolean"
+        },
+        "displayEmptyByDefault": {
+          "type": "boolean"
+        },
+        "maxChildren": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "minChildren": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "stretchChildOnInsert": {
+          "description": "New layers fill the slot's counter axis.",
+          "type": "boolean"
+        }
+      }
+    },
+    "StrokeAlign": {
+      "description": "Where a stroke sits relative to the shape's edge.",
+      "type": "string",
+      "enum": [
+        "inside",
+        "center",
+        "outside"
+      ]
+    },
+    "StrokeCap": {
+      "description": "Ends of open strokes and of each dash.",
+      "type": "string",
+      "enum": [
+        "none",
+        "round",
+        "square"
+      ]
+    },
+    "StrokeJoin": {
+      "type": "string",
+      "enum": [
+        "miter",
+        "round",
+        "bevel"
+      ]
+    },
+    "StrokeStyle": {
+      "description": "How strokes are drawn (Figma's stroke settings).",
+      "type": "object",
+      "properties": {
+        "align": {
+          "description": "None = inside for closed shapes, center for lines (which can't be anything else) and vectors.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeAlign"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cap": {
+          "$ref": "#/$defs/StrokeCap",
+          "default": "none"
+        },
+        "dashes": {
+          "description": "Dash and gap lengths in px (empty = solid).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "join": {
+          "$ref": "#/$defs/StrokeJoin",
+          "default": "miter"
+        },
+        "weights": {
+          "description": "Per-side weights (rectangles and frames: Figma's individual strokes). `None` = every side\nis `strokeWeight`; when set, `strokeWeight` is the largest of them.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeWeights"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "StrokeWeights": {
+      "description": "Stroke weights per side, px.",
+      "type": "object",
+      "properties": {
+        "bottom": {
+          "type": "number",
+          "format": "double"
+        },
+        "left": {
+          "type": "number",
+          "format": "double"
+        },
+        "right": {
+          "type": "number",
+          "format": "double"
+        },
+        "top": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ]
+    },
+    "StyleData": {
+      "description": "A style (on `Style` nodes). The value matching `styleType` is set, and only that one.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "effects": {
+          "description": "Effect styles: shadows and blurs, bottom to top.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Effect"
+          }
+        },
+        "hiddenFromPublishing": {
+          "description": "Figma's Hide when publishing: usable in this file, not offered by its library.",
+          "type": "boolean"
+        },
+        "layoutGrids": {
+          "description": "Grid styles.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/LayoutGrid"
+          }
+        },
+        "paints": {
+          "description": "Fill styles: the paints, bottom to top.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Paint"
+          }
+        },
+        "styleType": {
+          "$ref": "#/$defs/StyleType"
+        },
+        "text": {
+          "description": "Text styles.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TypeStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "styleType"
+      ]
+    },
+    "StyleRefs": {
+      "description": "A layer's style links (Figma's `styles`). The layer stores the style's values too; editing\na linked property directly detaches that link.",
+      "type": "object",
+      "properties": {
+        "effect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fill": {
+          "description": "A fill style styling `fills`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "grid": {
+          "description": "A grid style styling `layoutGrids` (frames).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stroke": {
+          "description": "A fill style styling `strokes`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "description": "A text style (text layers).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "StyleType": {
+      "description": "What a style holds (Figma's `styleType`). A fill style also styles strokes.",
+      "type": "string",
+      "enum": [
+        "fill",
+        "text",
+        "effect",
+        "grid"
+      ]
+    },
+    "TextAlign": {
+      "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "justify"
+      ]
+    },
+    "TextAlignV": {
+      "description": "Vertical alignment of the text inside a box taller than the text (fixed size).",
+      "type": "string",
+      "enum": [
+        "top",
+        "middle",
+        "bottom"
+      ]
+    },
+    "TextCase": {
+      "description": "Letter case transform (the characters themselves are unchanged).",
+      "type": "string",
+      "enum": [
+        "original",
+        "upper",
+        "lower",
+        "title",
+        "smallCaps"
+      ]
+    },
+    "TextData": {
+      "description": "A text layer: characters, base style, style runs and paragraph settings.",
+      "type": "object",
+      "properties": {
+        "align": {
+          "$ref": "#/$defs/TextAlign"
+        },
+        "alignV": {
+          "$ref": "#/$defs/TextAlignV"
+        },
+        "case": {
+          "$ref": "#/$defs/TextCase"
+        },
+        "characters": {
+          "type": "string"
+        },
+        "decoration": {
+          "$ref": "#/$defs/TextDecoration"
+        },
+        "decorationOffset": {
+          "description": "Underline offset below the baseline: px or % of the font size (absent: the font's).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decorationStyle": {
+          "$ref": "#/$defs/TextDecorationStyle"
+        },
+        "decorationThickness": {
+          "description": "Underline / strikethrough thickness: px or % of the font size (absent: the font's).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "features": {
+          "description": "OpenType features of the whole layer (runs may override single tags).",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          }
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "fontSize": {
+          "type": "number",
+          "format": "double"
+        },
+        "fontWeight": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "letterSpacing": {
+          "description": "Letter spacing: px or % of the font size (1% = 0.01 em). Resolve per run with\n[`TextData::resolve`] (a percentage follows each run's font size).",
+          "$ref": "#/$defs/TextLength",
+          "default": 0.0
+        },
+        "lineHeight": {
+          "description": "Line height: px or % of the font size; `None` = the font's natural line height (\"Auto\").\nResolve with [`TextData::line_height_px`].",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxLines": {
+          "description": "With `truncate`: the most lines shown.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "paragraphIndent": {
+          "description": "First-line indent of each paragraph, px.",
+          "type": "number",
+          "format": "double"
+        },
+        "paragraphSpacing": {
+          "description": "Extra space after each paragraph, px.",
+          "type": "number",
+          "format": "double"
+        },
+        "paragraphs": {
+          "description": "One entry per paragraph, or empty when no paragraph has settings.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParagraphStyle"
+          }
+        },
+        "resize": {
+          "$ref": "#/$defs/TextResize"
+        },
+        "runs": {
+          "description": "Style runs (normalized: sorted, non-overlapping, no empty or redundant overrides).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          }
+        },
+        "truncate": {
+          "description": "End with an ellipsis when the text doesn't fit its box (or `maxLines`).",
+          "type": "boolean"
+        },
+        "variations": {
+          "description": "Variable font axes other than weight (`wdth`, `opsz`, custom tags) → value; runs may\noverride single axes.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "verticalTrim": {
+          "$ref": "#/$defs/VerticalTrim"
+        }
+      },
+      "required": [
+        "characters",
+        "fontFamily",
+        "fontWeight",
+        "fontSize",
+        "align",
+        "resize"
+      ]
+    },
+    "TextDecoration": {
+      "type": "string",
+      "enum": [
+        "none",
+        "underline",
+        "strikethrough"
+      ]
+    },
+    "TextDecorationStyle": {
+      "description": "How an underline or strikethrough is drawn (Figma: Type settings ▸ Decoration style).",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dotted",
+        "wavy"
+      ]
+    },
+    "TextLength": {
+      "description": "A length in px (a plain number, e.g. 24) or a percentage of the font size ({\"value\": 150, \"unit\": \"percent\"}, or the string \"150%\"). For letter spacing 1% = 0.01 em.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "px",
+                "percent"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^\\s*-?[0-9.]+(e-?[0-9]+)?\\s*(px|%)?\\s*$"
+        }
+      ]
+    },
+    "TextResize": {
+      "type": "string",
+      "enum": [
+        "autoWidth",
+        "autoHeight",
+        "fixed"
+      ]
+    },
+    "TextRun": {
+      "description": "A styled range `[start, end)` of the characters (UTF-16 code units).",
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "style": {
+          "$ref": "#/$defs/TextStyle"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "style"
+      ]
+    },
+    "TextStyle": {
+      "description": "Style overrides for a range of characters. Absent fields use the layer's base style.",
+      "type": "object",
+      "properties": {
+        "case": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextCase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decoration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextDecoration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decorationOffset": {
+          "description": "Underline offset below the baseline: px or % of the font size (absent: the font's).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decorationStyle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextDecorationStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decorationThickness": {
+          "description": "Underline / strikethrough thickness: px or % of the font size (absent: the font's).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "features": {
+          "description": "OpenType features by 4-letter tag (`tnum`, `liga`, `ss01`…): 1 = on, 0 = off.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          }
+        },
+        "fills": {
+          "description": "Text color(s) of the range; absent = the layer's fills.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Paint"
+          }
+        },
+        "fontFamily": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fontSize": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "fontWeight": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "italic": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "letterSpacing": {
+          "description": "Letter spacing: px or % of the font size.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "link": {
+          "description": "Hyperlink URL (https:, http:, mailto:) or a `#<node id>` link to a layer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variations": {
+          "description": "Variable font axes other than weight (`wdth`, `opsz`, `slnt`, custom tags) → value.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TypeStyle": {
+      "description": "The settings a text style sets (Figma's `TypeStyle` minus colour: a text's colour is its\nfills, styled by a fill style).",
+      "type": "object",
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/TextCase",
+          "default": "original"
+        },
+        "decoration": {
+          "$ref": "#/$defs/TextDecoration",
+          "default": "none"
+        },
+        "features": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          }
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "fontSize": {
+          "type": "number",
+          "format": "double"
+        },
+        "fontWeight": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "italic": {
+          "type": "boolean",
+          "default": false
+        },
+        "letterSpacing": {
+          "$ref": "#/$defs/TextLength",
+          "default": 0.0
+        },
+        "lineHeight": {
+          "description": "`None` = Auto.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextLength"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paragraphIndent": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "paragraphSpacing": {
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "variations": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "verticalTrim": {
+          "$ref": "#/$defs/VerticalTrim",
+          "default": "standard"
+        }
+      },
+      "required": [
+        "fontFamily",
+        "fontWeight",
+        "fontSize"
+      ]
+    },
+    "VariableAlias": {
+      "description": "A value that refers to another variable (Figma: `{type: \"VARIABLE_ALIAS\", id}`). It resolves\nin the target's own collection's mode for the layer (docs/08 § Resolution).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "type": {
+          "$ref": "#/$defs/AliasType"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "VariableData": {
+      "description": "A variable (on `Variable` nodes, children of their collection).",
+      "type": "object",
+      "properties": {
+        "codeSyntax": {
+          "$ref": "#/$defs/CodeSyntax"
+        },
+        "description": {
+          "type": "string"
+        },
+        "hiddenFromPublishing": {
+          "type": "boolean"
+        },
+        "resolvedType": {
+          "$ref": "#/$defs/VariableType"
+        },
+        "scopes": {
+          "description": "Absent = `[allScopes]` (Figma's default); `[]` = offered nowhere.",
+          "type": "array",
+          "default": [
+            "allScopes"
+          ],
+          "items": {
+            "$ref": "#/$defs/VariableScope"
+          }
+        },
+        "valuesByMode": {
+          "description": "A value for every mode of the collection, keyed by mode id.",
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9]+:[0-9]+$": {
+              "$ref": "#/$defs/VariableValue"
+            }
+          }
+        }
+      },
+      "required": [
+        "resolvedType",
+        "valuesByMode"
+      ]
+    },
+    "VariableMode": {
+      "description": "A collection's mode (Figma: `{modeId, name}`).",
+      "type": "object",
+      "properties": {
+        "modeId": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "modeId",
+        "name"
+      ]
+    },
+    "VariableScope": {
+      "description": "Where a variable may be applied (Figma's `VariableScope`), which pickers offer it. Advisory\nfor the model (Figma doesn't refuse a binding outside its scopes); `variable.bind` checks it.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "textContent",
+            "cornerRadius",
+            "widthHeight",
+            "gap",
+            "frameFill",
+            "shapeFill",
+            "textFill",
+            "strokeColor",
+            "strokeFloat",
+            "effectFloat",
+            "effectColor",
+            "opacity",
+            "fontFamily",
+            "fontStyle",
+            "fontWeight",
+            "fontSize",
+            "lineHeight",
+            "letterSpacing",
+            "paragraphSpacing",
+            "paragraphIndent",
+            "fontVariations"
+          ]
+        },
+        {
+          "description": "Everywhere its type fits; can't be combined with other scopes.",
+          "type": "string",
+          "const": "allScopes"
+        },
+        {
+          "description": "Every fill; can't be combined with the three fill scopes below.",
+          "type": "string",
+          "const": "allFills"
+        },
+        {
+          "description": "The opacity of a colour (Figma, 2026-09).",
+          "type": "string",
+          "const": "colorOpacity"
+        }
+      ]
+    },
+    "VariableType": {
+      "description": "The type of a variable's values (Figma's `resolvedType`).",
+      "type": "string",
+      "enum": [
+        "boolean",
+        "float",
+        "string",
+        "color"
+      ]
+    },
+    "VariableValue": {
+      "description": "One mode's value of a variable: a literal of the variable's type, or an alias.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VariableAlias"
+        },
+        {
+          "$ref": "#/$defs/Color"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Vec2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "VectorNetwork": {
+      "type": "object",
+      "properties": {
+        "regions": {
+          "description": "Filled areas. Without regions, fills cover each open or closed chain (implicitly closed).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VectorRegion"
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VectorSegment"
+          }
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VectorVertex"
+          }
+        }
+      },
+      "required": [
+        "vertices",
+        "segments"
+      ]
+    },
+    "VectorRegion": {
+      "description": "A filled area: one or more closed loops of segment indices (holes are loops too).",
+      "type": "object",
+      "properties": {
+        "fills": {
+          "description": "The region's own paints (Figma's region fills; the paint bucket sets `[]` to unfill an\narea). `None` = the layer's fills.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Paint"
+          }
+        },
+        "loops": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          }
+        },
+        "windingRule": {
+          "$ref": "#/$defs/WindingRule",
+          "default": "nonzero"
+        }
+      },
+      "required": [
+        "loops"
+      ]
+    },
+    "VectorSegment": {
+      "description": "A curve between two vertices. Tangents are handle offsets from their vertex; both zero =\na straight line.",
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "tangentEnd": {
+          "$ref": "#/$defs/Vec2",
+          "default": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "tangentStart": {
+          "$ref": "#/$defs/Vec2",
+          "default": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "VectorVertex": {
+      "type": "object",
+      "properties": {
+        "cap": {
+          "description": "What an open path's end looks like here (Figma's start/end point, e.g. an arrowhead);\nonly drawn on points with one segment. `None` = the stroke's cap.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineCap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cornerRadius": {
+          "description": "Corner radius at this point (px; Figma's per-point radius in vector edit mode). Rounds a\ncorner between two straight segments; `None` = sharp.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "mirror": {
+          "description": "Handle mirroring for editing; `None` (omitted) = independent.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HandleMirror"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x": {
+          "type": "number",
+          "format": "double"
+        },
+        "y": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "VerticalTrim": {
+      "description": "Vertical trim (Figma: Type settings ▸ Vertical trim): `standard` keeps the whole line box;\n`capHeight` trims the box to the cap height above the first line and to the baseline below the\nlast (CSS `text-box: trim-both cap alphabetic`), so the text sits flush in layouts.",
+      "type": "string",
+      "enum": [
+        "standard",
+        "capHeight"
+      ]
+    },
+    "WindingRule": {
+      "description": "Which areas of overlapping loops are inside (SVG `fill-rule`).",
+      "type": "string",
+      "enum": [
+        "nonzero",
+        "evenodd"
+      ]
+    }
+  }
+}

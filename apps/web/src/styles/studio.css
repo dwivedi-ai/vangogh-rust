@@ -1,0 +1,284 @@
+/* The three desktop regions share column boundaries with the file header. */
+.editor {
+  --studio-line: var(--ui-line) solid var(--ui-border);
+  --studio-left: min(var(--left), max(var(--ui-editor-min), 100% - var(--right) - var(--ui-editor-inspector)));
+  --studio-right: max(var(--ui-editor-inspector), var(--right));
+  display: grid;
+  grid-template: var(--ui-editor-topbar) minmax(0, 1fr) auto / minmax(0, 1fr);
+  background: var(--ui-canvas);
+  height: var(--ui-viewport-100vh);
+}
+.editor__body { display: flex; position: relative; min-height: 0; }
+/* Under an overlaying drawer, over the canvas; the dock (z 20) and the top bar stay usable. */
+.drawer-scrim { position: fixed; inset: var(--ui-editor-topbar) 0 0; z-index: var(--ui-z-12); }
+/* --ui-dock-clear: the canvas's bottom band the floating dock covers, with a panel gap each side of it. */
+.editor__center { --ui-dock-clear: calc(2 * var(--ui-panel-gap) + var(--ui-tool) + 2 * var(--ui-inline)); position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+.editor[data-ui-hidden] .editor__center { --ui-dock-clear: calc(var(--ui-line) * 0); }
+.editor__center .canvas { min-height: 0; }
+.editor[data-collapsed] .left-panel, .editor[data-ui-hidden] .canvas-footer { display: none; }
+.editor .studio-exit { position: fixed; top: var(--ui-inline); right: var(--ui-inline); z-index: var(--ui-z-30); box-shadow: var(--ui-shadow-pop); }
+.studio-exit .bui-kbd { margin-inline-start: var(--ui-space-4); color: var(--ui-text-muted); }
+.editor :is(.left-panel,.right-panel) { position: relative; display: flex; flex-direction: column; background: var(--ui-panel); flex: none; min-width: 0; min-height: 0; }
+.editor .left-panel { container: left-panel / inline-size; }
+.editor .left-panel { width: var(--studio-left); border-right: var(--studio-line); }
+.editor .right-panel { width: var(--studio-right); border-left: var(--studio-line); }
+.resize-handle { position: absolute; inset-block: 0; width: var(--ui-size-6); cursor: col-resize; z-index: var(--ui-z-5); touch-action: none; }
+.resize-handle[data-side="left"] { right: 0; }
+.resize-handle[data-side="right"] { left: 0; }
+.resize-handle::after { content: ""; position: absolute; top: 50%; width: 100%; height: var(--ui-icon); background: radial-gradient(var(--ui-text-muted) var(--ui-size-1), transparent var(--ui-size-1)) center / var(--ui-space-4) var(--ui-space-4); }
+
+.topbar,.topbar__file-group,.topbar__actions,.history-actions,.topbar__share,.topbar__crumb,.topbar__find,.local-link,.panel-footer,.panel-footer button,.canvas-footer,.canvas-footer button,.inspector-head,.layer-tools,.page-tools {
+  display: flex; align-items: center; min-width: 0; gap: var(--ui-inline);
+}
+.topbar { background: var(--ui-panel); border-bottom: var(--studio-line); gap: 0; white-space: nowrap; }
+/* E-02 §4: file region 280 × 56 — 32 px targets, a 16/600 file name and an 8 px breadcrumb rhythm. */
+.topbar__file-group { overflow: hidden; width: var(--studio-left); gap: var(--ui-list-gap); padding-inline: var(--ui-panel-gap) var(--ui-edge-panel); border-right: var(--studio-line); height: 100%; container: file-group / inline-size; }
+.topbar__file-group img { display: block; width: var(--ui-size-32); height: auto; }
+.topbar__file-group > a { display: grid; place-items: center; height: var(--ui-control); padding-inline: var(--ui-space-2); border-radius: var(--ui-radius-control); flex: none; }
+/* C-02 §5 (895:1, 897:1): 16 in, the 36 px Pixel V and the 32 px main menu 4 apart, then the file name (x96, its
+   text at x100 after a 4 px inset) 8 from the menu and from the panel toggle. The file name is the only name: the
+   project is the main menu's first item, so the name keeps the whole 128 px slot at every width. */
+.topbar__crumb { gap: var(--ui-list-gap); flex: 1; height: 100%; margin-inline: var(--ui-list-gap); font-size: var(--ui-fs-title); } /* Heading 16/600 file identity */
+.topbar__crumb :is(.topbar__file, .topbar__rename) { font-size: inherit; }
+.topbar__crumb .topbar__file { flex: 0 1 auto; min-width: 0; max-width: 100%; padding-inline: var(--ui-space-4); text-align: left; }
+.topbar__rename { width: 100%; min-width: 0; }
+/* Full height, so a focus ring (2 + 2 px) or a field halo (3–4 px) is never clipped by the scroll box. */
+.topbar__actions { flex: 1; height: 100%; padding-inline: var(--ui-panel-gap); gap: var(--ui-panel-gap); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.topbar__actions > :not(.topbar__find) { flex: none; }
+.history-actions { gap: var(--ui-space-4); }
+.topbar__find, .local-link, .canvas-footer button, .panel-footer button { padding-inline: var(--ui-inline); height: var(--ui-control); border-radius: var(--ui-radius-control); }
+/* E-02 §4: 274 px preferred, the field family with a 12 px inset; spare room stays free for review and attention pills. */
+.topbar__find { flex: 0 1 calc(var(--ui-size-272) + var(--ui-size-2)); min-width: var(--ui-control); padding-inline: calc(var(--ui-inset) - var(--ui-line)); color: var(--ui-text-muted); overflow: hidden; }
+.topbar__find span:not(.bui-kbd) { text-overflow: ellipsis; overflow: hidden; }
+.topbar__find .bui-kbd,.panel-footer .bui-kbd { margin-left: auto; }
+.topbar__find svg,.local-link svg,.panel-footer svg,.canvas-footer svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.topbar__share { border-left: var(--studio-line); padding-inline: var(--ui-edge-panel) var(--ui-panel-gap); /* C-01 773:1: x1128–1424, the tab row's and the inspector's edges */ height: 100%; width: var(--studio-right); }
+.topbar__share .local-link { flex: 1; justify-content: center; }
+/* Comments 48 · Copy local link (the rest) · Preview 104 (C-01 §4.3), 32 high, 8 apart. */
+.topbar__share > .bui-btn { min-width: calc(3 * var(--ui-control) + var(--ui-inline)); }
+.topbar__more-menu { min-width: var(--ui-size-248); }
+/* C-02 897:310: the main menu is 264 wide, so the project name in its first row reads whole. */
+.topbar__main-menu { min-width: calc(var(--ui-control) * 8 + var(--ui-inline)); }
+.topbar__comments { display: inline-flex; align-items: center; flex: none; }
+.topbar__count { color: var(--ui-text-muted); font-variant-numeric: tabular-nums; padding-inline-end: var(--ui-space-4); }
+.topbar .panel-toggle--right, .topbar .topbar__more { display: none; }
+/* P-01 835:1: suggestions waiting read amber — the review wash with readable amber ink; hover and the open
+   panel layer the neutral hover and pressed fills over the wash, so the pill keeps its meaning. */
+.topbar .topbar__pill[aria-pressed] { background-color: var(--ui-warning-subtle); color: var(--ui-review-text); font-weight: var(--ui-weight-semibold); }
+.topbar .topbar__pill[aria-pressed]:hover { background-image: linear-gradient(var(--ui-hover), var(--ui-hover)); color: var(--ui-review-text); }
+.topbar .topbar__pill[aria-pressed="true"] { background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed)); }
+/* P-01: the agent's readiness is violet (its identity), neutral only on hover-less rest elsewhere. */
+.topbar .topbar__split > .topbar__ai { color: var(--ui-ai-text); }
+/* AI split (E-02 §9): one hover surface over both targets (84 + 32); the fine separator shows on hover,
+   press and focus-within, and each half still presses on its own. */
+.topbar .topbar__split { position: relative; border-radius: var(--ui-radius-control); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.topbar .topbar__split:hover { background: var(--ui-hover); }
+.topbar .topbar__split > .topbar__pill { margin: 0; background: none; }
+.topbar .topbar__split > .topbar__pill:active { background: var(--ui-pressed); }
+.topbar .topbar__split > .topbar__ai { min-width: var(--ui-size-84); padding-inline: var(--ui-inline); border-radius: var(--ui-radius-control) 0 0 var(--ui-radius-control); }
+.topbar .topbar__split > .topbar__pill--caret { position: relative; justify-content: center; width: var(--ui-control); padding: 0; border-radius: 0 var(--ui-radius-control) var(--ui-radius-control) 0; }
+.topbar .topbar__split > .topbar__pill--caret svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.topbar .topbar__split > .topbar__pill--caret::before { content: ""; position: absolute; left: 0; inset-block: var(--ui-inline); width: var(--ui-line); background: var(--ui-border); opacity: 0; transition: opacity var(--ui-dur-fast) var(--ui-ease); }
+.topbar .topbar__split:is(:hover, :focus-within) > .topbar__pill--caret::before { opacity: 1; }
+.topbar .topbar__split > .topbar__pill--caret:hover { color: var(--ui-text); }
+.local-link:hover,.panel-footer button:hover,.canvas-footer button:hover { background: var(--ui-hover); color: var(--ui-text); }
+.local-link,.panel-footer button,.canvas-footer button,.topbar__file-group > a { transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.local-link:active,.panel-footer button:active,.canvas-footer button:active { background: var(--ui-pressed); transition-duration: var(--ui-duration-80); }
+.topbar__file-group > a:hover { background: var(--ui-hover); }
+/* Keyboard focus in the chrome is one language (E-02 §5): an opaque 2 px ring with a 2 px gap, shown at
+   once; pointer use never leaves it. Find keeps the field focus (app.css); list rows use the inset ring. */
+.topbar :is(button, a):not(.topbar__find):focus-visible, .page-tools .topbar__page:focus-visible, .panel-footer button:focus-visible, .canvas-footer button:focus-visible {
+  outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); box-shadow: none; transition: none;
+}
+
+.rail { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--ui-list-gap); padding: var(--ui-inline) var(--ui-edge-inline) var(--ui-edge-inline) var(--ui-inline); height: var(--ui-editor-rail); flex: none; border-bottom: var(--studio-line); }
+/* C-01 773:116: 64 high including its divider, four 63 × 48 items 4 apart. */
+.rail button.bui-iconbtn { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ui-space-4); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+/* A selected control is primary text on the selection surface; the surface alone marks it. */
+.rail button[aria-pressed="true"].bui-iconbtn { color: var(--ui-text); background: var(--ui-accent-subtle); font-weight: var(--ui-weight-semibold); }
+/* I-01 §6: rail glyphs at the tool size, with its optical weight. */
+.rail button svg { width: var(--ui-icon-tool); height: var(--ui-icon-tool); --ui-icon-weight: var(--ui-icon-stroke-tool); }
+.panel-footer,.canvas-footer { flex: none; height: var(--ui-editor-footer); border-top: var(--studio-line); background: var(--ui-panel); padding-inline: var(--ui-inline); color: var(--ui-text-muted); }
+.panel-footer { margin-top: auto; }
+.panel-footer > button:first-child { flex: 1; }
+.canvas-footer { gap: var(--ui-space-4); }
+.canvas-footer > span { flex: 1; color: var(--ui-text); padding-left: var(--ui-inline); }
+.canvas-footer button { flex: none; }
+/* Pages open inline under the trigger (667:1): a sentence-case head, then rows that keep their scroll cap. */
+/* The list keeps its cap of five rows or 30% of the panel; the head sits outside the scroll viewport. */
+.pages-disclosure { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; max-height: calc(min(30%, 5 * var(--ui-row)) + var(--ui-control) + var(--ui-inline)); animation: pages-reveal var(--ui-dur) var(--ui-ease); transform-origin: top; }
+.pages-disclosure[data-closing] { animation: pages-collapse var(--ui-duration-120) var(--ui-ease) forwards; }
+@keyframes pages-reveal { from { opacity: 0; transform: translateY(calc(-1 * var(--ui-space-4))); } }
+@keyframes pages-collapse { to { opacity: 0; transform: translateY(calc(-1 * var(--ui-space-4))); } }
+.pages-head { display: flex; align-items: center; justify-content: space-between; height: var(--ui-control); margin-top: var(--ui-inline); padding-inline: var(--ui-panel-gap) var(--ui-edge-inline); flex: none; }
+.pages-head__title { font-weight: var(--ui-weight-medium); color: var(--ui-text); }
+.pages-head__count { color: var(--ui-text-muted); margin-inline-start: var(--ui-space-2); }
+.pages { display: flex; flex-direction: column; gap: var(--ui-list-gap); min-height: 0; overflow-y: auto; padding-inline: var(--ui-inline) var(--ui-edge-inline); flex: 0 1 auto; user-select: none; }
+.pages .page-row { height: var(--ui-row); flex: none; }
+.pages .page-row[data-active] { background: var(--ui-header); }
+.layers { user-select: none; padding-inline: var(--ui-inline) var(--ui-edge-inline); }
+/* C-01 773:116: 40 px screen rows and 32 px children, each a list gap apart (44 / 36 pitch); fills x8, 264
+   wide; disclosure 24 · object icon 16 · 8 · name, so a screen's name starts on x64; +16 per level.
+   Both pitches are measured by LayersSection (.layer-row-metric, --screen) for the virtual list. */
+.u-row-metric.layer-row-metric { height: calc(var(--ui-layer-row) + var(--ui-list-gap)); }
+.u-row-metric.layer-row-metric--screen { height: calc(var(--ui-layer-screen-row) + var(--ui-list-gap)); }
+.layer-row { --indent: calc(var(--depth) * var(--ui-panel-gap) + var(--ui-inset)); position: relative; display: flex; align-items: center; gap: var(--ui-inline); height: calc(var(--ui-layer-row) + var(--ui-list-gap)); padding-inline: calc(var(--depth) * var(--ui-panel-gap) + var(--ui-inline)) var(--ui-inline); border-radius: var(--ui-radius-control); }
+.layer-row[data-screen] { height: calc(var(--ui-layer-screen-row) + var(--ui-list-gap)); }
+/* A selected layer: primary text on the shared selection fill (panels.css). Component
+   identity stays in its diamond icon, so only plain icons follow the name. */
+/* P-01 835:1: blue identifies selection — the name and plain icon take the readable selection ink. */
+.layer-row[data-selected] .layer-row__name { color: var(--ui-selection-text); }
+.layer-row[data-selected]:not([data-ds], [data-component]) .layer-row__icon { color: var(--ui-selection-text); }
+.layer-row:focus-within .layer-row__actions { opacity: 1; }
+.layer-row .layer-row__icon svg { width: var(--ui-icon); height: var(--ui-icon); }
+/* E-02 §4 (667:1): 8 px gaps — page trigger · New screen (equal halves), then 12 px to
+   search 136 · Filter 64 · Collapse 32, then 12 px to the tree. */
+/* One edge system for the whole left panel: every surface (rail pills, these rows, page and layer rows)
+   spans 8 px in from both panel edges, so icons and text start on 16. */
+/* The rail pills and layer rows end 8 from the panel's outer edge, past its 1 px divider: so do these rows. */
+.page-tools,.layer-tools { padding: 0 calc(var(--ui-inline) - var(--ui-line)) 0 var(--ui-inline); gap: var(--ui-inline); flex: none; }
+/* Their contents start on 16 like the rail icons and layer disclosures: the search glyph sits 8 inside its field. */
+.layer-tools .layers-search { padding-inline: calc(var(--ui-inline) - var(--ui-line)); }
+.left-panel .bui-scroll__viewport { scrollbar-gutter: auto; } /* no phantom 10 px gutter on the right */
+.page-tools { padding-top: var(--ui-panel-gap); }
+.layer-tools { padding-block: var(--ui-stack) calc(var(--ui-stack) - var(--ui-list-gap) / 2); } /* the first row's fill sits 12 below, past its half list gap */
+.page-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } /* the picker and New screen are equal halves */
+.page-tools > .bui-btn { min-width: 0; }
+/* The page picker is a key like New screen beside it: same height, type, fill and lift. */
+.page-tools .topbar__page { min-width: 0; height: var(--ui-control); padding-inline: var(--ui-inline); gap: var(--ui-inline); border-radius: var(--ui-radius-control); color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); background: var(--ui-button-fill); box-shadow: var(--ui-button-lift); }
+.page-tools .topbar__page:hover { background: var(--ui-button-hover); }
+.page-tools .topbar__page > .u-truncate { flex: 1; min-width: 0; text-align: start; } /* the disclosure sits on the picker's end (C-01 773:116) */
+/* Atelier 419:1: the page's object icon at the shared icon size; the disclosure stays small and turns on open. */
+.page-tools .topbar__page > svg:first-child { width: var(--ui-icon); height: var(--ui-icon); }
+.page-tools .topbar__page > .topbar__page-chevron { width: var(--ui-size-14); height: var(--ui-size-14); color: var(--ui-text-muted); transition: transform var(--ui-duration-120) var(--ui-ease); }
+.page-tools .topbar__page[aria-expanded="true"] { background: var(--ui-button-hover); }
+.page-tools .topbar__page[aria-expanded="true"] > .topbar__page-chevron { transform: rotate(180deg); transition-duration: var(--ui-dur); }
+/* Filter is a filled control beside the search field, without its own outline (Atelier 457:74). */
+.layer-tools .bui-btn[data-variant="secondary"] { border-color: transparent; }
+.layer-tools .layers-search { flex: 1; min-width: 0; margin: 0; height: var(--ui-control); border-radius: var(--ui-radius-control); }
+.layer-tools__filter.bui-btn { flex: none; min-width: calc(2 * var(--ui-control)); padding-inline: var(--ui-inline); gap: var(--ui-list-gap); }
+.layer-tools__filter > svg:first-child { display: none; }
+.layer-tools__filter > svg:last-child { flex: none; width: var(--ui-size-12); height: var(--ui-size-12); }
+.filter-chip { align-self: start; margin: 0 var(--ui-inset) var(--ui-inline); }
+.layer-change { width: var(--ui-inline); height: var(--ui-inline); background: var(--ui-review); border-radius: var(--ui-radius-pill); flex: none; }
+.layer-status { display: inline-flex; align-items: center; gap: var(--ui-space-6); flex: none; height: var(--ui-row-quiet); padding-inline: var(--ui-inline); border-radius: var(--ui-radius-control); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); color: var(--ui-text); white-space: nowrap; }
+.layer-status--pending { background: var(--ui-warning-subtle); }
+.layer-status--editing { color: var(--ui-ai); padding-inline: var(--ui-space-4); }
+.layer-status .bui-spinner { width: var(--ui-size-12); height: var(--ui-size-12); }
+
+/* C-01 773:1: one 56 px band in all three modes (the editor header's height), 16 px edges from the panel's
+   outer edges: flat 32 px tabs 4 apart (Design · Inspect · AI chat), then Appearance and Versions as two 32 px
+   targets 4 apart on the right edge, so no hit target moves between tabs. No tray. The current tab is the
+   navigation pill (page tabs, components.css): pressed fill, primary text, 600. */
+.inspector-head { height: var(--ui-tool); flex: none; gap: var(--ui-list-gap); padding: 0 var(--ui-panel-gap) 0 var(--ui-edge-panel); border-bottom: var(--studio-line); }
+.inspector-head .bui-tabs__list { flex: 0 1 auto; min-width: 0; }
+/* 10 px label insets and a 4 px glyph gap keep Design · Inspect · AI chat (≈ 66 · 66 · 84) and both utilities on one 296 px row. */
+.inspector-head .bui-tabs__list .bui-tabs__trigger { padding-inline: var(--ui-space-10); gap: var(--ui-list-gap); transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.inspector-head .bui-tabs__trigger .pixel-companion { color: var(--ui-ai); }
+/* P-01 835:1: AI chat is the agent's place — current, it wears the violet wash and readable violet ink. */
+.inspector-head .bui-tabs__trigger[data-ai][data-state="active"] { background: var(--ui-ai-subtle); color: var(--ui-ai-text); }
+.inspector-head .bui-tabs__trigger:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); border-radius: var(--ui-radius-control); box-shadow: none; }
+.inspector-head__tools { display: flex; flex: none; gap: var(--ui-list-gap); margin-inline-start: auto; }
+.inspector-chat[data-state="active"] { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.right-panel__scroll .bui-section { padding: var(--ui-inset) var(--ui-panel-gap); gap: var(--ui-inline); }
+.right-panel__scroll :is(.bui-section__title,.bui-section__toggle) { font-size: var(--ui-fs-title); }
+.right-panel__scroll .bui-section__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.right-panel__scroll .bui-section__head { min-height: var(--ui-control); }
+
+/* Design inspector sections (Q-03 717:1; the row grid is in editor/panels.css "Inspector grid"): 8 px above and
+   below, 16 px content edges (the right one net of the scroll gutter), a 32 px heading row in 13/600 whose
+   actions end on the content edge. Empty 48, one row 88. The first section is the selection's identity:
+   a 56 px row, its name in the 16/600 heading style. */
+.right-panel { container: inspector / inline-size; }
+.right-panel__scroll .insp .bui-section { padding: var(--ui-inspector-gap) var(--insp-end) var(--ui-inspector-gap) calc(var(--ui-inspector-inset) - var(--ui-line)); gap: var(--ui-inspector-gap); }
+.right-panel__scroll .insp .bui-section__head { height: var(--ui-control); min-height: var(--ui-control); margin: 0; gap: var(--ui-action-gap); }
+.right-panel__scroll .insp :is(.bui-section__title, .bui-section__toggle) { font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.right-panel__scroll .insp > .bui-section:first-child { padding-block: var(--ui-inset); }
+.right-panel__scroll .insp > .bui-section:first-child .bui-section__title { font-size: var(--ui-fs-title); }
+/* C-01 761:1: the identity row is 56 high; its preset is 104 wide (3 controls + inline), 8 before the 32 px action. */
+.right-panel__scroll .insp-identity__select.bui-select { flex: none; width: calc(3 * var(--ui-control) + var(--ui-inline)); }
+.right-panel__scroll .insp > .bui-section:first-child .bui-section__head { gap: var(--ui-inline); }
+.insp-identity__icon { order: -1; display: grid; place-items: center; width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.insp-identity__icon svg { width: var(--ui-icon); height: var(--ui-icon); }
+.insp > .bui-section:first-child .bui-section__title { flex: 1; min-width: 0; }
+
+/* At its minimum width the Layers panel shortens Filter to its icon before search gets too short to use (E-02 §8). */
+@container left-panel (max-width: --panel-narrow) {
+  .layer-tools__filter.bui-btn { width: var(--ui-control); min-width: 0; padding: 0; }
+  .layer-tools__filter > :is(span, svg:last-child) { display: none; }
+  .layer-tools__filter > svg:first-child { display: block; }
+}
+@media (max-width: --toolbar-narrow) {
+  .topbar__actions { gap: var(--ui-space-4); padding-inline: var(--ui-inline); }
+  .topbar__share { width: auto; }
+  .local-link > span:not(.copy-glyph), .topbar__find .bui-kbd { display: none; }
+  /* C-02 897:1: Copy local link keeps its glyph in a whole 32 px square once its label goes, and Saved
+     contracts to its check in a 32 px slot (the word stays for assistive technology). */
+  .topbar__share .local-link { flex: none; width: var(--ui-control); padding-inline: 0; }
+  .topbar .sync-status:is([data-state="ok"], [data-state="saving"]) { width: var(--ui-control); justify-content: center; }
+  .topbar .sync-status:is([data-state="ok"], [data-state="saving"]) .sync-status__label { position: absolute; width: var(--ui-line); height: var(--ui-line); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: --editor-narrow) {
+  /* The layers are a drawer here, so the file region keeps its desktop 280 px column (C-02 897:1). */
+  .topbar__file-group { width: var(--ui-editor-layers); }
+  .editor:not([data-drawer="left"]) .left-panel { display: none; }
+  .editor .left-panel { position: absolute; inset-block: 0; z-index: var(--ui-z-40); width: min(100%,var(--left)); box-shadow: var(--ui-shadow-pop); }
+  .editor .right-panel { width: var(--ui-editor-inspector); }
+  /* Undo, Redo and Preview stay at laptop width (Atelier E-01b 550:1); Find shortens. */
+  .resize-handle,.topbar__find span { display: none; }
+  .topbar__find { flex: none; width: var(--ui-control); }
+}
+@media (max-width: --editor-small) {
+  .editor:not([data-drawer="right"]) .right-panel { display: none; }
+  .editor .right-panel { position: absolute; inset-block: 0; right: 0; z-index: var(--ui-z-40); width: min(100%,var(--ui-editor-inspector)); box-shadow: var(--ui-shadow-pop); }
+  /* Phone bar (Atelier E-01b 554:1): logo, file name, Undo, Redo, Layers, Inspector, More — 44 px
+     targets in one row. The groups dissolve so their controls can be ordered as one bar. */
+  .topbar { padding-inline: var(--ui-space-4); gap: var(--ui-space-2); }
+  .topbar :is(.topbar__file-group, .topbar__actions, .topbar__share, .history-actions) { display: contents; }
+  .topbar .bui-iconbtn { width: var(--ui-size-44); height: var(--ui-size-44); flex: none; }
+  .topbar__file-group > a { order: 0; flex: none; padding-inline: var(--ui-space-4); }
+  .topbar__crumb { order: 1; flex: 1; min-width: 0; }
+  .history-actions > * { order: 2; }
+  .topbar__actions > :is(.sync-status, .topbar__missing, .topbar__pill[data-tone="attention"]) { order: 3; }
+  .topbar .panel-toggle--left { order: 4; }
+  .topbar .panel-toggle--right { order: 5; display: inline-flex; }
+  .topbar .topbar__more { order: 6; display: inline-flex; }
+  /* In More, or elsewhere on the phone: review is the canvas review bar, AI chat an inspector tab. */
+  .topbar .topbar__menu, .topbar .topbar__find, .topbar .topbar__split, .topbar__actions > .topbar__pill:not([data-tone="attention"]),
+  .topbar__comments, .topbar__share .local-link, .topbar__share .bui-btn,
+  .topbar__actions .sync-status[data-state="ok"] { display: none; }
+  /* A recovery that needs a decision gets its own 60 px row under the bar (E-02 671:1), so Undo, the
+     panel toggles and More keep their places; Retry and Resolve become 88 × 44 targets. */
+  .editor { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .topbar { flex-wrap: wrap; min-height: var(--ui-editor-topbar); padding-block: var(--ui-space-6); }
+  .topbar .sync-status:is([data-state="warn"], [data-state="error"]) { order: 9; flex: 1 0 100%; justify-content: space-between; height: var(--ui-size-54); margin-top: var(--ui-space-6); padding-inline: var(--ui-space-12) var(--ui-space-4); border-top: var(--studio-line); }
+  .topbar .sync-status__btn { height: var(--ui-size-44); min-width: var(--ui-size-88); justify-content: center; }
+  /* Touch drawers (E-02 663:1, 663:112): 44 px page, search, filter and collapse targets; a 200 px tab
+     surface (56 · 58 · 70) with 44 px utilities in the same 64 px band. */
+  .page-tools .topbar__page, .page-tools > .bui-btn, .layer-tools .layers-search, .layer-tools .bui-btn, .pages .page-row { height: var(--ui-size-44); }
+  /* C-01 811:1: every layer row is a 44 px target, a list gap apart (48 pitch). */
+  .editor { --ui-layer-row: var(--ui-touch); --ui-layer-screen-row: var(--ui-touch); }
+  .layer-tools .bui-iconbtn, .pages-head .bui-iconbtn, .inspector-head__tools .bui-iconbtn { --s: var(--ui-size-44); }
+  .layer-tools__filter.bui-btn { width: var(--ui-size-44); min-width: 0; padding: 0; }
+  .layer-tools__filter > :is(span, svg:last-child) { display: none; }
+  .layer-tools__filter > svg:first-child { display: block; }
+  .inspector-head .bui-tabs__trigger { padding-inline: var(--ui-space-4); }
+}
+@container (max-width: --editor-short) {
+  .canvas-footer button span { display: none; }
+}
+@container (max-width: --editor-small) {
+  .tb-label { display: none; }
+  .toolbar :is(.tb-btn,.tb-chev) { min-width: var(--ui-size-24); height: var(--ui-size-36); padding: 0; }
+  .tb-split .tb-chev { position: static; border-radius: var(--ui-radius-toolbar); }
+  .tb-split .tb-btn svg { translate: none; }
+  .toolbar .tb-btn { min-width: var(--ui-size-32); }
+}
+@container (max-width: --workspace-small) {
+  .toolbar { padding: var(--ui-space-4); }
+  .toolbar .tb-btn { min-width: var(--ui-size-28); }
+}
+@media (max-height: --editor-short) {
+  .tb-label { display: none; }
+  .toolbar :is(.tb-btn,.tb-chev) { height: var(--ui-size-36); padding-bottom: 0; }
+}

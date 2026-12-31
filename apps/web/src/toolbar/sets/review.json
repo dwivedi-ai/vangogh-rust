@@ -1,0 +1,14 @@
+{
+  "id": "review",
+  "name": "Review",
+  "description": "Pick elements, comment, and review AI suggestions.",
+  "groups": [
+    { "kind": "single", "items": ["select-elements"] },
+    { "kind": "single", "items": ["interact"] },
+    { "kind": "single", "items": ["comment"] },
+    { "kind": "single", "items": ["hand"] },
+    { "kind": "separator" },
+    { "kind": "single", "items": ["ask-ai"], "accent": "ai" },
+    { "kind": "single", "items": ["measure"] }
+  ]
+}

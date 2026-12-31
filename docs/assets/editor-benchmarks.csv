@@ -1,0 +1,5 @@
+metric,statistic,unit,main_c278e85,development_8bba728,target
+10 MB file open,median of 3,ms,2932.7,859.9,2000
+Zoom at 100 % (100000 rectangles),p99,ms,29.1,20.4,33
+Zoom at 400 % (100000 rectangles),p99,ms,26.4,18,33
+Zoom at fit-all (100000 rectangles),p99,ms,24.7,17.2,33

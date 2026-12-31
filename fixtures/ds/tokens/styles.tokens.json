@@ -1,0 +1,306 @@
+{
+  "text": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.display.size}",
+        "fontWeight": "{type.display.weight}",
+        "letterSpacing": "{type.display.tracking}",
+        "lineHeight": "{type.display.line-height}"
+      },
+      "$description": "Hero name, page titles (Writing, Projects, 404)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "heading-1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.heading-1.size}",
+        "fontWeight": "{type.heading-1.weight}",
+        "letterSpacing": "{type.heading-1.tracking}",
+        "lineHeight": "{type.heading-1.line-height}"
+      },
+      "$description": "Post and project titles",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "heading-2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.heading-2.size}",
+        "fontWeight": "{type.heading-2.weight}",
+        "letterSpacing": "{type.heading-2.tracking}",
+        "lineHeight": "{type.heading-2.line-height}"
+      },
+      "$description": "Numbered section headings",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "heading-3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.heading}",
+        "fontSize": "{type.heading-3.size}",
+        "fontWeight": "{type.heading-3.weight}",
+        "letterSpacing": "{type.heading-3.tracking}",
+        "lineHeight": "{type.heading-3.line-height}"
+      },
+      "$description": "Prose h2",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "heading-4": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.heading}",
+        "fontSize": "{type.heading-4.size}",
+        "fontWeight": "{type.heading-4.weight}",
+        "letterSpacing": "{type.heading-4.tracking}",
+        "lineHeight": "{type.heading-4.line-height}"
+      },
+      "$description": "Prose h3",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.heading}",
+        "fontSize": "{type.title.size}",
+        "fontWeight": "{type.title.weight}",
+        "letterSpacing": "{type.title.tracking}",
+        "lineHeight": "{type.title.line-height}"
+      },
+      "$description": "List item titles: essays, projects, focus terms",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "lead": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.lead.size}",
+        "fontWeight": "{type.lead.weight}",
+        "letterSpacing": "{type.lead.tracking}",
+        "lineHeight": "{type.lead.line-height}"
+      },
+      "$description": "Subtitle under a page title (italic in Site)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": "{type.body.size}",
+        "fontWeight": "{type.body.weight}",
+        "letterSpacing": "{type.body.tracking}",
+        "lineHeight": "{type.body.line-height}"
+      },
+      "$description": "Running text and section decks",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "body-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": "{type.body-small.size}",
+        "fontWeight": "{type.body-small.weight}",
+        "letterSpacing": "{type.body-small.tracking}",
+        "lineHeight": "{type.body-small.line-height}"
+      },
+      "$description": "Item descriptions, callouts, dialog text",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "quote": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.quote.size}",
+        "fontWeight": "{type.quote.weight}",
+        "letterSpacing": "{type.quote.tracking}",
+        "lineHeight": "{type.quote.line-height}"
+      },
+      "$description": "Block quotes and notes (italic in Site)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "ui": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.ui}",
+        "fontSize": "{type.ui.size}",
+        "fontWeight": "{type.ui.weight}",
+        "letterSpacing": "{type.ui.tracking}",
+        "lineHeight": "{type.ui.line-height}"
+      },
+      "$description": "Buttons, nav links, inputs, footer",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.ui}",
+        "fontSize": "{type.label.size}",
+        "fontWeight": "{type.label.weight}",
+        "letterSpacing": "{type.label.tracking}",
+        "lineHeight": "{type.label.line-height}"
+      },
+      "$description": "Eyebrows, meta lines, field labels (uppercase in Site)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "code": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": "{type.code.size}",
+        "fontWeight": "{type.code.weight}",
+        "letterSpacing": "{type.code.tracking}",
+        "lineHeight": "{type.code.line-height}"
+      },
+      "$description": "Code blocks and inline code",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.ui}",
+        "fontSize": "{type.caption.size}",
+        "fontWeight": "{type.caption.weight}",
+        "letterSpacing": "{type.caption.tracking}",
+        "lineHeight": "{type.caption.line-height}"
+      },
+      "$description": "Figure captions",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "diagram": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.diagram}",
+        "fontSize": "{type.diagram.size}",
+        "fontWeight": "{type.diagram.weight}",
+        "letterSpacing": "{type.diagram.tracking}",
+        "lineHeight": "{type.diagram.line-height}"
+      },
+      "$description": "Diagram node and edge labels",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    }
+  },
+  "effect": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Cards that lift on hover; toasts",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Menus, popovers, dialogs (docs/18 popover elevation)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+vanGogh
+Copyright 2026 Ankit Dwivedi
+
+Created and maintained by Ankit Dwivedi.
+
+Licensed under the Apache License, Version 2.0.
+Vendored claude-adapter and bundled fonts retain their own licenses:
+- tools/claude-adapter/LICENSE (MIT)
+- packages/ui/src/fonts/OFL-LICENSE.txt (SIL Open Font License)
+- crates/vangogh-render/fonts/OFL-LICENSE.txt (SIL Open Font License)
+
+In the local release archive, the font notices are licenses/ui-fonts.txt and
+licenses/renderer-fonts.txt. See licenses/web.md and licenses/rust.txt for the
+editor and native dependencies. Playwright Core notices are in
+node_modules/playwright-core. The bridge's Python notices are in
+tools/claude-adapter/python-licenses and each installed distribution's
+license directory.

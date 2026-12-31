@@ -1,0 +1,63 @@
+{
+  "name": "ds-onboarding",
+  "description": "On the reference design system: an onboarding step.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Welcome\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Welcome"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design onboarding step 2 of 3: a progress bar, a heading and a short explanation of what vanGogh's sessions are, and Continue (primary) and Back.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Welcome",
+      "component": "Progress",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Welcome",
+      "component": "Button",
+      "props": {
+        "Kind": "primary"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "instances",
+      "within": "Welcome",
+      "component": "Button",
+      "min": 2
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Welcome",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Welcome",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Welcome"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Welcome"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

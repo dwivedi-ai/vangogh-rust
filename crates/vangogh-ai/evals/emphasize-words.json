@@ -1,0 +1,13 @@
+{
+  "name": "emphasize-words",
+  "description": "Rich text: style two words inside a sentence, leave the rest alone.",
+  "fixture": "<Screen name=\"Promo\" device=\"phone\"><Text name=\"Headline\" x=24 y=80 w=345 size=24 weight=400 fill=\"#1E1E1E\">Start your free trial today</Text></Screen>",
+  "scope": ["Headline"],
+  "prompt": "Make just the words “free trial” bold and blue (#1473E6). Keep the rest of the sentence as it is.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "textStyled", "layer": "Headline", "text": "free trial", "minWeight": 600, "color": "#1473E6", "restUnchanged": true },
+    { "check": "equals", "layer": "Headline", "path": "text.characters", "value": "Start your free trial today" },
+    { "check": "finished" }
+  ]
+}

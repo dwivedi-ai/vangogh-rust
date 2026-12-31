@@ -1,0 +1,191 @@
+/* Layers */
+/* Page rows (E-02 667:1): 32 px, 8 px inside; the current page is a raised surface with a blue page icon
+   and a check — shapes that keyboard focus (an inset ring) never imitates. */
+.page-row { display: flex; align-items: center; gap: var(--ui-inline); height: var(--ui-row); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); text-align: left; transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.page-row svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.page-row__name { flex: 1; min-width: 0; }
+.page-row__count { min-width: var(--ui-icon); text-align: end; color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-normal); font-variant-numeric: tabular-nums; flex: none; }
+.page-row__check { display: grid; place-items: center; width: var(--ui-icon); color: var(--ui-focus-color); flex: none; }
+.page-row[data-active] > svg { color: var(--ui-focus-color); }
+.page-row:hover { background: var(--ui-hover); color: var(--ui-text); }
+.page-row:active { background: var(--ui-pressed); transition-duration: var(--ui-duration-80); }
+.page-row:focus-visible, .layer-row:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-size-2)); box-shadow: none; }
+.page-row[data-active] { color: var(--ui-text); font-weight: var(--ui-weight-medium); }
+.page-row__rename, .layer-row__rename { flex: 1; min-width: 0; height: var(--ui-size-22); }
+.pages__loading { padding: var(--ui-space-8); }
+/* One outline at a time (E-02 §9): hover is a fill only; selected is the selection fill;
+   keyboard focus is the dedicated ring, drawn as an outline. */
+.layer-row { transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); border-block: calc(var(--ui-list-gap) / 2) solid transparent; background-clip: padding-box; } /* the virtual list keeps its fixed pitch; fills sit a list gap apart and never touch */
+.layer-row:hover, .layer-row[data-hover] { background: var(--ui-hover); }
+.layer-row[data-selected] { background: var(--ui-accent-subtle); }
+.layer-row[data-hidden] .layer-row__name, .layer-row[data-hidden] .layer-row__icon { opacity: var(--ui-opacity-0-45); }
+.layer-row[data-locked] .layer-row__name { color: var(--ui-text-muted); }
+/* C-01 773:116: a 24 px disclosure slot (the 16 px glyph centred), then the object icon right after it — the
+   row's 8 px gap is taken back — so names start 32 past the disclosure's start. The press target spans the
+   row's fill height. */
+.layer-row__twisty { position: relative; width: var(--ui-row-quiet); height: var(--ui-row-quiet); display: grid; place-items: center; color: var(--ui-text-muted); flex: none; margin-inline-end: calc(-1 * var(--ui-inline)); border-radius: var(--ui-radius-inset); }
+.layer-row__twisty::before { content: ""; position: absolute; inset-block: calc((var(--ui-row-quiet) - var(--ui-layer-row)) / 2); inset-inline: 0; }
+.layer-row__twisty:hover { color: var(--ui-text); }
+.layer-row__twisty svg { width: var(--ui-icon); height: var(--ui-icon); transition: transform var(--ui-dur-fast); }
+.layer-row__twisty[data-open] svg { transform: rotate(90deg); }
+.layer-row__icon { width: var(--ui-icon); display: grid; place-items: center; color: var(--ui-text-muted); flex: none; }
+.layer-row__icon svg { width: var(--ui-icon); height: var(--ui-icon); }
+.layer-row[data-component] .layer-row__icon { color: var(--ui-component); }
+.layer-row[data-component] .layer-row__name { color: var(--ui-component-text); }
+.layer-row__name { flex: 1; }
+.layer-row__actions { display: flex; gap: var(--ui-list-gap); opacity: 0; transition: opacity var(--ui-dur-fast) var(--ui-ease); }
+.layer-row:hover .layer-row__actions { opacity: 1; }
+.layer-row__actions .bui-iconbtn[data-pinned] { opacity: 1; }
+.layer-row .layer-row__actions:has([data-pinned]) { opacity: 1; }
+.layer-row__actions .bui-iconbtn[data-inherited] { opacity: var(--ui-opacity-0-4); cursor: default; }
+
+/* Components / skills */
+.skill-list { display: flex; flex-direction: column; padding-bottom: var(--ui-space-8); }
+.skill-row { position: relative; display: flex; align-items: flex-start; }
+.skill-row:hover { background: var(--ui-hover); }
+.skill-row__main { display: flex; gap: var(--ui-space-10); align-items: flex-start; flex: 1; min-width: 0; padding: var(--ui-space-8) var(--ui-space-8) var(--ui-space-8) var(--ui-space-12); text-align: left; border-radius: 0; }
+.skill-row__main:focus-visible { box-shadow: inset var(--ui-focus); }
+.skill-row--loading { gap: var(--ui-space-10); padding: var(--ui-space-10) var(--ui-space-12); }
+.skill-row__icon { width: var(--ui-size-14); height: var(--ui-size-14); margin-top: var(--ui-line); color: var(--ui-scope); flex: none; }
+.skill-row__icon--bad { color: var(--ui-danger); }
+.skill-row__text { display: flex; flex-direction: column; gap: var(--ui-space-2); min-width: 0; flex: 1; }
+.skill-row__name { font-size: var(--ui-size-11); }
+.skill-row__desc { color: var(--ui-text-muted); line-height: var(--ui-size-16); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.skill-row[data-invalid] .skill-row__desc { color: var(--ui-danger); }
+.skill-row__run { padding: var(--ui-space-6) var(--ui-space-8) 0 0; opacity: 0; transition: opacity var(--ui-dur-fast); }
+.skill-row:hover .skill-row__run, .skill-row:focus-within .skill-row__run { opacity: 1; }
+.skill-head { display: inline-flex; align-items: center; gap: var(--ui-space-4); min-width: 0; margin-left: calc(-1 * var(--ui-space-6)); text-transform: none; letter-spacing: 0; }
+.skill-detail { display: flex; flex-direction: column; gap: var(--ui-space-10); padding: var(--ui-space-12); }
+.skill-detail__meta { display: flex; flex-direction: column; gap: var(--ui-space-8); align-items: flex-start; }
+.skill-detail__badges { display: flex; align-items: center; gap: var(--ui-space-8); font-size: var(--ui-fs-label); }
+.skill-detail__desc { margin: 0; line-height: var(--ui-size-18); }
+.skill-detail__facts { margin: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.skill-detail__run { display: inline-flex; }
+.skill-editor__label { font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); margin-top: var(--ui-space-4); }
+.skill-editor { width: 100%; min-height: var(--ui-size-280); resize: vertical; padding: var(--ui-space-10); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-control); background: var(--ui-canvas); color: var(--ui-text); font-family: var(--ui-font-mono, "Geist Mono", monospace); font-size: var(--ui-size-11-5); line-height: var(--ui-size-18); tab-size: 2; outline: none; }
+.skill-editor:focus { border-color: var(--ui-accent); box-shadow: 0 0 0 var(--ui-line) var(--ui-accent); }
+.skill-editor[readonly] { color: var(--ui-text-muted); }
+.skill-editor__bar { display: flex; justify-content: flex-end; gap: var(--ui-space-6); }
+.skill-problems { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ui-space-4); }
+.skill-problems li { display: flex; gap: var(--ui-space-6); align-items: flex-start; line-height: var(--ui-size-16); }
+.skill-problems svg { width: var(--ui-size-13); height: var(--ui-size-13); color: var(--ui-danger); flex: none; margin-top: var(--ui-line); }
+.skill-problems__line { color: var(--ui-text-muted); margin-right: var(--ui-space-6); }
+
+/* ---------- Right panel ---------- */
+.right-panel__tabs { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; }
+.right-panel .bui-section { min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-inline); }
+.prop-note { color: var(--ui-text-muted); line-height: var(--ui-size-16); }
+.prop-row { display: grid; grid-template-columns: var(--ui-size-64) minmax(0, 1fr); align-items: center; gap: var(--ui-inline); }
+.prop-label { color: var(--ui-text-muted); }
+.seg-row { display: flex; justify-content: space-between; gap: var(--ui-inline); }
+.seg-row .seg { background: var(--ui-canvas); border-color: transparent; }
+/* A paint: its field, then show/hide and remove in their own action slots (Q-03: 224 + 4 + 32 + 4 + 32). */
+.paint-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: var(--ui-control); column-gap: var(--ui-action-gap); align-items: center; min-width: 0; }
+/* Colour fields use the DS-06 field surround (tokens.css --ui-field-*) and the field anatomy: the swatch in
+   the prefix slot, the value after it, the opacity's % at the end inset. One edge and one halo for the
+   whole field while its hex or opacity is being typed; the swatch keeps its own keyboard ring. */
+.fill-row { display: flex; align-items: center; gap: var(--ui-field-pad); height: var(--ui-control); min-width: 0; padding: 0 calc(var(--ui-field-pad) - var(--ui-line)); border-radius: var(--ui-radius-control);
+  background: var(--ui-field-fill); border: var(--ui-line) solid var(--ui-field-edge);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease); }
+.fill-row:hover { background: var(--ui-field-hover); border-color: var(--ui-field-hover-edge); }
+.fill-row:has(input:focus) { background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); transition-duration: var(--ui-dur); }
+.fill-row .fill-row__pct.bui-num, .fill-row .fill-row__pct.bui-num:hover, .fill-row .fill-row__pct.bui-num:focus-within { background: transparent; border-color: transparent; box-shadow: none; }
+.fill-row[data-hidden] .fill-row__swatch, .fill-row[data-hidden] .fill-row__hex { opacity: var(--ui-opacity-0-45); }
+.fill-row__swatch { position: relative; width: var(--ui-field-prefix); height: var(--ui-field-prefix); border-radius: var(--ui-size-4); flex: none; cursor: pointer; padding: 0; border: 0;
+  background: repeating-conic-gradient(var(--ui-checker) 0 25%, var(--ui-white) 0 50%) 0 0 / var(--ui-size-8) var(--ui-size-8); box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-18); }
+/* A 24 px target around the 16 px swatch (E-02 §4). */
+.fill-row__swatch::before { content: ""; position: absolute; inset: calc(-1 * var(--ui-space-4)); }
+/* Focus is its own layer: a blue ring with a clear gap, distinct from the open swatch's accent ring. */
+.fill-row__swatch:focus-visible { box-shadow: none; outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); }
+.fill-row__chip { position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-18); border-radius: inherit; }
+.fill-row__hex { flex: 1; min-width: 0; width: 0; align-self: stretch; height: auto; margin-block: calc(-1 * var(--ui-line)); background: none; border: 0; outline: none; text-transform: uppercase; font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); color: var(--ui-text); padding: 0; }
+.fill-row__hex:focus-visible { box-shadow: none; }
+/* The opacity: a bare number whose % ends at the field's end inset. */
+.fill-row .fill-row__pct.bui-num { width: calc(var(--ui-control) + var(--ui-field-prefix)); flex: none; align-self: stretch; height: auto; margin-block: calc(-1 * var(--ui-line)); gap: 0; padding: 0; border: 0; background: transparent; }
+.fill-row .fill-row__pct .bui-num__label { display: none; }
+.fill-row .fill-row__pct input { text-align: right; padding: 0; }
+.fill-row .fill-row__pct .bui-num__suffix { padding: 0; }
+.fill-row .bui-iconbtn { flex: none; }
+
+/* ---------- Inspector grid (C-01 761:1 / 763:1 / 817:1, retuned from Q-03 717:1) ----------
+   One system for every Design section, defined once here; sections only pick a row shape.
+   - Edges: 16 px from the panel's outer edges on both sides (the left one includes the 1 px divider), so the
+     column is 296 at 328 and 288 at 320; the right one is net of the scroll gutter. Section padding and the
+     heading row live with the other right-panel section rules (studio.css).
+   - Rhythm: 8 px between rows and between fields (--ui-inspector-gap); lists of values 4 (--ui-list-gap).
+     Sections are 48 collapsed, 88 with one row, 128 with two.
+   - Controls: fields, selects, choices and action slots are all 32 (--ui-control). 24 (--ui-segment) only
+     for a control inside a field, 4 px in (--ui-segment-inset), radii concentric.
+   - Field anatomy: 8 px in, a 16 px prefix (label, icon or swatch), 8 px, the value at 32; a unit ends 8 px in.
+   - Row shapes: two or three equal columns; fields + one action slot (8 px apart); a field with its own
+     action slots (4 px apart, --ui-action-gap); choices as flat 32 px targets 4 apart, never in a tray. */
+.insp { --insp-end: calc(var(--ui-inspector-inset) - (100cqi - 100%)); }
+.insp .binding-anchor { display: grid; min-width: 0; }
+.insp :is(.grid2, .grid4, .position-fields) { gap: var(--ui-inspector-gap); }
+.insp .position-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fx-rows { display: flex; flex-direction: column; }
+.insp :is(.paint-rows, .fx-rows, .export, .pos-block, .cons__selects, .mode-rows, .grid-cell, .stroke-sides) { gap: var(--ui-inspector-gap); }
+.insp .mode-rows { margin: 0; }
+
+/* Action slots: every icon action is a 32 px slot; in a section heading they end on the content edge. */
+.insp .bui-iconbtn, .insp .bui-iconbtn[data-size="sm"] { --s: var(--ui-control); }
+
+/* Fields */
+.insp .bui-num { gap: var(--ui-field-pad); padding: 0 calc(var(--ui-field-pad) - var(--ui-line)); }
+.insp .bui-num__label { width: var(--ui-field-prefix); }
+.insp .bui-num__label svg { width: var(--ui-icon); height: var(--ui-icon); }
+.insp .bui-num__label:empty { display: none; }
+.insp .bui-num input { padding: 0; }
+.insp .bui-num__suffix { padding: 0; }
+.insp :is(.bui-select, .bui-input) { padding: 0 calc(var(--ui-field-pad) - var(--ui-line)); }
+
+/* Choices (C-01 761:1): flat 32 px targets, 4 apart, straight on the panel — no inset tray. Hover is the
+   quiet fill; the chosen one is the selection fill with primary text (IconButton data-active). */
+.insp :is(.seg, .align-row) { display: flex; gap: var(--ui-list-gap); height: var(--ui-control); min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.insp :is(.seg, .align-row) .bui-iconbtn { --s: var(--ui-control); flex: 1 1 0; width: auto; min-width: 0; border-radius: var(--ui-radius-control); }
+/* Alignment: six 40 px targets and the 32 px overflow, 4 apart, across the whole column. */
+.insp .align-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) var(--ui-control); }
+/* A row of choices: two equal columns; a lone action ends on the content edge. */
+.insp .seg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-inspector-gap); align-items: center; }
+.insp .seg-row > :not(.seg) { grid-column: 2; justify-self: end; display: flex; }
+/* Auto-layout direction: four 61 px choices, then 8 and its 32 px utility on the content edge. */
+.insp .seg-row.al-dir { grid-template-columns: minmax(0, 1fr) var(--ui-control); }
+
+/* Two fields + one action slot, 8 px apart (Q-03: 124 + 8 + 124 + 8 + 32): Appearance (opacity, radius,
+   smoothing) and padding (layout.css .al-pad). */
+.insp .appearance-fields:has(.radius-field) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--ui-control); }
+.insp .radius-field { display: contents; }
+/* Opacity alone (text, groups): one field across the column (C-01 761:1). */
+.insp .appearance-fields:not(:has(.radius-field)) { grid-template-columns: minmax(0, 1fr); }
+
+/* Effects and layout guides (C-01 761:1: 216 + 8 + 32 + 8 + 32): one field whose prefix slot is its settings
+   control (a 24 px control 4 px in, its glyph on the field's 16 px prefix), the value at 32; then show and
+   remove as action slots 8 apart. The field surround is drawn once behind the first two columns. */
+.insp .fx-row { position: relative; display: grid; grid-template-columns: var(--ui-control) minmax(0, 1fr) var(--ui-control) var(--ui-control); gap: var(--ui-inline); align-items: center; height: var(--ui-control); padding: 0; border-radius: 0; background: none; isolation: isolate; }
+.insp .fx-row::before { content: ""; grid-row: 1; grid-column: 1 / 3; align-self: stretch; z-index: var(--ui-z-behind); border-radius: var(--ui-radius-control); background: var(--ui-field-fill); border: var(--ui-line) solid var(--ui-field-edge); transition: background-color var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease); }
+.insp .fx-row:has(> .fx-row__type:hover, > .bui-iconbtn:first-child:hover)::before { background: var(--ui-field-hover); border-color: var(--ui-field-hover-edge); }
+.insp .fx-row:has(> .fx-row__type:is(:focus-visible, [data-state="open"]))::before { background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); }
+.insp .fx-row > .bui-iconbtn:first-child { --s: var(--ui-segment); grid-row: 1; grid-column: 1; justify-self: start; margin-inline-start: var(--ui-segment-inset); border-radius: var(--ui-radius-inset); }
+.insp .fx-row > .fx-row__type { grid-row: 1; grid-column: 2; margin-inline-start: calc(-1 * var(--ui-inline)); min-width: 0; }
+.insp .fx-row__type.bui-select { height: var(--ui-control); padding-inline: 0 calc(var(--ui-field-pad) - var(--ui-line)); background: none; border-color: transparent; box-shadow: none; outline: none; }
+.insp span.fx-row__type { padding: 0; line-height: var(--ui-control); }
+
+
+/* Page panel (nothing selected): canvas colour and the file's resources. Restored after the inspector-grid rewrite dropped them. */
+.page-canvas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--ui-size-148)); align-items: center; gap: var(--ui-inline); }
+.page-canvas__label { color: var(--ui-text-muted); }
+.fill-row__hash { color: var(--ui-text-muted); font-size: var(--ui-size-11); margin-inline-end: calc(-1 * var(--ui-space-4)); }
+/* The page panel shares the inspector's edges: text 16 from the panel's outer edges (the divider included),
+   net of the scroll gutter; resource rows' fills reach 8 past them on both sides. */
+.right-panel__scroll .page-inspector .bui-section { padding-inline: calc(var(--ui-inspector-inset) - var(--ui-line)) calc(var(--ui-inspector-inset) - var(--ui-scroll-gutter)); }
+.inspector-resources { display: flex; flex-direction: column; padding: var(--ui-inset) calc(var(--ui-inline) - var(--ui-scroll-gutter)) var(--ui-inset) calc(var(--ui-inline) - var(--ui-line)); border-bottom: var(--ui-line) solid var(--ui-border); }
+.inspector-resources:last-child { padding-block: var(--ui-inline); }
+.resource-row { display: flex; align-items: center; gap: var(--ui-inline); width: 100%; height: var(--ui-size-40); padding-inline: var(--ui-inline); border-radius: var(--ui-radius-control); color: var(--ui-text); text-align: start; flex: none; }
+button.resource-row:hover { background: var(--ui-hover); }
+button.resource-row:active { background: var(--ui-pressed); }
+.resource-row > svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; }
+.resource-row__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resource-row__meta { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.resource-row--static { padding-inline-end: 0; }
+.document-font > .font-pick { flex: 1; min-width: 0; }

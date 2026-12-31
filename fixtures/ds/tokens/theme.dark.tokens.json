@@ -1,0 +1,553 @@
+{
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{dark.bg.canvas}",
+        "$description": "Page and app background",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{dark.bg.surface}",
+        "$description": "Panels, cards, list rows, inputs",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{dark.bg.raised}",
+        "$description": "Menus, popovers, dialogs, toasts (with effect/overlay)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{dark.bg.sunken}",
+        "$description": "Wells: inline code, search fields, track of a switch or progress bar",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{dark.bg.code}",
+        "$description": "Fenced code blocks",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{dark.bg.inverse}",
+        "$description": "Tooltips and the companies band: the one opposite surface",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{dark.bg.hover}",
+        "$description": "Hover wash over any surface",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{dark.bg.pressed}",
+        "$description": "Pressed wash (transient; selected rows use bg/accent-subtle)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{dark.bg.accent}",
+        "$description": "Primary button, checked controls, active indicator",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{dark.bg.accent-hover}",
+        "$description": "Primary button hover and pressed",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "{dark.bg.accent-subtle}",
+        "$description": "Selected rows, callouts, text selection, info banners",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{dark.bg.danger}",
+        "$description": "Destructive button",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": "{dark.bg.danger-hover}",
+        "$description": "Destructive button hover and pressed",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{dark.bg.danger-subtle}",
+        "$description": "Error banners and invalid fields",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{dark.bg.success-subtle}",
+        "$description": "Success banners",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{dark.bg.warning-subtle}",
+        "$description": "Warning banners",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{dark.bg.scrim}",
+        "$description": "Behind modal dialogs and sheets",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{dark.text.primary}",
+        "$description": "Headings, body, values",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{dark.text.secondary}",
+        "$description": "Descriptions, meta, labels, placeholders",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{dark.text.disabled}",
+        "$description": "Disabled controls only (WCAG exempts inactive components)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{dark.text.on-accent}",
+        "$description": "Labels on bg/accent",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "{dark.text.on-danger}",
+        "$description": "Labels on bg/danger",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{dark.text.on-inverse}",
+        "$description": "Text on bg/inverse",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{dark.text.code}",
+        "$description": "Text in fenced code blocks",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{dark.text.link}",
+        "$description": "Inline links and link buttons",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{dark.text.accent}",
+        "$description": "Active nav item, link hover, accent labels, tech stack lines",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "tag": {
+        "$type": "color",
+        "$value": "{dark.text.tag}",
+        "$description": "Category tags in meta lines",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{dark.text.danger}",
+        "$description": "Error messages and destructive links",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{dark.text.success}",
+        "$description": "Success messages",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{dark.text.warning}",
+        "$description": "Warning messages",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{dark.border.subtle}",
+        "$description": "Separators and card edges (visible: at least 1.15:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{dark.border.control}",
+        "$description": "Input, checkbox, radio and select boundaries (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{dark.border.focus}",
+        "$description": "Focus ring, 2 px (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{dark.border.accent}",
+        "$description": "Selected card or tab indicator (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{dark.border.danger}",
+        "$description": "Invalid field boundary (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{dark.border.link}",
+        "$description": "Resting underline of links: the shape cue that marks a link (WCAG 1.4.1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{dark.icon.primary}",
+        "$description": "Icons beside primary text",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{dark.icon.secondary}",
+        "$description": "Inactive icons, chevrons, search glyph (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "faint": {
+        "$type": "color",
+        "$value": "{dark.icon.faint}",
+        "$description": "Decorative ticks, middle dots, list markers (3:1, never text)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{dark.icon.success}",
+        "$description": "Status icon: success (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{dark.icon.warning}",
+        "$description": "Status icon: warning (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{dark.icon.danger}",
+        "$description": "Status icon: error (3:1)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{dark.shadow.key}",
+        "$description": "Directional shadow colour of effect styles",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

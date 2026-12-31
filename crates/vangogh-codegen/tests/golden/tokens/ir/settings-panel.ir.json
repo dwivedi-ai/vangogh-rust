@@ -1,0 +1,358 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "1:1",
+    "kind": "stack",
+    "name": "Settings panel",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 320.0,
+        "height": 154.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "hug"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      },
+      "autoLayout": {
+        "mode": "vertical",
+        "wrap": false,
+        "gap": {
+          "type": "fixed",
+          "value": {
+            "type": "token",
+            "name": "space/md",
+            "fallback": 12.0,
+            "unitless": true
+          }
+        },
+        "crossGap": {
+          "type": "raw",
+          "value": 0.0
+        },
+        "padding": {
+          "top": {
+            "type": "token",
+            "name": "space/lg",
+            "fallback": 16.0,
+            "unitless": true
+          },
+          "right": {
+            "type": "token",
+            "name": "space/lg",
+            "fallback": 16.0,
+            "unitless": true
+          },
+          "bottom": {
+            "type": "token",
+            "name": "space/lg",
+            "fallback": 16.0,
+            "unitless": true
+          },
+          "left": {
+            "type": "token",
+            "name": "space/lg",
+            "fallback": 16.0,
+            "unitless": true
+          }
+        },
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "wrapContentAlign": "start",
+        "strokesInLayout": false,
+        "reverseZ": false
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "token",
+            "name": "color/bg/surface",
+            "fallback": {
+              "r": 0.98039216,
+              "g": 0.98039216,
+              "b": 0.98039216,
+              "a": 1.0
+            }
+          }
+        }
+      ],
+      "cornerRadius": {
+        "type": "token",
+        "name": "radius/lg",
+        "fallback": 12.0,
+        "unitless": true
+      }
+    },
+    "shape": "rectangle",
+    "children": [
+      {
+        "source": "1:2",
+        "kind": "text",
+        "name": "Notifications",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 16.0,
+            "width": 120.0,
+            "height": 22.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "token",
+                "name": "color/text/primary",
+                "fallback": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 600,
+            "fontSize": {
+              "type": "token",
+              "name": "font/size/title",
+              "fallback": 17.0,
+              "unitless": true
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Notifications"
+        },
+        "children": []
+      },
+      {
+        "source": "1:3",
+        "kind": "box",
+        "name": "Save",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 50.0,
+            "width": 288.0,
+            "height": 44.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fill",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "token",
+                "name": "color/action/primary",
+                "fallback": {
+                  "r": 0.078431375,
+                  "g": 0.4509804,
+                  "b": 0.9019608,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "stroke": {
+            "paints": [
+              {
+                "type": "solid",
+                "color": {
+                  "type": "token",
+                  "name": "color/action/primary-pressed",
+                  "fallback": {
+                    "r": 0.050980393,
+                    "g": 0.35686275,
+                    "b": 0.7490196,
+                    "a": 1.0
+                  }
+                }
+              }
+            ],
+            "weight": {
+              "type": "raw",
+              "value": 1.0
+            },
+            "align": "inside",
+            "join": "miter",
+            "cap": "none"
+          },
+          "cornerRadius": {
+            "type": "token",
+            "name": "radius/md",
+            "fallback": 8.0,
+            "unitless": true
+          },
+          "effects": [
+            {
+              "type": "dropShadow",
+              "color": {
+                "type": "token",
+                "name": "shadow/focus",
+                "fallback": {
+                  "r": 0.08,
+                  "g": 0.45,
+                  "b": 0.9,
+                  "a": 0.3
+                }
+              },
+              "x": 0.0,
+              "y": 2.0,
+              "blur": 6.0,
+              "spread": 0.0
+            }
+          ]
+        },
+        "shape": "rectangle",
+        "semantics": {
+          "role": "button",
+          "label": "Save settings"
+        },
+        "children": []
+      },
+      {
+        "source": "1:7",
+        "kind": "componentRef",
+        "name": "Toggle",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 106.0,
+            "width": 52.0,
+            "height": 32.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.20392157,
+                  "g": 0.78039217,
+                  "b": 0.34901962,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Switch",
+          "import": "@/components/Switch",
+          "props": {
+            "Checked": {
+              "type": "boolean",
+              "value": true
+            },
+            "Label": {
+              "type": "text",
+              "value": "Email alerts"
+            },
+            "Size": {
+              "type": "variant",
+              "value": "md"
+            }
+          }
+        },
+        "notes": [
+          {
+            "code": "absoluteLayout",
+            "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+          }
+        ],
+        "children": [
+          {
+            "source": "1:8",
+            "kind": "box",
+            "name": "Knob",
+            "layout": {
+              "bounds": {
+                "x": 22.0,
+                "y": 2.0,
+                "width": 28.0,
+                "height": 28.0
+              },
+              "position": "absolute",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "ellipse",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

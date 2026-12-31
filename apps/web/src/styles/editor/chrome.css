@@ -1,0 +1,83 @@
+/* ---------- Editor frame ---------- */
+/* Toasts sit above the floating toolbar (16 px from the bottom, ~46 px tall). */
+/* Toasts clear the floating dock (Q-04 §7): footer, the dock's 16 px margin, the dock (a 56 px tool in an 8 px inset), then 8. */
+body:has(.editor) { --ui-toast-bottom: calc(var(--ui-editor-footer) + var(--ui-panel-gap) + var(--ui-tool) + 3 * var(--ui-inline)); }
+/* ⌘\ hides the UI (Figma): only the canvas stays. Hidden, not unmounted, so panels keep their state. */
+.editor[data-ui-hidden] { grid-template-rows: 1fr auto; }
+/* Keyboard shortcuts panel (⌃⇧?, Figma): docked under the canvas and the panels. */
+.kbd-panel { height: var(--ui-size-248); display: flex; flex-direction: column; min-height: 0; background: var(--ui-panel); border-top: var(--ui-line) solid var(--ui-border); }
+.kbd-panel__tabs { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.kbd-panel__head { display: flex; align-items: center; gap: var(--ui-space-2); padding-right: var(--ui-space-8); background: var(--ui-header); border-bottom: var(--ui-line) solid var(--ui-border); }
+.kbd-panel__list { flex: 1; min-width: 0; border-bottom: 0; overflow-x: auto; scrollbar-width: none; }
+.kbd-panel__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-16); }
+.kbd-panel__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ui-size-232), 1fr)); column-gap: var(--ui-space-24); row-gap: var(--ui-space-2); }
+.kbd-panel__item { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-12); height: var(--ui-size-28); padding: 0 var(--ui-space-8); border-radius: var(--ui-radius-control); }
+.kbd-panel__item:hover { background: var(--ui-hover); }
+.kbd-panel__label { min-width: 0; color: var(--ui-text); }
+.kbd-panel__item .bui-kbd { flex: none; }
+/* The "+" beside a selected top-level frame (Figma): shows when hovering just right of the frame. */
+.frame-add { position: absolute; left: 0; top: 0; width: var(--ui-size-44); display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+.frame-add__btn { width: var(--ui-size-22); height: var(--ui-size-22); border-radius: 50%; border: none; display: grid; place-items: center; padding: 0; background: var(--ui-accent); color: var(--ui-on-accent); cursor: pointer; opacity: 0; transform: scale(0.85); transition: opacity var(--ui-duration-120), transform var(--ui-duration-120); box-shadow: var(--ui-shadow-sm, 0 var(--ui-line) var(--ui-size-3) var(--ui-black-alpha-40)); }
+.frame-add__btn svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.frame-add:hover .frame-add__btn, .frame-add__btn:focus-visible { opacity: 1; transform: scale(1); }
+.frame-add__btn:hover { background: var(--ui-accent-hover); }
+.frame-add__btn:active { transform: scale(0.94); }
+/* Select layer ▸ (canvas menu): one row per layer under the pointer, a padlock on locked ones. */
+.cv-context__layers { max-width: var(--ui-size-280); }
+.cv-context__lock { width: var(--ui-size-12); height: var(--ui-size-12); margin-left: auto; color: var(--ui-text-muted); flex: none; }
+.editor[data-ui-hidden] :is(.topbar, .rail, .left-panel, .right-panel, .toolbar) { display: none; }
+.editor-missing { height: var(--ui-viewport-100vh); display: grid; place-items: center; }
+
+/* ---------- Top bar ---------- */
+.topbar__file { font-weight: var(--ui-weight-semibold); min-height: var(--ui-control); padding: 0 var(--ui-space-4); border-radius: var(--ui-radius-control); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.topbar__file:hover { background: var(--ui-hover); }
+.topbar__page, .topbar__zoom { display: inline-flex; align-items: center; gap: var(--ui-space-4); height: var(--ui-control); padding: 0 var(--ui-space-8); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.topbar__page:hover, .topbar__zoom:hover, .topbar__page[data-state="open"], .topbar__zoom[data-state="open"] { background: var(--ui-hover); color: var(--ui-text); }
+.topbar__page svg, .topbar__zoom svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.topbar__zoom { min-width: var(--ui-size-64); justify-content: flex-end; }
+
+/*
+ * Sync status (E-02 §7, 653:190): an icon and a word in a fixed 80 × 32 slot for Saved and Saving, so a
+ * routine save never moves Find. The state crossfades in place; the Saving arc turns once a second.
+ * Recovery states carry their one action on a 24 px semantic surface (44 px on touch).
+ */
+.sync-status { display: inline-flex; align-items: center; gap: var(--ui-inline); height: var(--ui-control); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); white-space: nowrap; }
+.sync-status:is([data-state="ok"], [data-state="saving"]) { width: var(--ui-size-80); }
+.sync-status__body { display: inline-flex; align-items: center; gap: var(--ui-inline); min-width: 0; animation: sync-swap var(--ui-dur) var(--ui-ease); }
+.sync-status__icon { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; }
+.sync-status[data-state="ok"] .sync-status__icon { color: var(--ui-success); }
+.sync-status__icon--spin { animation: sync-turn var(--ui-duration-1000) var(--ui-linear) infinite; }
+.sync-status:is([data-state="warn"], [data-state="error"]) { color: var(--ui-text); }
+.sync-status[data-state="warn"] .sync-status__icon { color: var(--ui-review); }
+.sync-status[data-state="error"] .sync-status__icon { color: var(--ui-danger); }
+.sync-status__retry { color: var(--ui-text-muted); }
+.sync-status__btn { display: inline-flex; align-items: center; gap: var(--ui-space-4); height: var(--ui-size-24); padding: 0 var(--ui-inline); border-radius: var(--ui-size-4); color: var(--ui-text); font-weight: var(--ui-weight-medium); background-color: var(--ui-hover);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.sync-status[data-state="warn"] .sync-status__btn { background-color: var(--ui-warning-subtle); }
+.sync-status[data-state="error"] .sync-status__btn { background-color: var(--ui-danger-subtle); }
+.sync-status__btn:hover { background-image: linear-gradient(var(--ui-hover), var(--ui-hover)); }
+.sync-status__btn:active { background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed)); transition-duration: var(--ui-duration-80); }
+.sync-status__btn:disabled { color: var(--ui-text-disabled); background-image: none; }
+.sync-status__btn svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+@keyframes sync-swap { from { opacity: 0; } }
+@keyframes sync-turn { to { transform: rotate(360deg); } }
+.topbar__page:disabled { cursor: default; }
+.topbar__pill { display: inline-flex; align-items: center; gap: var(--ui-space-6); height: var(--ui-control); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); margin-right: var(--ui-space-2); transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.topbar__pill:hover { background: var(--ui-hover); color: var(--ui-text); }
+.topbar__pill:active { background: var(--ui-pressed); transition-duration: var(--ui-duration-80); }
+
+/* ---------- Left rail + panel ---------- */
+.rail__item { position: relative; }
+.rail__item .bui-iconbtn { border-radius: var(--ui-radius-control); }
+.rail__item .bui-iconbtn svg { width: var(--ui-icon-tool); height: var(--ui-icon-tool); --ui-icon-weight: var(--ui-icon-stroke-tool); }
+.rail__badge { position: absolute; top: var(--ui-size-5); right: var(--ui-size-5); width: var(--ui-size-7); height: var(--ui-size-7); border-radius: 50%; background: var(--ui-warning); box-shadow: 0 0 0 var(--ui-size-2) var(--ui-panel); pointer-events: none; }
+/* Keep the user's preferred width for larger windows. Leave room for both
+   the review panel and a usable canvas while the composer is open. */
+.resize-handle:hover, .resize-handle:focus-visible { background: color-mix(in srgb, var(--ui-focus-color) 60%, transparent); box-shadow: none; }
+.panel-search { padding: var(--ui-space-8); }
+.list-label { display: flex; align-items: center; gap: var(--ui-space-6); padding: var(--ui-space-10) var(--ui-space-12) var(--ui-space-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); }
+.list-note { padding: var(--ui-space-6) var(--ui-space-12) var(--ui-space-12); color: var(--ui-text-muted); line-height: var(--ui-size-18); }
+.list-note code { font-size: var(--ui-size-11); color: var(--ui-text); }
+
+/* Narrow editors keep the review pill to "2 to review" so the bar's actions stay on screen; the button keeps its full name. */
+@media (max-width: --editor-narrow) { .topbar__pill-long { display: none; } }

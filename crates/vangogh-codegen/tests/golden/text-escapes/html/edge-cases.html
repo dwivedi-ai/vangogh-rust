@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edge cases</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      .edge-cases {
+        /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+        position: relative;
+        width: 360px;
+        height: 260px;
+        background-color: #FFFFFF;
+        font-optical-sizing: none;
+      }
+
+      .quotes-double-single {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 17px;
+        white-space: nowrap;
+        color: #111111;
+      }
+
+      .script-alert-x-script-style {
+        position: absolute;
+        left: 16px;
+        top: 60px;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 17px;
+        white-space: nowrap;
+        color: #111111;
+      }
+
+      .emoji-unicode {
+        position: absolute;
+        left: 16px;
+        top: 104px;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 17px;
+        letter-spacing: 0.5px;
+        text-align: right;
+        white-space: nowrap;
+        color: #111111;
+      }
+
+      .line-one-line-two-indented {
+        position: absolute;
+        left: 16px;
+        top: 148px;
+        width: 320px;
+        height: 60px;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        color: #111111;
+      }
+
+      .backslash-dollar-x-braces-end {
+        position: absolute;
+        left: 16px;
+        top: 192px;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 17px;
+        white-space: nowrap;
+        color: #111111;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="edge-cases">
+      <p class="quotes-double-single" aria-label="A &quot;quoted&quot; label &amp; more">Quotes "double" &amp; 'single'</p>
+      <p class="script-alert-x-script-style">&lt;script&gt;alert('x')&lt;/script&gt; &amp; &lt;/style&gt;</p>
+      <p class="emoji-unicode">Emoji 🚀✨ — ünïcödé ✓</p>
+      <p class="line-one-line-two-indented">Line one
+Line two
+  indented</p>
+      <p class="backslash-dollar-x-braces-end">Backslash \ $dollar ${x} {braces} */ -- end</p>
+    </div>
+  </body>
+</html>

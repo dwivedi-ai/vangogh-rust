@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vanGogh Editor Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens — docs/18-ui-theme.md */
+  :root{
+    --ui-canvas:#1E1E1E; --ui-panel:#262626; --ui-header:#2D2D2D; --ui-border:#3E3E3E;
+    --ui-text:#E1E1E1; --ui-text-muted:#909090;
+    --ui-accent:#1473E6; --ui-accent-hover:#2680EB; --ui-accent-live:#2680EB; --ui-scope:#5298ED;
+    --ui-warning:#F5A623; --ui-success:#2D9D78; --ui-danger:#D7373F; --ui-on-accent:#FFFFFF;
+    --ui-hover:color-mix(in srgb,#E1E1E1 6%,var(--ui-panel));
+    --ui-accent-subtle:color-mix(in srgb,#1473E6 18%,var(--ui-panel));
+    --ui-scope-subtle:color-mix(in srgb,#5298ED 14%,transparent);
+    --shadow:0 8px 24px rgb(0 0 0 / .45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--ui-canvas);color:var(--ui-text);font:12px/16px Geist,system-ui,sans-serif;overflow:hidden;min-width:1180px}
+  .app{display:grid;grid-template-rows:40px 1fr;height:100vh}
+  .muted{color:var(--ui-text-muted)} .scope{color:var(--ui-scope)}
+  svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* Top bar */
+  .top{background:var(--ui-panel);border-bottom:1px solid var(--ui-border);display:flex;align-items:center;gap:12px;padding:0 10px}
+  .top .crumb{display:flex;gap:6px;align-items:center;font-weight:500}
+  .top .sp{flex:1}
+  .pill{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;color:var(--ui-text-muted)}
+  .pill:hover{background:var(--ui-hover)}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  .btn{background:var(--ui-accent);color:var(--ui-on-accent);border-radius:4px;padding:5px 12px;font-weight:600}
+  .btn:hover{background:var(--ui-accent-hover)}
+
+  /* Body grid */
+  .body{display:grid;grid-template-columns:44px 300px 1fr 260px;min-height:0}
+  .rail{background:var(--ui-panel);border-right:1px solid var(--ui-border);display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:8px}
+  .rail a{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--ui-text-muted)}
+  .rail a:hover{background:var(--ui-hover);color:var(--ui-text)}
+  .rail a.on{background:var(--ui-accent-subtle);color:var(--ui-text)}
+
+  .left,.right{background:var(--ui-panel);display:flex;flex-direction:column;min-height:0}
+  .left{border-right:1px solid var(--ui-border)}
+  .right{border-left:1px solid var(--ui-border)}
+  .ph{background:var(--ui-header);height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--ui-border);font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .ph .sp{flex:1}
+  .search{margin:8px 12px;background:var(--ui-canvas);border:1px solid var(--ui-border);border-radius:4px;padding:6px 8px;color:var(--ui-text-muted);display:flex;gap:6px;align-items:center}
+  .sess{padding:6px 12px;display:grid;grid-template-columns:12px 1fr auto;gap:2px 8px;align-items:center;border-radius:4px;margin:0 6px}
+  .sess:hover{background:var(--ui-hover)}
+  .sess.on{background:var(--ui-accent-subtle)}
+  .sess .meta{grid-column:2/4;color:var(--ui-text-muted);font-size:11px}
+  .divider{height:1px;background:var(--ui-border);margin:8px 0}
+
+  .sview{display:flex;flex-direction:column;flex:1;min-height:0;border-top:1px solid var(--ui-border)}
+  .shead{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--ui-header);border-bottom:1px solid var(--ui-border)}
+  .shead b{flex:1;font-weight:600}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:4px;border:1px solid var(--ui-border);color:var(--ui-text-muted);font-size:11px}
+  .chip.ref{border-color:color-mix(in srgb,var(--ui-scope) 50%,transparent);color:var(--ui-scope);background:var(--ui-scope-subtle)}
+  .msgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+  .me{align-self:flex-end;background:var(--ui-header);border:1px solid var(--ui-border);border-radius:8px;padding:8px 10px;max-width:240px}
+  .ai{display:flex;flex-direction:column;gap:6px}
+  .step{display:flex;gap:6px;align-items:center;color:var(--ui-text-muted);font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;padding:3px 6px;border-radius:4px}
+  .step:hover{background:var(--ui-hover);color:var(--ui-text)}
+  .card{border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-canvas);padding:10px;display:flex;flex-direction:column;gap:8px}
+  .card .row{display:flex;gap:6px;align-items:center}
+  .tag{font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;background:var(--ui-warning);color:#1E1E1E}
+  .ghostbtn{border:1px solid var(--ui-border);border-radius:4px;padding:4px 8px}
+  .ghostbtn:hover{background:var(--ui-hover)}
+  .ok{background:var(--ui-accent);color:#fff;border-color:transparent}
+  .composer{border-top:1px solid var(--ui-border);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+  .input{background:var(--ui-canvas);border:1px solid var(--ui-border);border-radius:6px;padding:8px;color:var(--ui-text-muted);display:flex;justify-content:space-between}
+
+  /* Canvas */
+  .canvas{position:relative;overflow:hidden;background:var(--ui-canvas)}
+  .screen{position:absolute}
+  .sh{display:flex;align-items:center;gap:8px;height:22px;margin-bottom:6px;color:var(--ui-text-muted);font-size:11px}
+  .sh .name{color:var(--ui-text);font-weight:500}
+  .dev{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;background:var(--ui-header);border:1px solid var(--ui-border);color:var(--ui-text)}
+  .sh .sp{flex:1}
+  .frame{background:#FFFFFF;color:#111;border-radius:2px;position:relative;font-family:Geist,system-ui,sans-serif}
+  .phone{width:250px;height:540px;padding:56px 22px}
+  .desk{width:520px;height:400px;padding:0}
+  .phone h1{font-size:22px;line-height:28px;font-weight:600;margin-bottom:6px}
+  .phone p{color:#6b6b6b;font-size:12px;margin-bottom:22px}
+  .field{border:1px solid #d9d9d9;border-radius:8px;height:38px;margin-bottom:10px;padding:10px;color:#9a9a9a;font-size:12px}
+  .cta{height:40px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;margin-top:14px;position:relative}
+  .sel{position:absolute;inset:-2px;border:1.5px solid var(--ui-accent);pointer-events:none}
+  .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--ui-accent)}
+  .sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
+  .badge{position:absolute;left:-2px;top:-22px;background:var(--ui-accent);color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;white-space:nowrap}
+  .hov{position:absolute;border:1px solid var(--ui-accent-hover);pointer-events:none}
+
+  .pop{position:absolute;width:236px;background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:8px;box-shadow:var(--shadow);padding:6px;z-index:5}
+  .pop .t{padding:6px 8px 8px;border-bottom:1px solid var(--ui-border);margin-bottom:4px}
+  .pop .t small{display:block;color:var(--ui-text-muted)}
+  .pop a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:4px}
+  .pop a:hover{background:var(--ui-hover)}
+  .pop a span.k{margin-left:auto;color:var(--ui-text-muted);font-size:11px}
+
+  .nav{height:52px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 22px;gap:18px;font-size:12px;color:#555}
+  .nav b{color:#111;margin-right:auto}
+  .cart{display:grid;grid-template-columns:1fr 190px;gap:18px;padding:20px}
+  .item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:10px 0;font-size:12px}
+  .thumb{width:44px;height:44px;border-radius:6px;background:#eceff3}
+  .sum{border:1px solid #eee;border-radius:10px;padding:14px;font-size:12px;position:relative}
+  .ghost{position:absolute;border:1.5px dashed var(--ui-scope);background:var(--ui-scope-subtle);border-radius:10px;pointer-events:none}
+  .scopebox{position:absolute;inset:-8px;border:1px dashed var(--ui-scope);border-radius:4px;pointer-events:none}
+  .aicursor{position:absolute;display:flex;align-items:flex-start;gap:2px;z-index:4}
+  .aicursor svg{width:18px;height:18px;fill:var(--ui-accent-live);stroke:#fff;stroke-width:1}
+  .aicursor span{white-space:nowrap;background:var(--ui-accent-live);color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:8px;margin-top:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ui-accent-live) 25%,transparent)}
+
+  .menu{position:absolute;width:210px;background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:8px;box-shadow:var(--shadow);padding:4px;z-index:6;font-size:12px}
+  .menu a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px}
+  .menu a:hover{background:var(--ui-hover)}
+  .menu a.on{background:var(--ui-accent);color:#fff}
+  .menu .sep{height:1px;background:var(--ui-border);margin:4px 0}
+  .menu .muted{margin-left:auto}
+
+  .toolbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:12px;box-shadow:var(--shadow);display:flex;gap:2px;padding:5px;align-items:center}
+  .toolbar a{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--ui-text-muted);position:relative}
+  .toolbar a:hover{background:var(--ui-hover);color:var(--ui-text)}
+  .toolbar a.on{background:var(--ui-accent);color:#fff}
+  .toolbar a.ai{color:var(--ui-scope)}
+  .toolbar .vs{width:1px;height:20px;background:var(--ui-border);margin:0 4px}
+  .tip{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:var(--ui-header);border:1px solid var(--ui-border);padding:3px 8px;border-radius:4px;font-size:11px;white-space:nowrap;color:var(--ui-text)}
+
+  /* Right panel */
+  .tabs{display:flex;gap:14px;align-items:center;height:36px;padding:0 12px;background:var(--ui-header);border-bottom:1px solid var(--ui-border);font-weight:500}
+  .tabs span{color:var(--ui-text-muted);height:100%;display:flex;align-items:center}
+  .tabs span.on{color:var(--ui-text);box-shadow:inset 0 -2px 0 var(--ui-accent)}
+  .sec{border-bottom:1px solid var(--ui-border);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .sec h4{font-size:11px;font-weight:600;display:flex;justify-content:space-between;color:var(--ui-text)}
+  .sec h4 em{font-style:normal;color:var(--ui-text-muted);font-weight:400}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .num{background:var(--ui-canvas);border:1px solid transparent;border-radius:4px;padding:5px 8px;display:flex;gap:8px}
+  .num:hover{border-color:var(--ui-border)}
+  .num i{font-style:normal;color:var(--ui-text-muted);width:10px}
+  .sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--ui-border)}
+  .sel-dd{background:var(--ui-canvas);border-radius:4px;padding:5px 8px;display:flex;justify-content:space-between}
+  .tok{color:var(--ui-scope)}
+  .seg{display:flex;background:var(--ui-canvas);border-radius:4px;padding:2px}
+  .seg span{flex:1;text-align:center;padding:3px 0;border-radius:3px;color:var(--ui-text-muted)}
+  .seg span.on{background:var(--ui-header);color:var(--ui-text)}
+  .legend{position:absolute;left:16px;top:12px;background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--ui-text-muted);display:flex;gap:12px}
+  .legend span{display:flex;gap:6px;align-items:center}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP BAR -->
+  <header class="top">
+    <svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    <div class="crumb"><span class="muted">My App /</span> Checkout <svg viewBox="0 0 16 16" style="width:12px"><path d="M4 6l4 4 4-4"/></svg></div>
+    <div class="pill">Page 1 <svg viewBox="0 0 16 16" style="width:12px"><path d="M4 6l4 4 4-4"/></svg></div>
+    <div class="sp"></div>
+    <div class="pill"><span class="dot" style="background:var(--ui-accent-live)"></span> AI running · 1</div>
+    <div class="pill"><span class="dot" style="background:var(--ui-warning)"></span> 3 to review</div>
+    <div class="pill"><svg viewBox="0 0 16 16"><path d="M3 3h10v7H7l-3 3v-3H3z"/></svg></div>
+    <div class="pill"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg></div>
+    <div class="btn">Share</div>
+    <div class="pill">100% <svg viewBox="0 0 16 16" style="width:12px"><path d="M4 6l4 4 4-4"/></svg></div>
+  </header>
+
+  <div class="body">
+    <!-- RAIL -->
+    <nav class="rail">
+      <a class="on" title="Sessions"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7l-3.7 2.4 1.1-4.3L2 6l4.4-.3z"/></svg></a>
+      <a title="Layers"><svg viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3zM2 8l6 3 6-3M2 11l6 3 6-3"/></svg></a>
+      <a title="Components"><svg viewBox="0 0 16 16"><path d="M8 1.5l3 3-3 3-3-3zM4.5 5l3 3-3 3-3-3zM11.5 5l3 3-3 3-3-3zM8 8.5l3 3-3 3-3-3z"/></svg></a>
+      <a title="Libraries"><svg viewBox="0 0 16 16"><path d="M3 2v12M6 2v12M9 3l3.5 10.5"/></svg></a>
+      <a title="Skills"><svg viewBox="0 0 16 16"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z"/></svg></a>
+    </nav>
+
+    <!-- LEFT: SESSIONS -->
+    <aside class="left">
+      <div class="ph">Sessions <span class="sp"></span><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">＋ New</span></div>
+      <div class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg> Search sessions</div>
+      <div class="sess on"><span class="dot" style="background:var(--ui-accent-live)"></span><b style="font-weight:500">Fix checkout spacing</b><span class="muted">2m</span><span class="meta">running · Checkout · Cart</span></div>
+      <div class="sess"><span class="dot" style="background:var(--ui-warning)"></span><span>Dark mode pass</span><span class="muted">1h</span><span class="meta">3 suggestions to review</span></div>
+      <div class="sess"><span class="dot" style="background:var(--ui-success)"></span><span>Login copy</span><span class="muted">1d</span><span class="meta">applied · 5 changes</span></div>
+      <div class="sess"><span class="dot" style="border:1.5px solid var(--ui-text-muted)"></span><span>Explore: card layouts</span><span class="muted">2d</span><span class="meta">fork of “Login copy”</span></div>
+
+      <div class="sview">
+        <div class="shead"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><b>Fix checkout spacing</b><span class="chip">Suggest ▾</span><span class="chip">Sonnet ▾</span></div>
+        <div class="msgs">
+          <div class="me">Make the spacing in the order summary consistent with our scale <br><span class="chip ref" style="margin-top:6px">▢ Cart</span> <span class="chip ref">#space/*</span></div>
+          <div class="ai">
+            <div class="step"><svg viewBox="0 0 16 16"><path d="M5 8l2 2 4-4"/></svg> serialize_nodes · Cart</div>
+            <div class="step"><svg viewBox="0 0 16 16"><path d="M5 8l2 2 4-4"/></svg> render_snapshot · Order summary</div>
+            <div class="step" style="color:var(--ui-accent-live)"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg> apply_markup · Order summary…</div>
+            <div class="card">
+              <div class="row"><b style="flex:1">3 changes staged</b><span class="tag">REVIEW</span></div>
+              <div class="muted">Padding 12→16 <span class="tok">space/md</span>, row gap 6→8 <span class="tok">space/sm</span>, total row aligned to baseline.</div>
+              <div class="row"><span class="ghostbtn ok">Accept</span><span class="ghostbtn">Reject</span><span class="ghostbtn">Diff</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="composer">
+          <div style="display:flex;gap:4px;flex-wrap:wrap"><span class="chip ref">◇ Button / Primary</span></div>
+          <div class="input"><span>Ask, or type / for skills…</span><span>↵</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CANVAS -->
+    <main class="canvas">
+      <div class="legend">
+        <span><i style="background:var(--ui-accent)"></i>selection</span>
+        <span><i style="background:var(--ui-accent-live)"></i>AI live</span>
+        <span><i style="background:var(--ui-scope)"></i>AI scope / suggestion</span>
+      </div>
+
+      <!-- Screen 1: Phone -->
+      <div class="screen" style="left:60px;top:70px">
+        <div class="sh"><span class="name">Login</span><span class="sp"></span><span class="dev">Phone <svg viewBox="0 0 16 16" style="width:10px;height:10px"><path d="M4 6l4 4 4-4"/></svg></span><span>⋯</span></div>
+        <div class="frame phone">
+          <h1>Welcome back</h1>
+          <p>Sign in to continue to My App</p>
+          <div class="field">Email</div>
+          <div class="field" style="position:relative">Password<div class="hov" style="inset:-1px"></div></div>
+          <div class="cta">Sign in
+            <div class="sel"><i></i><i></i><i></i><i></i><span class="badge">◇ Button / Primary · 206×40</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select elements popover -->
+      <div class="pop" style="left:250px;top:440px">
+        <div class="t"><b>◇ Button / Primary</b><small>Instance in Login › Form</small></div>
+        <a><svg viewBox="0 0 16 16"><path d="M3 3h10v7H7l-3 3v-3H3z"/></svg>Comment<span class="k">C</span></a>
+        <a style="color:var(--ui-scope)"><svg viewBox="0 0 16 16"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4z"/></svg>Ask AI to fix…<span class="k">⌘↵</span></a>
+        <a><svg viewBox="0 0 16 16"><path d="M10 4L5.5 8.5a1.8 1.8 0 002.5 2.5l4.5-4.5a3 3 0 00-4.2-4.2L3.8 6.8"/></svg>Add to session</a>
+        <a><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Inspect properties</a>
+        <a><svg viewBox="0 0 16 16"><path d="M7 9a3 3 0 004 0l2-2a3 3 0 00-4-4l-1 1M9 7a3 3 0 00-4 0l-2 2a3 3 0 004 4l1-1"/></svg>Copy link to element</a>
+      </div>
+
+      <!-- Screen 2: Desktop -->
+      <div class="screen" style="left:400px;top:70px">
+        <div class="sh"><span class="name">Cart</span><span class="sp"></span><span class="dev" style="border-color:var(--ui-accent)">Desktop <svg viewBox="0 0 16 16" style="width:10px;height:10px"><path d="M4 6l4 4 4-4"/></svg></span><span>⋯</span></div>
+        <div class="frame desk">
+          <div class="nav"><b>My App</b><span>Shop</span><span>Orders</span><span>Account</span></div>
+          <div class="cart">
+            <div>
+              <div class="item"><div class="thumb"></div><div style="flex:1">Linen shirt<br><span style="color:#888">Size M</span></div><b>$48</b></div>
+              <div class="item"><div class="thumb"></div><div style="flex:1">Canvas tote<br><span style="color:#888">Natural</span></div><b>$22</b></div>
+              <div class="item"><div class="thumb"></div><div style="flex:1">Wool socks<br><span style="color:#888">2-pack</span></div><b>$16</b></div>
+            </div>
+            <div class="sum">
+              <div class="scopebox"></div><div class="ghost" style="inset:-3px"></div>
+              <b>Order summary</b>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;color:#555"><span>Subtotal</span><span>$86</span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;color:#555"><span>Shipping</span><span>$5</span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px"><b>Total</b><b>$91</b></div>
+              <div style="height:34px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;margin-top:12px;font-weight:600">Checkout</div>
+            </div>
+          </div>
+                  </div>
+        <div class="aicursor" style="left:430px;top:300px"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><span>AI · editing Order summary</span></div>
+      </div>
+
+      <!-- Device dropdown open on Cart -->
+      <div class="menu" style="left:712px;top:96px">
+        <a class="on">Desktop <span class="muted" style="color:#fff">1440 × 1024</span></a>
+        <a>Tablet <span class="muted">834 × 1194</span></a>
+        <a>Phone <span class="muted">393 × 852</span></a>
+        <a>Custom…</a>
+        <div class="sep"></div>
+        <a>Duplicate as Tablet</a>
+        <a>Duplicate as Phone</a>
+        <div class="sep"></div>
+        <a style="color:var(--ui-scope)">✨ Ask AI to adapt for Phone…</a>
+      </div>
+
+      <!-- Floating toolbar: Quick Edit set -->
+      <div class="toolbar">
+        <a title="Move (V)"><svg viewBox="0 0 16 16"><path d="M3 2l9 5-4 1-2 4z"/></svg></a>
+        <a class="on" title="Select elements (S)"><svg viewBox="0 0 16 16"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/><path d="M6 6l5 2.5-2 .8-.8 2z"/></svg><span class="tip">Select elements · S</span></a>
+        <a title="Visual edits (E)"><svg viewBox="0 0 16 16"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"/><path d="M9.5 4l2.5 2.5"/></svg></a>
+        <a title="Hand (H)"><svg viewBox="0 0 16 16"><path d="M5 8V4a1 1 0 012 0v3V3a1 1 0 012 0v4V4a1 1 0 012 0v5c0 3-2 5-4.5 5S3 12.5 2.5 11L1.8 9a1 1 0 011.8-.8L5 10"/></svg></a>
+        <span class="vs"></span>
+        <a title="Screen / Frame (F)"><svg viewBox="0 0 16 16"><path d="M5 1v14M11 1v14M1 5h14M1 11h14"/></svg></a>
+        <a title="Shapes (R)"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/></svg></a>
+        <a title="Pen (P)"><svg viewBox="0 0 16 16"><path d="M8 2l4 7-4 5-4-5zM8 2v7"/><circle cx="8" cy="9" r="1"/></svg></a>
+        <a title="Text (T)"><svg viewBox="0 0 16 16"><path d="M3 3h10M8 3v10M6 13h4"/></svg></a>
+        <span class="vs"></span>
+        <a title="Comment (C)"><svg viewBox="0 0 16 16"><path d="M3 3h10v7H7l-3 3v-3H3z"/></svg></a>
+        <a class="ai" title="Ask AI (⌘↵)"><svg viewBox="0 0 16 16"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4z"/></svg></a>
+        <a title="More"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg></a>
+      </div>
+    </main>
+
+    <!-- RIGHT: DESIGN PANEL -->
+    <aside class="right">
+      <div class="tabs"><span class="on">Design</span><span>Prototype</span><span>Inspect</span></div>
+      <div class="sec">
+        <h4>Instance <em>Button / Primary</em></h4>
+        <div class="sel-dd"><span>Size</span><span>Large ▾</span></div>
+        <div class="sel-dd"><span>State</span><span>Default ▾</span></div>
+        <div class="sel-dd"><span>Label</span><span>Sign in</span></div>
+      </div>
+      <div class="sec">
+        <h4>Position</h4>
+        <div class="grid2"><div class="num"><i>X</i>22</div><div class="num"><i>Y</i>412</div></div>
+      </div>
+      <div class="sec">
+        <h4>Layout</h4>
+        <div class="grid2"><div class="num"><i>W</i>Fill</div><div class="num"><i>H</i>40</div></div>
+        <div class="seg"><span>→</span><span class="on">↓</span><span>⊞</span></div>
+        <div class="grid2"><div class="num"><i>⇥</i><span class="tok">space/md</span></div><div class="num"><i>↕</i>12</div></div>
+      </div>
+      <div class="sec">
+        <h4>Appearance</h4>
+        <div class="grid2"><div class="num"><i>◐</i>100%</div><div class="num"><i>◜</i><span class="tok">radius/md</span></div></div>
+      </div>
+      <div class="sec">
+        <h4>Fill <em>＋</em></h4>
+        <div class="num"><span class="sw" style="background:#111"></span><span class="tok">color/action/primary</span></div>
+      </div>
+      <div class="sec">
+        <h4>Stroke <em>＋</em></h4>
+      </div>
+      <div class="sec">
+        <h4>Effects <em>＋</em></h4>
+      </div>
+      <div class="sec">
+        <h4>Export <em>＋</em></h4>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

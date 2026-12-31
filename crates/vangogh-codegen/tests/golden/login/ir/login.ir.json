@@ -1,0 +1,515 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "1:1",
+    "kind": "box",
+    "name": "Login",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 393.0,
+        "height": 852.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "fixed"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "raw",
+            "value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ],
+      "clipsContent": true
+    },
+    "shape": "rectangle",
+    "notes": [
+      {
+        "code": "absoluteLayout",
+        "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+      }
+    ],
+    "children": [
+      {
+        "source": "1:2",
+        "kind": "text",
+        "name": "Welcome back",
+        "layout": {
+          "bounds": {
+            "x": 24.0,
+            "y": 96.0,
+            "width": 185.0,
+            "height": 34.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.06666667,
+                  "g": 0.06666667,
+                  "b": 0.06666667,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 600,
+            "fontSize": {
+              "type": "raw",
+              "value": 28.0
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Welcome back"
+        },
+        "children": []
+      },
+      {
+        "source": "1:3",
+        "kind": "text",
+        "name": "Sign in to continue to vanGogh",
+        "layout": {
+          "bounds": {
+            "x": 24.0,
+            "y": 138.0,
+            "width": 213.0,
+            "height": 20.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.41960785,
+                  "g": 0.41960785,
+                  "b": 0.41960785,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "text": {
+            "fontFamily": "Geist",
+            "fontWeight": 400,
+            "fontSize": {
+              "type": "raw",
+              "value": 16.0
+            },
+            "align": "left",
+            "resize": "autoWidth"
+          }
+        },
+        "shape": "rectangle",
+        "text": {
+          "content": "Sign in to continue to vanGogh"
+        },
+        "children": []
+      },
+      {
+        "source": "1:4",
+        "kind": "box",
+        "name": "Email field",
+        "layout": {
+          "bounds": {
+            "x": 24.0,
+            "y": 190.0,
+            "width": 345.0,
+            "height": 48.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "stroke": {
+            "paints": [
+              {
+                "type": "solid",
+                "color": {
+                  "type": "raw",
+                  "value": {
+                    "r": 0.8784314,
+                    "g": 0.8784314,
+                    "b": 0.8980392,
+                    "a": 1.0
+                  }
+                }
+              }
+            ],
+            "weight": {
+              "type": "raw",
+              "value": 1.0
+            },
+            "align": "inside",
+            "join": "miter",
+            "cap": "none"
+          },
+          "cornerRadius": {
+            "type": "raw",
+            "value": 10.0
+          }
+        },
+        "shape": "rectangle",
+        "notes": [
+          {
+            "code": "absoluteLayout",
+            "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+          }
+        ],
+        "children": [
+          {
+            "source": "1:5",
+            "kind": "text",
+            "name": "you@example.com",
+            "layout": {
+              "bounds": {
+                "x": 16.0,
+                "y": 14.0,
+                "width": 140.0,
+                "height": 20.0
+              },
+              "position": "absolute",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.6039216,
+                      "g": 0.6039216,
+                      "b": 0.627451,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "you@example.com"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "source": "1:6",
+        "kind": "box",
+        "name": "Password field",
+        "layout": {
+          "bounds": {
+            "x": 24.0,
+            "y": 254.0,
+            "width": 345.0,
+            "height": 48.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "stroke": {
+            "paints": [
+              {
+                "type": "solid",
+                "color": {
+                  "type": "raw",
+                  "value": {
+                    "r": 0.8784314,
+                    "g": 0.8784314,
+                    "b": 0.8980392,
+                    "a": 1.0
+                  }
+                }
+              }
+            ],
+            "weight": {
+              "type": "raw",
+              "value": 1.0
+            },
+            "align": "inside",
+            "join": "miter",
+            "cap": "none"
+          },
+          "cornerRadius": {
+            "type": "raw",
+            "value": 10.0
+          }
+        },
+        "shape": "rectangle",
+        "notes": [
+          {
+            "code": "absoluteLayout",
+            "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+          }
+        ],
+        "children": [
+          {
+            "source": "1:7",
+            "kind": "text",
+            "name": "Password",
+            "layout": {
+              "bounds": {
+                "x": 16.0,
+                "y": 14.0,
+                "width": 140.0,
+                "height": 20.0
+              },
+              "position": "absolute",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.6039216,
+                      "g": 0.6039216,
+                      "b": 0.627451,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Password"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "source": "1:8",
+        "kind": "box",
+        "name": "Sign in button",
+        "layout": {
+          "bounds": {
+            "x": 24.0,
+            "y": 334.0,
+            "width": 345.0,
+            "height": 48.0
+          },
+          "position": "absolute",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.078431375,
+                  "g": 0.4509804,
+                  "b": 0.9019608,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 12.0
+          }
+        },
+        "shape": "rectangle",
+        "notes": [
+          {
+            "code": "absoluteLayout",
+            "message": "Absolute layout: add auto layout to this frame in vanGogh for responsive code."
+          }
+        ],
+        "children": [
+          {
+            "source": "1:9",
+            "kind": "text",
+            "name": "Sign in",
+            "layout": {
+              "bounds": {
+                "x": 145.0,
+                "y": 14.0,
+                "width": 55.0,
+                "height": 20.0
+              },
+              "position": "absolute",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 600,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "center",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Sign in"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

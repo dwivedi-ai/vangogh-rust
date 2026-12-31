@@ -1,0 +1,8 @@
+/* I-01 icons: without a `size`, the box is the icon role, unless the container sizes its svg.
+   Zero specificity so every existing `… svg` rule still wins. Icons never shrink in a flex row. */
+:where(.vg-icon:not([width])) { width: var(--ui-icon); }
+:where(.vg-icon:not([height])) { height: var(--ui-icon); }
+:where(.vg-icon) { flex: none; }
+/* Optical weight (I-01 §3) for a CSS-sized box: the container names it with --ui-icon-weight. A numeric
+   `size` keeps the weight the component computed. */
+:where(.vg-icon:not([width])) { stroke-width: var(--ui-icon-weight, var(--ui-icon-stroke)); }

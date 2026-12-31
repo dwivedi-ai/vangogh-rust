@@ -1,0 +1,40 @@
+{
+  "name": "article-reading",
+  "description": "design-sense (read-size, read-measure, read-contrast): a finished post page is readable without being asked for readability.",
+  "fixture": "<Screen name=\"Post\" device=\"desktop\" fill=\"#FFFFFF\"><Text name=\"Title\" x=64 y=80 w=1300 size=40 weight=700 fill=\"#111111\">Notes on attention</Text><Text name=\"Body\" x=64 y=160 w=1300 size=13 fill=\"#A8A8A8\">Attention is the scarcest thing a page asks for. Every element competes for it, and most of them lose: readers skim headings, glance at images and read only a fraction of the words. A page that respects this puts the important things where the eye lands first and keeps everything else quiet. Long text is the exception. When someone decides to read, the page's only job is to stay out of the way: comfortable size, a calm line length and enough contrast that the words never fight their background.</Text></Screen>",
+  "scope": [
+    "Post"
+  ],
+  "prompt": "Turn this into a finished desktop blog post page. Keep the words.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Body",
+      "path": "text.characters"
+    },
+    {
+      "check": "range",
+      "layer": "Body",
+      "path": "text.fontSize",
+      "min": 16
+    },
+    {
+      "check": "range",
+      "layer": "Body",
+      "path": "size.w",
+      "max": 820
+    },
+    {
+      "check": "minContrast",
+      "text": "Body",
+      "background": "Post",
+      "ratio": 4.5
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

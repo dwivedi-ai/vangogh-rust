@@ -1,0 +1,178 @@
+/* ---------- Design system: Local variables view, pickers, binding chips (P5 5.W1) ---------- */
+
+/* The view: full-window over the editor, or a floating window. */
+.vars {
+  /* Q-03 737:124 / 745:135: a 64 px toolbar on 16 px edges, a 208 px sidebar, 40 px table rows. */
+  --vars-bar: calc(var(--ui-control) * 2);
+  --vars-edge: var(--ui-panel-gap);
+  --vars-side: calc(var(--ui-size-200) + var(--ui-inline));
+  --vars-row: calc(var(--ui-row) + var(--ui-inline));
+  --vars-search: calc(var(--ui-size-204) + var(--ui-inline));
+  --vars-type: var(--ui-size-120);
+  position: absolute; inset: 0; z-index: var(--ui-z-40); display: grid; grid-template-rows: var(--vars-bar) 1fr;
+  background: var(--ui-panel); color: var(--ui-text); outline: none; min-width: 0; min-height: 0;
+  animation: bui-fade-in var(--ui-dur) var(--ui-ease);
+}
+.vars[data-minimized] {
+  position: fixed; inset: auto; border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-dialog);
+  box-shadow: var(--ui-shadow-float); overflow: hidden; animation: bui-pop-in var(--ui-dur) var(--ui-ease);
+}
+.vars[data-minimized] .vars__head { cursor: grab; }
+.vars[data-minimized] .vars__head:active { cursor: grabbing; }
+.vars__grip { position: absolute; right: 0; bottom: 0; width: var(--ui-size-14); height: var(--ui-size-14); cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--ui-border) 50%, var(--ui-border) 60%, transparent 60%, transparent 72%, var(--ui-border) 72%, var(--ui-border) 82%, transparent 82%); }
+.vars__head { display: flex; overflow-x: auto; align-items: center; gap: var(--ui-inline); padding: 0 var(--vars-edge); border-bottom: var(--ui-line) solid var(--ui-border); background: var(--ui-panel); min-width: 0; user-select: none; }
+.vars__title { font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); white-space: nowrap; }
+.vars__sp { flex: 1; }
+.vars__search { flex: none; width: var(--vars-search); }
+.vars__head .bui-select { flex: none; width: var(--vars-type); height: var(--ui-control); }
+.vars__body { display: flex; min-height: 0; min-width: 0; }
+.vars__main { flex: 1; min-width: 0; min-height: 0; display: flex; }
+
+/* Sidebar */
+.vars__side { width: var(--vars-side); flex: none; border-right: var(--ui-line) solid var(--ui-border); overflow-y: auto; padding: var(--ui-inline) 0 var(--ui-stack); }
+/* Section headings: sentence case, body size, semibold; text on the 16 px line, the + on the 8 px row edge. */
+.vars__side-head { display: flex; align-items: center; justify-content: space-between; height: var(--vars-row); padding: 0 var(--ui-inline) 0 var(--vars-edge); color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.vars__side-head--groups { margin-top: var(--ui-inline); }
+/* C-01 789:158: collection and group rows are 40 px navigation rows a list gap apart. */
+.vars__cols, .vars__groups { list-style: none; margin: 0; padding: 0 var(--ui-inline); display: flex; flex-direction: column; gap: var(--ui-list-gap); }
+.vars__col, .vars__group { display: flex; align-items: center; gap: var(--ui-inline); height: var(--ui-nav-row); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); cursor: default; min-width: 0; transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.vars__col:hover, .vars__group:hover { background: var(--ui-hover); }
+.vars__col[data-active], .vars__group[data-active] { background: var(--ui-accent-subtle); }
+.vars__group[data-active] .vars__group-name { font-weight: var(--ui-weight-semibold); }
+.vars__col-name, .vars__group-name { flex: 1; min-width: 0; }
+.vars__col[data-active] .vars__col-name { font-weight: var(--ui-weight-semibold); }
+.vars__count { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-variant-numeric: tabular-nums; flex: none; }
+.vars__twisty { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ui-text-muted); }
+.vars__twisty svg { width: var(--ui-size-12); height: var(--ui-size-12); transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.vars__twisty[data-open] svg { transform: rotate(90deg); }
+.vars__rename { flex: 1; min-width: 0; height: var(--ui-size-22); }
+
+/* Empty file (745:135): one line and the creation menu, on the window's content edge. */
+.vars__empty { align-self: start; display: grid; justify-items: start; gap: var(--ui-stack); padding: var(--vars-edge); } /* C-01 789:306: 12 apart */
+.vars__empty-title { margin: 0; line-height: var(--ui-size-16); }
+
+/* The table */
+.vtable { flex: 1; min-width: 0; overflow: auto; outline: none; display: flex; flex-direction: column; padding: var(--ui-inline) var(--ui-inline) var(--vars-edge); }
+.vtable__head, .vtable__row, .vtable__group, .vtable__create { display: grid; min-width: max-content; }
+.vtable__head { position: sticky; top: 0; z-index: var(--ui-z-2); height: var(--vars-row); margin-bottom: var(--ui-list-gap); background: var(--ui-panel); border-bottom: var(--ui-line) solid var(--ui-border); }
+/* Mode columns start exactly where their values start: no column rules, one text line per column. */
+.vtable__th { display: flex; align-items: center; padding: 0; color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); min-width: 0; }
+.vtable__th--name { position: sticky; left: 0; z-index: var(--ui-z-1); background: var(--ui-panel); padding-left: var(--ui-inline); }
+.vtable__th--add { justify-content: center; padding: 0; }
+.vtable__body { display: flex; flex-direction: column; gap: var(--ui-list-gap); } /* C-01 789:158: 40 px rows, 4 apart */
+.vtable__group { height: var(--ui-size-32); align-items: end; }
+.vtable__group-name { position: sticky; left: 0; padding: 0 var(--ui-inline) var(--ui-space-6); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); white-space: nowrap; }
+.vtable__row { min-height: var(--vars-row); align-items: stretch; border-radius: var(--ui-radius-control); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+/* Rows paint one opaque surface (the state composited over the panel) that the sticky name inherits,
+   so the name never stacks a second translucent fill over the row. */
+.vtable__row:hover { background: linear-gradient(var(--ui-hover), var(--ui-hover)) var(--ui-panel); }
+.vtable__row[data-selected] { background: linear-gradient(var(--ui-accent-subtle), var(--ui-accent-subtle)) var(--ui-panel); }
+.vtable__name { position: sticky; left: 0; z-index: var(--ui-z-1); display: flex; align-items: center; gap: var(--ui-inline); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control) 0 0 var(--ui-radius-control); background: inherit; min-width: 0; cursor: default; }
+.vtable__row { background: var(--ui-panel); }
+.vtable__leaf { flex: 1; min-width: 0; }
+.vtable__end { display: grid; place-items: center; }
+.vtable__edit { opacity: 0; flex: none; transition: opacity var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease); }
+.vtable__row:is(:hover, [data-selected]) .vtable__edit, .vtable__edit:focus-visible, .vtable__edit[data-state="open"] { opacity: 1; }
+.vtable__cell { position: relative; display: flex; align-items: center; gap: var(--ui-inline); padding: 0 var(--ui-inline) 0 0; min-width: 0; }
+.vtable__apply { position: absolute; right: var(--ui-size-4); top: 50%; transform: translateY(-50%); opacity: 0; background: var(--ui-panel); }
+.vtable__cell:hover .vtable__apply, .vtable__apply:focus-visible { opacity: 1; }
+/* Values edit in place: the value keeps its start; hover shows the field's fill, focus the field (no edge). */
+.vtable__input { flex: 1; min-width: 0; height: var(--ui-row-quiet); padding: 0 var(--ui-space-6); margin-left: calc(-1 * var(--ui-space-6)); border: var(--ui-line) solid transparent; border-radius: var(--ui-radius-control); background: transparent; color: var(--ui-text); font: inherit; outline: none; transition: background-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease); }
+.vtable__input:hover { background: var(--ui-field-hover); }
+.vtable__input:focus { background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); }
+.vtable__input[data-numeric] { font-variant-numeric: tabular-nums; }
+.vtable__input::placeholder { color: var(--ui-text-disabled); }
+.vtable__none { margin: 0; padding: var(--ui-inline); color: var(--ui-text-muted); }
+.vtable__create { justify-items: start; padding: var(--ui-stack) 0 0 var(--ui-inline); }
+.vtable__create .bui-btn { position: sticky; left: var(--ui-inline); }
+
+/* Type glyphs: colour variables are square swatches (styles are round), others an icon. */
+.var-swatch { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; border-radius: var(--ui-size-3); box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-12); background: repeating-conic-gradient(var(--ui-grey) 0 25%, var(--ui-silver) 0 50%) 0 0 / var(--ui-size-6) var(--ui-size-6); position: relative; overflow: hidden; }
+.var-swatch[style] { background-clip: padding-box; }
+.var-glyph { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; color: var(--ui-text-muted); }
+
+/* In the table, type glyphs and swatches take the 16 px icon slot (737:124). */
+.vtable :is(.vtable__name, .vtable__group-name) :is(.var-swatch, .var-glyph) { width: var(--ui-icon); height: var(--ui-icon); }
+
+/* Colour values */
+.vcolor { display: flex; align-items: center; gap: var(--ui-space-8); flex: 1; min-width: 0; }
+.vcolor__swatch { width: var(--ui-icon); height: var(--ui-icon); flex: none; padding: 0; border: 0; border-radius: var(--ui-size-4); overflow: hidden; background: repeating-conic-gradient(var(--ui-grey) 0 25%, var(--ui-silver) 0 50%) 0 0 / var(--ui-size-8) var(--ui-size-8); box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-18); cursor: default; }
+.vcolor__swatch span { display: block; width: 100%; height: 100%; }
+.vcolor__swatch:focus-visible { box-shadow: var(--ui-focus); }
+.vcolor__hex { max-width: var(--ui-size-96); text-transform: uppercase; }
+.vcolor__alpha { color: var(--ui-text-muted); font-variant-numeric: tabular-nums; font-size: var(--ui-fs-label); }
+
+/* Booleans */
+.vbool { display: inline-flex; align-items: center; gap: var(--ui-space-8); cursor: default; }
+.vbool input { accent-color: var(--ui-accent); width: var(--ui-size-14); height: var(--ui-size-14); margin: 0; }
+
+/* Alias chips (and bound-field chips) */
+.valias { display: inline-flex; align-items: center; min-width: 0; max-width: calc(100% - var(--ui-size-4)); }
+.valias__chip { display: inline-flex; align-items: center; gap: var(--ui-space-6); min-width: 0; height: var(--ui-row-quiet); padding: 0 var(--ui-space-8) 0 var(--ui-space-5); border: 0; border-radius: var(--ui-radius-control); background: var(--ui-header); color: var(--ui-text); font: inherit; cursor: default; }
+.valias__chip:hover { background: color-mix(in srgb, var(--ui-text) 10%, var(--ui-header)); }
+.valias__chip:focus-visible { box-shadow: var(--ui-focus); outline: none; }
+.valias__chip .var-swatch, .valias__chip .var-glyph { width: var(--ui-size-12); height: var(--ui-size-12); }
+.valias__detach { opacity: 0; margin-left: var(--ui-space-2); }
+.vtable__cell:hover .valias__detach, .valias__detach:focus-visible { opacity: 1; }
+
+/* Edit variable panel */
+.vedit-pop { padding: 0; width: var(--ui-size-300); }
+.vedit__head { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-40); padding: 0 var(--ui-space-6) 0 var(--ui-space-12); border-bottom: var(--ui-line) solid var(--ui-border); }
+.vedit__title { font-weight: var(--ui-weight-semibold); }
+.vedit__type { color: var(--ui-text-muted); font-size: var(--ui-fs-label); margin-right: auto; }
+.vedit .bui-tabs__list { padding: 0 var(--ui-space-12); background: none; }
+.vedit__body { display: grid; align-content: start; gap: var(--ui-space-6); padding: var(--ui-space-12); max-height: var(--ui-size-420); overflow-y: auto; }
+.vedit__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); margin-top: var(--ui-space-4); }
+.vedit__row { display: flex; align-items: center; justify-content: space-between; margin-top: var(--ui-space-4); }
+.vedit__row .vedit__label { margin: 0; }
+/* Grows with its text up to 6 lines (a fixed box cut the description mid-line). */
+.vedit__textarea { resize: none; field-sizing: content; max-height: var(--ui-size-112); min-height: var(--ui-size-44); padding: var(--ui-space-6) var(--ui-space-8); border-radius: var(--ui-radius-control); color: var(--ui-text); font: inherit; line-height: var(--ui-size-16); outline: none; }
+.vedit__syntax { display: grid; grid-template-columns: var(--ui-size-56) 1fr var(--ui-size-24); align-items: center; gap: var(--ui-space-6); }
+.vedit__platform { color: var(--ui-text-muted); }
+.vedit__check { display: flex; align-items: center; gap: var(--ui-space-8); min-height: var(--ui-size-26); cursor: default; }
+.vedit__check input { accent-color: var(--ui-accent); width: var(--ui-size-14); height: var(--ui-size-14); margin: 0; }
+.vedit__check[data-sub] { padding-left: var(--ui-space-22); }
+.vedit__scopes { display: grid; gap: 0; padding-left: var(--ui-space-4); border-left: var(--ui-line) solid var(--ui-border); margin-left: var(--ui-space-6); }
+.vedit__note { margin: var(--ui-space-4) 0 0; color: var(--ui-text-muted); line-height: var(--ui-size-16); }
+
+/* Apply variable picker */
+.vpick-pop { padding: 0; width: var(--ui-size-260); }
+.vpick { display: flex; flex-direction: column; max-height: min(var(--ui-size-420), var(--ui-viewport-60vh)); }
+.vpick__head { display: flex; flex: none; align-items: center; height: var(--ui-size-36); padding: 0 var(--ui-space-12); border-bottom: var(--ui-line) solid var(--ui-border); }
+.vpick__title { font-weight: var(--ui-weight-semibold); }
+.vpick__search { display: flex; flex: none; align-items: center; gap: var(--ui-inline); margin: var(--ui-space-8) var(--ui-space-8) var(--ui-space-4); height: var(--ui-control); padding: 0 var(--ui-field-pad); border-radius: var(--ui-radius-control); background: var(--ui-field-fill); border: var(--ui-line) solid var(--ui-field-edge); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.vpick__search:hover { background: var(--ui-field-hover); }
+.vpick__search:focus-within { background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); }
+.vpick__search svg { width: var(--ui-size-13); height: var(--ui-size-13); color: var(--ui-text-muted); flex: none; }
+.vpick__search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--ui-text); font: inherit; height: 100%; }
+/* Only the list shrinks in a tall picker: the head and the search keep their height. */
+.vpick__list { flex: 1 1 auto; overflow-y: auto; padding: 0 var(--ui-space-4) var(--ui-space-6); min-height: 0; }
+.vpick__collection { position: sticky; top: 0; z-index: var(--ui-z-1); padding: var(--ui-space-8) var(--ui-space-8) var(--ui-space-4); background: var(--ui-panel); color: var(--ui-text); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); }
+.vpick__group { padding: var(--ui-space-6) var(--ui-space-8) var(--ui-space-2); color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.vpick__item { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-28); padding: 0 var(--ui-space-8); border-radius: var(--ui-radius-control); cursor: default; }
+.vpick__item[aria-selected="true"] { background: var(--ui-accent); color: var(--ui-on-accent); }
+.vpick__item[aria-selected="true"] .var-glyph, .vpick__item[aria-selected="true"] .vpick__value { color: inherit; }
+.vpick__item[data-current] .vpick__name { font-weight: var(--ui-weight-semibold); }
+.vpick__item[aria-disabled] { color: var(--ui-text-disabled); }
+.vpick__name { flex: 1; min-width: 0; }
+.vpick__value { color: var(--ui-text-muted); font-variant-numeric: tabular-nums; max-width: 40%; }
+.vpick__empty { margin: var(--ui-space-8); padding: var(--ui-space-12) var(--ui-space-8); color: var(--ui-text-muted); line-height: var(--ui-size-18); text-align: center; }
+
+/* Import dialog */
+.tokimp { display: grid; gap: var(--ui-space-6); }
+.tokimp__row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--ui-space-8); align-items: center; }
+.tokimp__row--head { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); }
+.tokimp__file { font-family: var(--ui-font-mono); font-size: var(--ui-fs-label); }
+.tokimp__error { margin-right: auto; color: var(--ui-warning); font-size: var(--ui-fs-label); }
+.vtable__th--fill { border-left: 0; }
+.binding-anchor { display: block; min-width: 0; }
+.fill-row__bound { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--ui-space-2); padding-left: var(--ui-space-2); }
+.var-chip { height: var(--ui-size-20); line-height: var(--ui-size-20); padding: 0 var(--ui-space-6); border-radius: var(--ui-size-4); background: var(--ui-header); font-size: var(--ui-size-11); color: var(--ui-text); min-width: 0; }
+.fill-row__detach { opacity: 0; }
+.fill-row:hover .fill-row__detach, .fill-row__detach:focus-visible { opacity: 1; }
+/* The count on its line, the button full width below (as Export): the count never truncates. */
+.mode-rows { display: grid; gap: var(--ui-space-4); margin-bottom: var(--ui-space-8); }
+.mode-row { display: grid; grid-template-columns: var(--ui-size-14) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: var(--ui-space-6); }
+.mode-row__icon { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-text-muted); }
+.mode-tag { display: inline-flex; align-items: center; gap: var(--ui-space-3); max-width: var(--ui-size-96); height: var(--ui-size-16); padding: 0 var(--ui-space-5) 0 var(--ui-space-4); margin-left: var(--ui-space-6); flex: none; border-radius: var(--ui-size-4); background: var(--ui-header); color: var(--ui-text-muted); font-size: var(--ui-size-10); }
+.mode-tag svg { width: var(--ui-size-10); height: var(--ui-size-10); flex: none; }

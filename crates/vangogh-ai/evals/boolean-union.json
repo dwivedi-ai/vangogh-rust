@@ -1,0 +1,35 @@
+{
+  "name": "boolean-union",
+  "description": "Booleans: combine two overlapping circles with a live union that stays editable.",
+  "fixture": "<Screen name=\"Brand\" device=\"desktop\"><Frame name=\"Logo\" x=40 y=40 w=120 h=80 fill=\"#FFFFFF\"><Ellipse name=\"Left\" x=10 y=10 w=60 h=60 fill=\"#1473E6\"/><Ellipse name=\"Right\" x=50 y=10 w=60 h=60 fill=\"#1473E6\"/></Frame></Screen>",
+  "scope": [
+    "Logo"
+  ],
+  "prompt": "Combine the two circles in the logo into one shape with a union boolean, so they stay editable.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "countKind",
+      "kind": "booleanOp",
+      "within": "Logo",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "countKind",
+      "kind": "ellipse",
+      "within": "Logo",
+      "min": 2,
+      "max": 2
+    },
+    {
+      "check": "looksSame",
+      "layer": "Logo"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

@@ -1,0 +1,1445 @@
+[
+  {
+    "name": "bold a word",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 6,
+        "end": 11,
+        "style": {
+          "fontWeight": 700
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 6,
+          "end": 11,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "bold then unbold the middle",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 11,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "style",
+        "start": 3,
+        "end": 8,
+        "style": {
+          "fontWeight": 400
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 3,
+          "style": {
+            "fontWeight": 700
+          }
+        },
+        {
+          "start": 8,
+          "end": 11,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "typing after a bold word stays bold",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "replace",
+        "start": 5,
+        "end": 5,
+        "insert": "!"
+      }
+    ],
+    "expect": {
+      "characters": "Hello! world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 6,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "typing at the start takes the first style",
+    "text": {
+      "characters": "Hello",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 2,
+        "style": {
+          "italic": true
+        }
+      },
+      {
+        "op": "replace",
+        "start": 0,
+        "end": 0,
+        "insert": ">> "
+      }
+    ],
+    "expect": {
+      "characters": ">> Hello",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "typing over a selection takes its first style",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 6,
+        "end": 11,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "replace",
+        "start": 6,
+        "end": 11,
+        "insert": "there"
+      }
+    ],
+    "expect": {
+      "characters": "Hello there",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 6,
+          "end": 11,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "explicit insert style",
+    "text": {
+      "characters": "ab",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "replace",
+        "start": 1,
+        "end": 1,
+        "insert": "X",
+        "style": {
+          "fontSize": 30.0
+        }
+      }
+    ],
+    "expect": {
+      "characters": "aXb",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 1,
+          "end": 2,
+          "style": {
+            "fontSize": 30.0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "delete across runs",
+    "text": {
+      "characters": "abcdef",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 2,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "style",
+        "start": 4,
+        "end": 6,
+        "style": {
+          "italic": true
+        }
+      },
+      {
+        "op": "replace",
+        "start": 1,
+        "end": 5,
+        "insert": ""
+      }
+    ],
+    "expect": {
+      "characters": "af",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 1,
+          "style": {
+            "fontWeight": 700
+          }
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "merging equal neighbours",
+    "text": {
+      "characters": "abcdef",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 2,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "style",
+        "start": 4,
+        "end": 6,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "replace",
+        "start": 2,
+        "end": 4,
+        "insert": ""
+      }
+    ],
+    "expect": {
+      "characters": "abef",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 4,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "surrogate pairs",
+    "text": {
+      "characters": "a😀b😀c",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 1,
+        "end": 3,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "replace",
+        "start": 3,
+        "end": 3,
+        "insert": "é"
+      }
+    ],
+    "expect": {
+      "characters": "a😀éb😀c",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 1,
+          "end": 4,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "fills, links and features",
+    "text": {
+      "characters": "Visit our site",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 10,
+        "end": 14,
+        "style": {
+          "decoration": "underline",
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "r": 0.08,
+                "g": 0.45,
+                "b": 0.9,
+                "a": 1.0
+              },
+              "opacity": 1.0,
+              "visible": true
+            }
+          ],
+          "link": "https://example.com"
+        }
+      },
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "features": {
+            "tnum": 1
+          }
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Visit our site",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "features": {
+              "tnum": 1
+            }
+          }
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "style": {
+            "decoration": "underline",
+            "fills": [
+              {
+                "type": "solid",
+                "color": {
+                  "r": 0.08,
+                  "g": 0.45,
+                  "b": 0.9,
+                  "a": 1.0
+                },
+                "opacity": 1.0,
+                "visible": true
+              }
+            ],
+            "link": "https://example.com"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "clear a link and fill",
+    "text": {
+      "characters": "Visit",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "italic": true,
+          "link": "https://example.com"
+        }
+      },
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "link": ""
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Visit",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "list continues on Enter",
+    "text": {
+      "characters": "Shopping\nMilk",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "list",
+        "start": 9,
+        "end": 13,
+        "list": "bullet",
+        "indent": 0
+      },
+      {
+        "op": "replace",
+        "start": 13,
+        "end": 13,
+        "insert": "\nEggs"
+      }
+    ],
+    "expect": {
+      "characters": "Shopping\nMilk\nEggs",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "paragraphs": [
+        {},
+        {
+          "list": "bullet"
+        },
+        {
+          "list": "bullet"
+        }
+      ]
+    }
+  },
+  {
+    "name": "joining paragraphs keeps the first",
+    "text": {
+      "characters": "one\ntwo\nthree",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "list",
+        "start": 0,
+        "end": 13,
+        "list": "ordered",
+        "indent": 1
+      },
+      {
+        "op": "list",
+        "start": 0,
+        "end": 0,
+        "list": null,
+        "indent": 0
+      },
+      {
+        "op": "replace",
+        "start": 3,
+        "end": 4,
+        "insert": ""
+      }
+    ],
+    "expect": {
+      "characters": "onetwo\nthree",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "paragraphs": [
+        {},
+        {
+          "list": "ordered",
+          "indent": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "pasting lines into a list",
+    "text": {
+      "characters": "a\nb",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "list",
+        "start": 0,
+        "end": 3,
+        "list": "bullet",
+        "indent": 0
+      },
+      {
+        "op": "replace",
+        "start": 1,
+        "end": 1,
+        "insert": "1\n2\n3"
+      }
+    ],
+    "expect": {
+      "characters": "a1\n2\n3\nb",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "paragraphs": [
+        {
+          "list": "bullet"
+        },
+        {
+          "list": "bullet"
+        },
+        {
+          "list": "bullet"
+        },
+        {
+          "list": "bullet"
+        }
+      ]
+    }
+  },
+  {
+    "name": "set characters keeps prefix and suffix styles",
+    "text": {
+      "characters": "Total: 10 items",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 6,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "style",
+        "start": 10,
+        "end": 15,
+        "style": {
+          "italic": true
+        }
+      },
+      {
+        "op": "setCharacters",
+        "characters": "Total: 1,250 items"
+      }
+    ],
+    "expect": {
+      "characters": "Total: 1,250 items",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 6,
+          "style": {
+            "fontWeight": 700
+          }
+        },
+        {
+          "start": 13,
+          "end": 18,
+          "style": {
+            "italic": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "set characters to empty",
+    "text": {
+      "characters": "abc",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 3,
+        "style": {
+          "fontWeight": 700
+        }
+      },
+      {
+        "op": "list",
+        "start": 0,
+        "end": 0,
+        "list": "bullet",
+        "indent": 0
+      },
+      {
+        "op": "setCharacters",
+        "characters": ""
+      }
+    ],
+    "expect": {
+      "characters": "",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "paragraphs": [
+        {
+          "list": "bullet"
+        }
+      ]
+    }
+  },
+  {
+    "name": "clearing a field layer-wide",
+    "text": {
+      "characters": "abcd",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 2,
+        "style": {
+          "fontWeight": 700,
+          "fontSize": 24.0
+        }
+      },
+      {
+        "op": "clearFields",
+        "fields": {
+          "fontSize": 1.0
+        }
+      }
+    ],
+    "expect": {
+      "characters": "abcd",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "fontWeight": 700
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "features merge per tag",
+    "text": {
+      "characters": "1234",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 4,
+        "style": {
+          "features": {
+            "tnum": 1
+          }
+        }
+      },
+      {
+        "op": "style",
+        "start": 2,
+        "end": 4,
+        "style": {
+          "features": {
+            "zero": 1
+          }
+        }
+      }
+    ],
+    "expect": {
+      "characters": "1234",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 2,
+          "style": {
+            "features": {
+              "tnum": 1
+            }
+          }
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "style": {
+            "features": {
+              "tnum": 1,
+              "zero": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "base-equal overrides vanish",
+    "text": {
+      "characters": "abc",
+      "fontFamily": "Geist",
+      "fontWeight": 700,
+      "italic": true,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 3,
+        "style": {
+          "fontWeight": 700,
+          "italic": true
+        }
+      }
+    ],
+    "expect": {
+      "characters": "abc",
+      "fontFamily": "Geist",
+      "fontWeight": 700,
+      "italic": true,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    }
+  },
+  {
+    "name": "percent units follow each run's font size",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "lineHeight": {
+        "value": 150.0,
+        "unit": "percent"
+      },
+      "letterSpacing": {
+        "value": -2.0,
+        "unit": "percent"
+      },
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "fontSize": 40.0
+        }
+      },
+      {
+        "op": "style",
+        "start": 6,
+        "end": 11,
+        "style": {
+          "letterSpacing": 1.0
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "lineHeight": {
+        "value": 150.0,
+        "unit": "percent"
+      },
+      "letterSpacing": {
+        "value": -2.0,
+        "unit": "percent"
+      },
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "fontSize": 40.0
+          }
+        },
+        {
+          "start": 6,
+          "end": 11,
+          "style": {
+            "letterSpacing": 1.0
+          }
+        }
+      ]
+    },
+    "resolved": [
+      {
+        "at": 0,
+        "letterSpacing": -0.8,
+        "lineHeight": 60.0
+      },
+      {
+        "at": 5,
+        "letterSpacing": -0.4,
+        "lineHeight": 30.0
+      },
+      {
+        "at": 6,
+        "letterSpacing": 1.0,
+        "lineHeight": 30.0
+      }
+    ]
+  },
+  {
+    "name": "a run's length is redundant only in the same unit",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "letterSpacing": {
+        "value": 2.0,
+        "unit": "percent"
+      },
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "letterSpacing": {
+            "value": 2.0,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "op": "style",
+        "start": 6,
+        "end": 11,
+        "style": {
+          "letterSpacing": 2.0
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "letterSpacing": {
+        "value": 2.0,
+        "unit": "percent"
+      },
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 6,
+          "end": 11,
+          "style": {
+            "letterSpacing": 2.0
+          }
+        }
+      ]
+    },
+    "resolved": [
+      {
+        "at": 0,
+        "letterSpacing": 0.4,
+        "lineHeight": null
+      },
+      {
+        "at": 6,
+        "letterSpacing": 2.0,
+        "lineHeight": null
+      }
+    ]
+  },
+  {
+    "name": "px line height stays px under bigger runs",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "lineHeight": 24.0,
+      "letterSpacing": 1.5,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "fontSize": 40.0,
+          "letterSpacing": {
+            "value": 10.0,
+            "unit": "percent"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "lineHeight": 24.0,
+      "letterSpacing": 1.5,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "fontSize": 40.0,
+            "letterSpacing": {
+              "value": 10.0,
+              "unit": "percent"
+            }
+          }
+        }
+      ]
+    },
+    "resolved": [
+      {
+        "at": 0,
+        "letterSpacing": 4.0,
+        "lineHeight": 24.0
+      },
+      {
+        "at": 6,
+        "letterSpacing": 1.5,
+        "lineHeight": 24.0
+      }
+    ]
+  },
+  {
+    "name": "setting letter spacing layer-wide clears percent runs",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "letterSpacing": {
+            "value": 5.0,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "op": "clearFields",
+        "fields": {
+          "letterSpacing": 0.0
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 20.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "resolved": [
+      {
+        "at": 0,
+        "letterSpacing": 0.0,
+        "lineHeight": null
+      }
+    ]
+  },
+  {
+    "name": "decoration style, offset, thickness and axes on a range (CAT.4, CAT.5)",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "decoration": "underline",
+      "variations": {
+        "opsz": 14.0
+      }
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "decorationStyle": "wavy",
+          "decorationOffset": {
+            "value": 10.0,
+            "unit": "percent"
+          },
+          "decorationThickness": 2.0,
+          "variations": {
+            "opsz": 14.0,
+            "wdth": 80.0
+          }
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "decoration": "underline",
+      "variations": {
+        "opsz": 14.0
+      },
+      "runs": [
+        {
+          "start": 0,
+          "end": 5,
+          "style": {
+            "decorationStyle": "wavy",
+            "decorationOffset": {
+              "value": 10.0,
+              "unit": "percent"
+            },
+            "decorationThickness": 2.0,
+            "variations": {
+              "wdth": 80.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "clearing decoration settings and an axis",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "decoration": "underline",
+      "variations": {
+        "opsz": 14.0
+      }
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 11,
+        "style": {
+          "decorationStyle": "dotted",
+          "variations": {
+            "slnt": -8.0,
+            "wdth": 80.0
+          }
+        }
+      },
+      {
+        "op": "clearFields",
+        "fields": {
+          "decorationStyle": "solid",
+          "variations": {
+            "wdth": 0.0
+          }
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "decoration": "underline",
+      "variations": {
+        "opsz": 14.0
+      },
+      "runs": [
+        {
+          "start": 0,
+          "end": 11,
+          "style": {
+            "variations": {
+              "slnt": -8.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "colours equal at f32 precision are one run (W22b; re-patch r after BLESS)",
+    "text": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth"
+    },
+    "ops": [
+      {
+        "op": "style",
+        "start": 0,
+        "end": 5,
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "r": 0.2,
+                "g": 0.4,
+                "b": 0.6,
+                "a": 1.0
+              },
+              "opacity": 1.0,
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "op": "style",
+        "start": 5,
+        "end": 11,
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "r": 0.20000000298023224,
+                "g": 0.4,
+                "b": 0.6,
+                "a": 1.0
+              },
+              "opacity": 1.0,
+              "visible": true
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "characters": "Hello world",
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16.0,
+      "letterSpacing": 0.0,
+      "align": "left",
+      "resize": "autoWidth",
+      "runs": [
+        {
+          "start": 0,
+          "end": 11,
+          "style": {
+            "fills": [
+              {
+                "type": "solid",
+                "color": {
+                  "r": 0.2,
+                  "g": 0.4,
+                  "b": 0.6,
+                  "a": 1.0
+                },
+                "opacity": 1.0,
+                "visible": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

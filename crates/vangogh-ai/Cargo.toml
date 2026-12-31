@@ -1,0 +1,42 @@
+[package]
+name = "vangogh-ai"
+description = "vanGogh's AI runtime: pluggable agent runtimes, design tools generated from commands, and the agent loop that stages changes in a draft."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-runtime.workspace = true
+vangogh-io.workspace = true
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+schemars.workspace = true
+vangogh-commands.workspace = true
+vangogh-lint = { path = "../vangogh-lint" }
+vangogh-codegen = { path = "../vangogh-codegen" }
+vangogh-render.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+ts-rs.workspace = true
+tokio.workspace = true
+futures.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+ulid.workspace = true
+# The code agent (Interact): searching and walking a codebase.
+regex = "1"
+walkdir = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+async-trait = "0.1"
+vangogh-adapters.workspace = true
+proptest.workspace = true

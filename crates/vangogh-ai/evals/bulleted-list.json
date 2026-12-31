@@ -1,0 +1,40 @@
+{
+  "name": "bulleted-list",
+  "description": "Rich text: turn three lines into a bulleted list without changing the words.",
+  "fixture": "<Screen name=\"Pricing\" device=\"phone\"><Text name=\"Features\" x=24 y=120 w=345 size=16 fill=\"#1E1E1E\">Fast sync<br/>End-to-end encryption<br/>Free for small teams</Text></Screen>",
+  "scope": [
+    "Features"
+  ],
+  "prompt": "Make the three features a bulleted list.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "equals",
+      "layer": "Features",
+      "path": "text.paragraphs.0.list",
+      "value": "bullet"
+    },
+    {
+      "check": "equals",
+      "layer": "Features",
+      "path": "text.paragraphs.1.list",
+      "value": "bullet"
+    },
+    {
+      "check": "equals",
+      "layer": "Features",
+      "path": "text.paragraphs.2.list",
+      "value": "bullet"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Features",
+      "path": "text.characters"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

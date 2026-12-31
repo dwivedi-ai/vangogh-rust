@@ -1,0 +1,73 @@
+/* Design ▸ Layout (LayoutSection.tsx): W/H with resizing, auto layout, clip content. */
+/* W / H with its resizing menu is one joined field (DS-06): the surround, its hover and its single focus
+   edge and halo belong to .size-field (app.css field family); the number inside is bare and
+   the menu is a 24 px control inside it, 4 px in and concentric (Q-03 717:1: W 390 ⌄). */
+/* C-01 761:1: the value and the menu reach through the field's 1 px edge, so both are the field's full 32 and
+   the value starts on the field edge like every other field; the menu is the reserved trailing slot whose
+   chevron ends 8 px in (field anatomy), flush with the content edge. */
+.size-field { display: flex; align-items: stretch; min-width: 0; position: relative; height: var(--ui-control); border-radius: var(--ui-radius-control); }
+.size-field > .binding-anchor { display: flex; flex: 1; min-width: 0; margin-block: calc(-1 * var(--ui-line)); margin-inline-start: calc(-1 * var(--ui-line)); }
+.size-field .bui-num, .size-field .bui-num:hover, .size-field .bui-num:focus-within { flex: 1; min-width: 0; height: 100%; background: transparent; border-color: transparent; box-shadow: none; border-radius: var(--ui-radius-control) 0 0 var(--ui-radius-control); }
+.size-field__menu { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-4); flex: none; min-width: var(--ui-control); margin-block: calc(-1 * var(--ui-line)); margin-inline-end: calc(-1 * var(--ui-line)); padding: 0 var(--ui-field-pad); background: transparent; color: var(--ui-text-muted); border-radius: 0 var(--ui-radius-control) var(--ui-radius-control) 0; font-size: var(--ui-fs-label); transition: color var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease); }
+.size-field__menu svg { width: var(--ui-icon); height: var(--ui-icon); }
+.size-field__menu:hover, .size-field__menu[data-state="open"], .size-field__menu:focus-visible { color: var(--ui-text); background: var(--ui-hover); }
+.size-field__menu:focus-visible { box-shadow: none; outline: none; }
+.size-field[data-sizing="hug"] .size-field__menu, .size-field[data-sizing="fill"] .size-field__menu { color: var(--ui-text); }
+.size-field[data-sizing="hug"] .bui-num input, .size-field[data-sizing="fill"] .bui-num input { color: var(--ui-text-muted); }
+.size-menu { min-width: var(--ui-size-180); }
+.minmax { display: grid; gap: var(--ui-inline); }
+.minmax__field { display: grid; grid-template-columns: minmax(0, 1fr) var(--ui-control); align-items: center; gap: var(--ui-action-gap); min-width: 0; }
+.minmax .bui-num__label { width: auto; min-width: var(--ui-field-prefix); }
+.layout-check, .al-pop__check { display: flex; align-items: center; gap: var(--ui-inline); color: var(--ui-text); cursor: default; user-select: none; }
+.layout-check { min-height: var(--ui-row); }
+/* A checked box is a selection, so it is selection blue, never the brand fill (C-01 761:1). */
+.layout-check input, .al-pop__check input { margin: 0; accent-color: var(--ui-selection-fill); }
+.insp .layout-check input { width: var(--ui-icon); height: var(--ui-icon); }
+/* Gap row (C-01 761:1): the alignment matrix is two control rows and an inline gap (72) and spans the gap
+   field (176) and Clip content; space-between takes the action slot. */
+.al-row { display: grid; grid-template-columns: var(--ui-align-matrix) minmax(0, 1fr) var(--ui-control); grid-template-rows: var(--ui-control) var(--ui-control); gap: var(--ui-inline); align-items: center; }
+.al-row .layout-check { grid-column: 2 / -1; min-height: 0; height: var(--ui-control); }
+/* C-01 761:1: 8 in, three 16 px cells 4 apart (8 + 3 × 16 + 2 × 4 + 8 = 72). */
+.al-grid { grid-row: span 2; display: grid; grid-template-columns: repeat(3, var(--ui-icon)); grid-template-rows: repeat(3, var(--ui-icon)); gap: var(--ui-list-gap); place-content: center; width: var(--ui-align-matrix); height: var(--ui-align-matrix); padding: calc(var(--ui-inline) - var(--ui-line)); background: var(--ui-canvas); border-radius: var(--ui-radius-control); border: var(--ui-line) solid transparent; }
+.al-grid:hover { border-color: var(--ui-border); }
+.al-grid__cell { display: grid; place-items: center; border-radius: var(--ui-size-3); }
+.al-grid__cell:focus-visible { box-shadow: var(--ui-focus); outline: none; }
+.al-grid__mark { width: var(--ui-size-3); height: var(--ui-size-3); border-radius: 50%; background: var(--ui-text-disabled); transition: background var(--ui-dur-fast), width var(--ui-dur-fast), height var(--ui-dur-fast); }
+.al-grid__cell:hover .al-grid__mark { background: var(--ui-text-muted); }
+/* DS-07 row 51: the chosen alignment is a selection, so it takes the selection fill (cyan stays scope-only). */
+.al-grid__cell[data-active] .al-grid__mark { background: var(--ui-selection-fill); border-radius: var(--ui-line); }
+.al-grid[data-dir="horizontal"] .al-grid__cell[data-active] .al-grid__mark { width: var(--ui-size-4); height: var(--ui-size-12); }
+.al-grid[data-dir="vertical"] .al-grid__cell[data-active] .al-grid__mark { width: var(--ui-size-12); height: var(--ui-size-4); }
+.al-grid[data-dir="grid"] .al-grid__cell[data-active] .al-grid__mark { width: var(--ui-size-8); height: var(--ui-size-8); }
+.al-gap { display: contents; }
+.al-pad { display: grid; grid-template-columns: minmax(0, 1fr) var(--ui-control); align-items: center; gap: var(--ui-inline); }
+.al-pad > :is(.grid2, .grid4) { min-width: 0; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-inline); }
+.al-pop.bui-popover { width: var(--ui-size-272); }
+.al-pop .fx-pop__row { grid-template-columns: var(--ui-size-96) minmax(0, 1fr); }
+.al-pop .al-grid { grid-row: auto; }
+
+/* Design ▸ Constraints (ConstraintsSection.tsx) */
+.pos-block { display: flex; flex-direction: column; gap: var(--ui-inline); }
+.pos-block__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.cons { display: grid; grid-template-columns: calc(var(--ui-control) * 2) minmax(0, 1fr); gap: var(--ui-inline); align-items: center; }
+.cons__selects { display: flex; flex-direction: column; gap: var(--ui-inline); min-width: 0; }
+.cons-w { position: relative; width: var(--ui-size-64); height: var(--ui-size-64); background: var(--ui-canvas); border-radius: var(--ui-radius-control); }
+.cons-w__inner { position: absolute; inset: var(--ui-size-18); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-size-2); }
+.cons-w__bar { position: absolute; padding: 0; border-radius: var(--ui-line); }
+.cons-w__bar::after { content: ""; position: absolute; background: var(--ui-text-disabled); border-radius: var(--ui-line); transition: background var(--ui-dur-fast); }
+.cons-w__bar:hover::after { background: var(--ui-text-muted); }
+.cons-w__bar[data-on]::after { background: var(--ui-scope); }
+.cons-w__bar:focus-visible { box-shadow: var(--ui-focus); outline: none; }
+.cons-w__bar--top, .cons-w__bar--bottom { left: var(--ui-size-26); width: var(--ui-size-12); height: var(--ui-size-14); }
+.cons-w__bar--top { top: var(--ui-size-2); }
+.cons-w__bar--bottom { bottom: var(--ui-size-2); }
+.cons-w__bar--top::after, .cons-w__bar--bottom::after { left: var(--ui-size-5); width: var(--ui-size-2); top: var(--ui-size-3); bottom: var(--ui-size-3); }
+.cons-w__bar--left, .cons-w__bar--right { top: var(--ui-size-26); height: var(--ui-size-12); width: var(--ui-size-14); }
+.cons-w__bar--left { left: var(--ui-size-2); }
+.cons-w__bar--right { right: var(--ui-size-2); }
+.cons-w__bar--left::after, .cons-w__bar--right::after { top: var(--ui-size-5); height: var(--ui-size-2); left: var(--ui-size-3); right: var(--ui-size-3); }
+.cons-w__bar--hcenter { left: var(--ui-size-3); right: var(--ui-size-3); top: 50%; height: var(--ui-size-10); transform: translateY(-50%); }
+.cons-w__bar--hcenter::after { left: var(--ui-size-4); right: var(--ui-size-4); top: var(--ui-size-4); height: var(--ui-size-2); }
+.cons-w__bar--vcenter { top: var(--ui-size-3); bottom: var(--ui-size-3); left: 50%; width: var(--ui-size-10); transform: translateX(-50%); }
+.cons-w__bar--vcenter::after { top: var(--ui-size-4); bottom: var(--ui-size-4); left: var(--ui-size-4); width: var(--ui-size-2); }

@@ -1,0 +1,61 @@
+/* Frame presets (right sidebar while the Frame tool is active; Figma). */
+.frame-presets__hint { margin: 0; padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.frame-presets__list { list-style: none; margin: 0 calc(-1 * var(--ui-space-4)); padding: 0; }
+.frame-presets__item {
+  display: flex; align-items: center; gap: var(--ui-space-8); width: 100%; height: var(--ui-size-32); padding: 0 var(--ui-space-8); border-radius: var(--ui-size-5);
+  color: var(--ui-text); font-size: var(--ui-fs-body); text-align: left;
+}
+.frame-presets__item:hover { background: var(--ui-hover); }
+.frame-presets__item:focus-visible { outline: var(--ui-size-2) solid var(--ui-accent); outline-offset: calc(-1 * var(--ui-size-2)); }
+.frame-presets__item:active { background: var(--ui-pressed); }
+.frame-presets__item > :first-child { flex: 1; min-width: 0; }
+.frame-presets__size { color: var(--ui-text-muted); flex: none; }
+/* A plain top-level frame shows only its name, close above it (Figma). */
+.screen-header[data-plain] { pointer-events: none; }
+.screen-header[data-plain] .screen-header__name, .screen-header[data-plain] .screen-header__rename { flex: 0 1 auto; pointer-events: auto; }
+
+/* Corner radius with its smoothing button; the smoothing popover (WP-D, P3.2c). */
+.radius-field { display: flex; align-items: center; gap: var(--ui-space-4); min-width: 0; }
+.radius-field > :first-child { flex: 1; min-width: 0; }
+.smoothing-pop { display: grid; grid-template-columns: minmax(0, 1fr) var(--ui-size-72); align-items: center; gap: var(--ui-space-8); }
+.smoothing-pop input[type="range"] { width: 100%; accent-color: var(--ui-accent, var(--ui-focus-color)); }
+
+/* Image adjustments in the image paint panel (WP-D, P3.4b). */
+.ppick__adjust { display: flex; flex-direction: column; gap: var(--ui-space-4); padding-top: var(--ui-space-4); border-top: var(--ui-line) solid var(--ui-border); }
+.ppick__adjrow { display: grid; grid-template-columns: var(--ui-size-76) minmax(0, 1fr) var(--ui-size-28); align-items: center; gap: var(--ui-space-6); }
+.ppick__adjrow input[type="range"] { width: 100%; accent-color: var(--ui-accent); }
+.ppick__adjval { text-align: right; font-size: var(--ui-fs-label); }
+.fx-pop__check { display: flex; align-items: center; gap: var(--ui-space-8); font-size: var(--ui-fs-label); color: var(--ui-text); cursor: pointer; }
+.fx-pop__check input { accent-color: var(--ui-accent); margin: 0; }
+
+/* Image crop mode (WP-D, P3.4a): covers the canvas while cropping. */
+.cv-crop { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: var(--ui-z-4); cursor: default; }
+.cv-crop__box { stroke: var(--ui-focus-color); stroke-width: 1.5; }
+.cv-crop__handle { fill: var(--ui-white); stroke: var(--ui-focus-color); stroke-width: 1.5; }
+
+/* Rulers and guides (WP-D, P4.5a): rulers along the top and left, guides in Figma red. */
+.cv-rulers { position: absolute; inset: 0; pointer-events: none; z-index: var(--ui-z-5); }
+.cv-ruler { position: absolute; background: var(--ui-panel); pointer-events: auto; overflow: hidden; }
+.cv-ruler--top { top: 0; left: var(--ui-size-18); width: calc(100% - var(--ui-size-18)); height: var(--ui-size-18); border-bottom: var(--ui-line) solid var(--ui-border); cursor: ns-resize; }
+.cv-ruler--left { top: var(--ui-size-18); left: 0; height: calc(100% - var(--ui-size-18)); width: var(--ui-size-18); border-right: var(--ui-line) solid var(--ui-border); cursor: ew-resize; }
+.cv-ruler--top > * { transform: translateX(calc(-1 * var(--ui-size-18))); }
+.cv-ruler--left > * { transform: translateY(calc(-1 * var(--ui-size-18))); }
+.cv-ruler__corner { position: absolute; top: 0; left: 0; width: var(--ui-size-18); height: var(--ui-size-18); background: var(--ui-panel); border-right: var(--ui-line) solid var(--ui-border); border-bottom: var(--ui-line) solid var(--ui-border); pointer-events: auto; }
+.cv-ruler__tick { stroke: var(--ui-text-muted); stroke-width: 1; shape-rendering: crispEdges; }
+.cv-ruler__label { fill: var(--ui-text-muted); font: var(--ui-size-9) var(--ui-font-mono, monospace); user-select: none; }
+.cv-ruler__sel { fill: color-mix(in srgb, var(--ui-focus-color) 30%, transparent); }
+.cv-rguides { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cv-rguide { stroke: var(--ui-danger); stroke-width: 1; shape-rendering: crispEdges; }
+[data-selected] > .cv-rguide { stroke-width: 2; }
+.cv-rguide[data-removing] { stroke-opacity: var(--ui-opacity-0-4); }
+.cv-rguide__hit { stroke: transparent; stroke-width: 7; pointer-events: stroke; }
+.cv-rguide__label { fill: var(--ui-white); font: var(--ui-weight-semibold) var(--ui-size-10) var(--ui-font-mono, monospace); paint-order: stroke; stroke: var(--ui-danger); stroke-width: var(--ui-size-3); }
+
+/* Layout grids (P4.5b) and section titles (P4.5c). */
+.cv-layout-grids { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--ui-z-1); }
+.cv-section-labels { position: absolute; inset: 0; pointer-events: none; z-index: var(--ui-z-2); }
+/* Section names (UF2.32, Figma): the section's own fill, a border a step darker, black or white text. */
+.cv-section-label { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; height: var(--ui-size-22); padding: 0 var(--ui-space-8); border: var(--ui-line) solid var(--pill-border, transparent); border-radius: var(--ui-radius-control); background: var(--pill-bg, var(--ui-header)); color: var(--pill-text, var(--ui-text)); font-size: var(--ui-fs-label); line-height: var(--ui-size-20); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.cv-section-label[data-selected] { background: var(--ui-selection-fill); border-color: var(--ui-selection-fill); color: var(--ui-on-accent); }
+.cv-section-label--rename { padding: 0; border: 0; background: none; overflow: visible; }
+.cv-section-label--rename .rename-field { height: var(--ui-size-22); font-size: var(--ui-fs-label); }

@@ -1,0 +1,134 @@
+:where(.login, .login *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.login) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.login) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.login) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.login) :where(img, svg) {
+  display: block;
+}
+
+.login {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background-color: #FFFFFF;
+  overflow: hidden;
+  font-optical-sizing: none;
+}
+
+.welcomeBack {
+  position: absolute;
+  left: 24px;
+  top: 96px;
+  font-family: "Geist", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  white-space: nowrap;
+  color: #111111;
+}
+
+.signInToContinueToVanGogh {
+  position: absolute;
+  left: 24px;
+  top: 138px;
+  font-family: "Geist", sans-serif;
+  font-size: 16px;
+  line-height: 19px;
+  white-space: nowrap;
+  color: #6B6B6B;
+}
+
+.emailField {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: absolute;
+  left: 24px;
+  top: 190px;
+  width: 345px;
+  height: 48px;
+  background-color: #F5F5F7;
+  border-radius: 10px;
+  outline: 1px solid #E0E0E5;
+  outline-offset: -1px;
+}
+
+.youExampleCom {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-family: "Geist", sans-serif;
+  font-size: 16px;
+  line-height: 19px;
+  white-space: nowrap;
+  color: #9A9AA0;
+}
+
+.passwordField {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: absolute;
+  left: 24px;
+  top: 254px;
+  width: 345px;
+  height: 48px;
+  background-color: #F5F5F7;
+  border-radius: 10px;
+  outline: 1px solid #E0E0E5;
+  outline-offset: -1px;
+}
+
+.password {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-family: "Geist", sans-serif;
+  font-size: 16px;
+  line-height: 19px;
+  white-space: nowrap;
+  color: #9A9AA0;
+}
+
+.signInButton {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: absolute;
+  left: 24px;
+  top: 334px;
+  width: 345px;
+  height: 48px;
+  background-color: #1473E6;
+  border-radius: 12px;
+}
+
+.signIn {
+  position: absolute;
+  left: 145px;
+  top: 14px;
+  font-family: "Geist", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+  text-align: center;
+  white-space: nowrap;
+  color: #FFFFFF;
+}

@@ -1,0 +1,63 @@
+{
+  "name": "ds-pricing",
+  "description": "On the reference design system: three plan cards, one recommended.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Pricing\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Pricing"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design a pricing section with three plan cards (Free, Pro, Team), each with its name, price and a button; Pro is the recommended plan and has the only primary button.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Pricing",
+      "component": "Card",
+      "min": 3
+    },
+    {
+      "check": "instances",
+      "within": "Pricing",
+      "component": "Button",
+      "min": 3
+    },
+    {
+      "check": "instances",
+      "within": "Pricing",
+      "component": "Button",
+      "props": {
+        "Kind": "primary"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Pricing",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Pricing",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Pricing"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Pricing"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

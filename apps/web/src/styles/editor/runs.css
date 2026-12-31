@@ -1,0 +1,117 @@
+/* ---------- Sessions (real) ---------- */
+.topbar__pill svg { width: var(--ui-icon); height: var(--ui-icon); }
+.topbar__pill[data-tone="off"] { color: var(--ui-text-muted); }
+.ai-note { display: flex; gap: var(--ui-space-8); align-items: flex-start; margin: var(--ui-space-8) var(--ui-space-8) 0; padding: var(--ui-space-8) var(--ui-space-10); border-radius: var(--ui-size-8); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); color: var(--ui-text-muted); background: var(--ui-header); border: var(--ui-line) solid var(--ui-border); flex: none; }
+.ai-note b { color: var(--ui-text); font-weight: var(--ui-weight-semibold); }
+.ai-note svg { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; margin-top: var(--ui-line); }
+.ai-note[data-tone="info"] svg { color: var(--ui-scope); }
+.ai-note[data-tone="warning"] svg { color: var(--ui-warning); }
+.ai-note[data-tone="off"] svg { color: var(--ui-text-muted); }
+/* A-09b evidence disclosures ("1 new design issue", "4 steps · 4s · 6.8k tokens"): one family.
+   A 24 px row on the reply's left edge: the chevron in the 16 px glyph column, 8 px, then 13/16
+   text on the card's 24 px text column. Hover fills the row's own bounds; nothing moves. */
+.steps { display: flex; flex-direction: column; }
+.msg--ai :is(.steps__toggle, .rv-lint__line) {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--ui-inline);
+  height: var(--ui-row-quiet);
+  margin: 0;
+  padding: 0;
+  border-radius: var(--ui-size-4);
+  background: none;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+  font-weight: var(--ui-weight-medium);
+  text-align: start;
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease);
+}
+.msg--ai p.rv-lint__line { padding-inline-start: var(--chat-text-col); }
+.msg--ai :is(.steps__toggle, .rv-lint__toggle):hover { background: var(--ui-hover); color: var(--ui-text); }
+.msg--ai :is(.steps__toggle, .rv-lint__line) > svg:first-child { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.msg--ai .rv-lint__body { padding-inline-start: var(--chat-text-col); }
+.steps__toggle { display: inline-flex; align-items: center; align-self: flex-start; color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+.steps__toggle:hover { color: var(--ui-text); }
+.steps__body, .steps__list, .steps__failed { display: flex; flex-direction: column; }
+.steps__body { animation: steps-reveal var(--ui-dur) var(--ui-ease) both; }
+@keyframes steps-reveal { from { opacity: 0; transform: translateY(calc(-1 * var(--ui-space-4))); } }
+@media (prefers-reduced-motion: reduce) { .steps__body { animation: none; } }
+
+/* Operations (A-09b): 13/16 Interface in 24 px rows, a 16 px glyph, 8 px, words that wrap. */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-inline);
+  min-height: var(--ui-row-quiet);
+  padding-block: var(--ui-list-gap);
+  border-radius: var(--ui-size-4);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+  font-weight: var(--ui-weight-medium);
+  color: var(--ui-text-muted);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease);
+}
+.step > svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.step[data-state="error"] { color: var(--ui-text); }
+.step[data-state="error"] > svg { color: var(--ui-danger); }
+.step__text { display: flex; flex-direction: column; gap: var(--ui-list-gap); min-width: 0; overflow-wrap: anywhere; }
+.step__sum { color: var(--ui-text-muted); font-weight: var(--ui-weight-normal); line-height: var(--ui-size-20); }
+/* Only a step that changed layers is a target: hovering or focusing it highlights them. */
+.step[data-highlight]:is(:hover, :focus-visible) { background: var(--ui-hover); color: var(--ui-text); }
+
+/* The review in the transcript is rows and an answer, not another card (A-09b: gap 0 inside). */
+.run-card { border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-panel); background: var(--ui-canvas); padding: var(--ui-inset); display: flex; flex-direction: column; gap: 0; container-type: inline-size; }
+.msg--ai > .run-card { padding: 0; border: none; background: none; }
+.run-card__head { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.run-card__icon { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-review); }
+.run-card__icon[data-decided] { color: var(--ui-text-muted); } /* decided: no longer pending */
+.run-card__title { min-width: 0; font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.run-card__note { display: flex; gap: var(--ui-inline); align-items: flex-start; padding-block: var(--ui-list-gap); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); color: var(--ui-text-muted); }
+.run-card__note svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-warning); flex: none; }
+/* Reject | Accept: the strongest element. Two equal 32 px keys 8 px apart on one row at every
+   width, 8 under the line above (a margin, so the rows' boxes never touch); labels at the shared 500 that
+   never wrap. Reject is a filled key, Accept owns the primary. */
+.run-card__answers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ui-inline); min-height: var(--ui-control); margin-top: var(--ui-inline); }
+.run-card__answers > .bui-btn { width: 100%; min-width: 0; height: var(--ui-control); white-space: nowrap; font-weight: var(--ui-weight-medium); } /* C-02 §6: answers at the shared 500; the outcome keeps 600 */
+.run-card__receipt { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); color: var(--ui-text-muted); }
+.run-card__receipt svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.run-card__receipt[data-kind="accept"] svg { color: var(--ui-success); }
+.run-card__sp { flex: 1; }
+/* Quiet row actions (Show on canvas, Undo run): text ends on the content edge; the hover fill
+   extends past it by the inline step. */
+.run-card__link, .msg--ai .run-outcome__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-list-gap);
+  flex: none;
+  height: var(--ui-row-quiet);
+  margin-inline: auto calc(-1 * var(--ui-inline));
+  padding-inline: var(--ui-inline);
+  border-radius: var(--ui-size-4);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-fs-body);
+  font-weight: var(--ui-weight-medium);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease);
+}
+/* Their labels start on the text column; the hover fill extends left by the inline step. */
+.msg--ai .msg__foot > button { justify-content: flex-start; margin-inline: calc(-1 * var(--ui-inline)) 0; padding-inline: var(--ui-inline); }
+.run-card__link:hover, .msg--ai .run-outcome__action:hover { background: var(--ui-hover); color: var(--ui-text); }
+/* The consequence: one 32 px row, a 16 px semantic glyph, 8 px, 13/16 (P-01 colours). */
+.run-outcome { display: flex; gap: var(--ui-inline); align-items: center; min-height: var(--ui-control); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); color: var(--ui-text); font-weight: var(--ui-weight-medium); }
+.run-outcome svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.run-outcome[data-tone="success"] { color: var(--ui-success-text); }
+.run-outcome[data-tone="success"] > svg { color: var(--ui-success); }
+.run-outcome[data-tone="muted"] { color: var(--ui-text-muted); }
+.run-outcome[data-tone="danger"] { color: var(--ui-danger-text); }
+.run-outcome[data-tone="danger"] > svg { color: var(--ui-danger); }
+.run-outcome--review > svg { color: var(--ui-review); }
+.run-outcome--review strong { font-weight: var(--ui-weight-semibold); }
+
+.run-retry { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-inline); }
+.run-retry__terms { font-size: var(--ui-fs-body); line-height: var(--ui-size-20); color: var(--ui-text-muted); }
+@media (pointer: coarse) {
+  .run-card__answers > .bui-btn { height: var(--ui-touch); }
+  .msg--ai :is(.steps__toggle, .rv-lint__toggle) { min-height: var(--ui-touch); }
+}

@@ -1,0 +1,356 @@
+{
+  "derived": 2,
+  "format": "vangogh/0",
+  "nodes": {
+    "0:0": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:0",
+      "index": "V",
+      "kind": "document",
+      "locked": false,
+      "name": "Document",
+      "opacity": 1.0,
+      "parent": null,
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "0:1": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:1",
+      "index": "V",
+      "kind": "page",
+      "locked": false,
+      "name": "Page 1",
+      "opacity": 1.0,
+      "page": {},
+      "parent": "0:0",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:1": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:1",
+      "index": "W",
+      "kind": "definitions",
+      "locked": false,
+      "name": "Definitions",
+      "opacity": 1.0,
+      "parent": "0:0",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:4": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:4",
+      "index": "V",
+      "kind": "variableCollection",
+      "locked": false,
+      "name": "Theme",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "variableCollection": {
+        "defaultModeId": "1:2",
+        "modes": [
+          {
+            "modeId": "1:2",
+            "name": "Light"
+          },
+          {
+            "modeId": "1:3",
+            "name": "Dark"
+          }
+        ]
+      },
+      "visible": true
+    },
+    "1:5": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:5",
+      "index": "V",
+      "kind": "variable",
+      "locked": false,
+      "name": "bg",
+      "opacity": 1.0,
+      "parent": "1:4",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "variable": {
+        "resolvedType": "color",
+        "scopes": [
+          "allScopes"
+        ],
+        "valuesByMode": {
+          "1:2": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "1:3": {
+            "a": 1.0,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 0.0
+          }
+        }
+      },
+      "visible": true
+    },
+    "1:6": {
+      "boundVariables": {
+        "fills.0.color": "1:5"
+      },
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:6",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Rect",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 40.0,
+        "w": 40.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:7": {
+      "clipsContent": false,
+      "component": {},
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:7",
+      "index": "W",
+      "kind": "component",
+      "locked": false,
+      "name": "Button",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 40.0,
+        "w": 120.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:8": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:8",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Rect",
+      "opacity": 1.0,
+      "parent": "1:7",
+      "size": {
+        "h": 40.0,
+        "w": 40.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:9": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:9",
+      "index": "X",
+      "instance": {
+        "componentId": "1:7"
+      },
+      "kind": "instance",
+      "locked": false,
+      "name": "Button",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 40.0,
+        "w": 120.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "2557499860:1585756992": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "2557499860:1585756992",
+      "index": "V",
+      "instanceSource": [
+        "1:8"
+      ],
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Rect",
+      "opacity": 1.0,
+      "parent": "1:9",
+      "size": {
+        "h": 40.0,
+        "w": 40.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  }
+}

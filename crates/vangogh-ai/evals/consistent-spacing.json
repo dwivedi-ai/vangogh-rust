@@ -1,0 +1,15 @@
+{
+  "name": "consistent-spacing",
+  "description": "Three stacked fields with uneven gaps (12, 20, 9): make the spacing consistent.",
+  "fixture": "<Screen name=\"Signup\" device=\"phone\"><Frame name=\"Form\" x=24 y=120 w=345 h=260 fill=\"#FFFFFF\"><Rect name=\"Name field\" x=0 y=0 w=345 h=48 fill=\"#F2F3F5\" radius=8/><Rect name=\"Email field\" x=0 y=60 w=345 h=48 fill=\"#F2F3F5\" radius=8/><Rect name=\"Password field\" x=0 y=128 w=345 h=48 fill=\"#F2F3F5\" radius=8/><Rect name=\"Submit\" x=0 y=185 w=345 h=48 fill=\"#1473E6\" radius=8/></Frame></Screen>",
+  "scope": ["Form"],
+  "prompt": "Make the vertical spacing between the form's items consistent (use 16px gaps).",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "equals", "layer": "Email field", "path": "transform.f", "value": 64.0 },
+    { "check": "equals", "layer": "Password field", "path": "transform.f", "value": 128.0 },
+    { "check": "equals", "layer": "Submit", "path": "transform.f", "value": 192.0 },
+    { "check": "childrenInside", "layer": "Form" },
+    { "check": "finished" }
+  ]
+}

@@ -1,0 +1,5 @@
+<!-- Icon/stroke-weight · I-01 master 821:8 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5L20 5M4 11L20 11"/>
+  <path d="M4 16L20 16C20.667 16 21 16.333 21 17L21 19C21 19.667 20.667 20 20 20L4 20C3.333 20 3 19.667 3 19L3 17C3 16.333 3.333 16 4 16Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+</svg>

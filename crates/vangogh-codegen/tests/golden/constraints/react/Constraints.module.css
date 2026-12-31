@@ -1,0 +1,129 @@
+:where(.constraints, .constraints *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.constraints) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.constraints) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.constraints) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.constraints) :where(img, svg) {
+  display: block;
+}
+
+.constraints {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #FFFFFF;
+}
+
+.topLeft {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 40px;
+  height: 20px;
+  background-color: #1473E6;
+}
+
+.bottomRight {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 50px;
+  height: 20px;
+  background-color: #1473E6;
+}
+
+.centered {
+  position: absolute;
+  left: calc(50% - 20px);
+  top: calc(50% - 10px);
+  width: 40px;
+  height: 20px;
+  background-color: #1473E6;
+}
+
+.stretched {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 140px;
+  height: 10px;
+  background-color: #1473E6;
+}
+
+.scaled {
+  position: absolute;
+  left: 20%;
+  top: 20%;
+  width: 20%;
+  height: 15%;
+  background-color: #1473E6;
+}
+
+.bottomBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background-color: #1473E6;
+}
+
+.borderedStack {
+  position: absolute;
+  left: 160px;
+  top: 10px;
+  display: flex;
+  width: 120px;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 6px;
+  background-color: #F5F5F7;
+  border: 4px solid #D7373F;
+}
+
+.row1 {
+  height: 12px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background-color: #2D9D78;
+}
+
+.row2 {
+  width: 30px;
+  height: 12px;
+  flex-shrink: 0;
+  background-color: #2D9D78;
+}
+
+.pin {
+  position: absolute;
+  right: 6px;
+  top: calc(50% - 22px);
+  width: 10px;
+  height: 10px;
+  background-color: #F5A623;
+  border-radius: 50%;
+}

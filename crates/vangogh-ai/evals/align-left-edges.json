@@ -1,0 +1,13 @@
+{
+  "name": "align-left-edges",
+  "description": "Three labels almost aligned (x = 24, 27, 22): align their left edges.",
+  "fixture": "<Screen name=\"Settings\" device=\"phone\"><Text name=\"Account\" x=24 y=100 size=16>Account</Text><Text name=\"Notifications\" x=27 y=140 size=16>Notifications</Text><Text name=\"Privacy\" x=22 y=180 size=16>Privacy</Text></Screen>",
+  "scope": ["Settings"],
+  "prompt": "Align the left edges of the three labels to x=24.",
+  "checks": [
+    { "check": "equals", "layer": "Account", "path": "transform.e", "value": 24.0 },
+    { "check": "equals", "layer": "Notifications", "path": "transform.e", "value": 24.0 },
+    { "check": "equals", "layer": "Privacy", "path": "transform.e", "value": 24.0 },
+    { "check": "finished" }
+  ]
+}

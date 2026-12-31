@@ -1,0 +1,80 @@
+/* Smart guides (docs/18: red, like Figma) and the frame a drag drops into. */
+.cv-guide { stroke: var(--ui-danger); stroke-width: 1; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+.cv-outline[data-kind="drop"] { stroke: var(--ui-accent-hover); stroke-width: 2; }
+/* The place a layer dragged inside auto layout will take. */
+/* Padding and gap handles of an auto-layout frame (Figma; ruby like every spacing redline, docs/18). */
+.cv-spacing-handles { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--ui-z-2); }
+.cv-spacing__tint { fill: color-mix(in srgb, var(--ui-danger) 18%, transparent); stroke: color-mix(in srgb, var(--ui-danger) 55%, transparent); stroke-width: 1; stroke-dasharray: 2 2; shape-rendering: crispEdges; }
+.cv-spacing__handle { pointer-events: all; }
+.cv-spacing__hit { fill: transparent; }
+.cv-spacing__grip { fill: var(--ui-danger); stroke: var(--ui-white); stroke-width: 1; }
+.cv-spacing__handle:hover .cv-spacing__grip { fill: color-mix(in srgb, var(--ui-danger) 80%, var(--ui-text)); }
+.cv-redlabel[data-kind="spacing-value"] { pointer-events: none; }
+/* Eyedropper loupe (UF2.22): the colour under the pointer and its hex. */
+.cv-loupe { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: var(--ui-space-6); height: var(--ui-size-24); padding: 0 var(--ui-space-8) 0 var(--ui-space-4); border-radius: var(--ui-size-12);
+  background: var(--ui-panel); box-shadow: var(--ui-shadow-pop); color: var(--ui-text); font-size: var(--ui-size-11); font-weight: var(--ui-weight-medium); pointer-events: none; z-index: var(--ui-z-4); white-space: nowrap; }
+.cv-loupe__swatch { width: var(--ui-size-16); height: var(--ui-size-16); border-radius: 50%; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-25), 0 0 0 var(--ui-line) var(--ui-black-alpha-35); }
+/* Grid auto layout (P4.4a, Figma): cell outlines, a size chip per column/row outside the frame, and
+   grips at each track's end that resize it. Accent like the selection; chips quiet until hovered. */
+.cv-grid-handles { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--ui-z-1); }
+.cv-grid__cell { fill: none; stroke: color-mix(in srgb, var(--ui-focus-color) 55%, transparent); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
+.cv-grid-chips { position: absolute; inset: 0; pointer-events: none; z-index: var(--ui-z-2); }
+.cv-grid-chip { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: var(--ui-size-4); min-height: var(--ui-size-4); height: var(--ui-size-16); padding: 0; border: 0;
+  background: none; pointer-events: auto; cursor: pointer; }
+.cv-grid-chip[data-axis="rows"] { width: var(--ui-size-16); height: auto; }
+/* The pill: like the size badge (accent, white text); the track's whole length is its hit area. */
+.cv-grid-chip__label { display: block; min-width: var(--ui-size-6); max-width: 100%; height: var(--ui-size-14); padding: 0 var(--ui-space-5); border-radius: var(--ui-size-3); background: var(--ui-selection-fill);
+  color: var(--ui-on-accent); font-size: var(--ui-size-10); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-14); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background var(--ui-dur-fast); }
+.cv-grid-chip[data-axis="rows"] .cv-grid-chip__label { width: var(--ui-size-14); height: auto; max-height: 100%; padding: var(--ui-space-5) 0; writing-mode: vertical-rl; }
+.cv-grid-chip::before { content: ""; position: absolute; border-radius: var(--ui-line); background: var(--ui-focus-color); opacity: 0; transition: opacity var(--ui-dur-fast); }
+.cv-grid-chip[data-axis="columns"]::before { left: 0; right: 0; bottom: 0; height: var(--ui-size-2); }
+.cv-grid-chip[data-axis="rows"]::before { top: 0; bottom: 0; right: 0; width: var(--ui-size-2); }
+.cv-grid-chip:hover::before, .cv-grid-chip[data-state="open"]::before, .cv-grid-chip[data-active]::before { opacity: var(--ui-opacity-0-6); }
+.cv-grid-chip:hover .cv-grid-chip__label, .cv-grid-chip[data-state="open"] .cv-grid-chip__label, .cv-grid-chip[data-active] .cv-grid-chip__label { background: var(--ui-selection-fill); }
+.cv-grid-chip:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-line); border-radius: var(--ui-size-3); }
+.cv-grid-grip { position: absolute; left: 0; top: 0; pointer-events: auto; z-index: var(--ui-z-1); }
+.cv-grid-grip[data-axis="columns"] { width: var(--ui-size-9); height: var(--ui-size-16); cursor: ew-resize; }
+.cv-grid-grip[data-axis="rows"] { width: var(--ui-size-16); height: var(--ui-size-9); cursor: ns-resize; }
+.cv-grid-grip::after { content: ""; position: absolute; inset: 0; margin: auto; border-radius: var(--ui-line); background: var(--ui-focus-color); box-shadow: 0 0 0 var(--ui-line) var(--ui-white); opacity: 0; transition: opacity var(--ui-dur-fast); }
+.cv-grid-grip[data-axis="columns"]::after { width: var(--ui-size-3); height: var(--ui-size-12); }
+.cv-grid-grip[data-axis="rows"]::after { width: var(--ui-size-12); height: var(--ui-size-3); }
+.cv-grid-grip:hover::after, .cv-grid-chips:hover .cv-grid-grip::after { opacity: 1; }
+.cv-grid-extent { position: absolute; left: 0; top: 0; outline: var(--ui-line) solid var(--ui-focus-color); pointer-events: none; }
+/* Design ▸ Auto layout, grids: each track's size; Grid cell for layers in a grid. */
+.grid-tracks { display: grid; grid-template-columns: var(--ui-size-56) minmax(0, 1fr); gap: var(--ui-space-8); align-items: start; }
+.grid-tracks__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-control); }
+.grid-tracks__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ui-size-44), 1fr)); gap: var(--ui-space-4); }
+.grid-track { min-width: 0; height: var(--ui-control); padding: 0 var(--ui-space-4); text-align: center; background: var(--ui-canvas); border: var(--ui-line) solid transparent; border-radius: var(--ui-radius-control); color: var(--ui-text); font-size: var(--ui-fs-label); }
+.grid-track:hover { border-color: var(--ui-border); }
+.grid-track:focus { border-color: var(--ui-accent); outline: none; }
+.grid-cell { display: flex; flex-direction: column; gap: var(--ui-space-6); }
+.grid-cell__icon { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-text-muted); flex: none; }
+/* Smart selection: a dot on each layer of an evenly spaced row, to drag it to another place. */
+.cv-smart__dot { pointer-events: all; cursor: grab; }
+.cv-smart__dot[data-dragging] { cursor: grabbing; }
+.cv-smart__pip { fill: var(--ui-danger); stroke: var(--ui-white); stroke-width: 1.5; transition: r var(--ui-duration-80) var(--ui-ease-out); }
+.cv-smart__dot:hover .cv-smart__pip, .cv-smart__dot[data-dragging] .cv-smart__pip { r: 5; }
+@media (prefers-reduced-motion: reduce) { .cv-smart__pip { transition: none; } }
+
+/* Where layers dropped into an auto-layout frame go. */
+.cv-insertion { stroke: var(--ui-focus-color); stroke-width: 3; stroke-linecap: round; }
+.cv-slot { fill: none; stroke: var(--ui-focus-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+/* Layer drag and drop: a line above/below the row (indented to its level) or the row outlined. */
+.layer-row[data-dragging] { opacity: var(--ui-opacity-0-5); }
+.layers[data-dragging] .layer-row:hover { background: none; box-shadow: none; }
+.layer-row[data-drop="above"]::before, .layer-row[data-drop="below"]::after {
+  content: ""; position: absolute; left: var(--indent, var(--ui-size-8)); right: var(--ui-size-6); height: var(--ui-size-2); background: var(--ui-focus-color); border-radius: var(--ui-line); pointer-events: none;
+}
+.layer-row[data-drop="above"]::before { top: calc(-1 * var(--ui-line)); }
+.page-row { position: relative; }
+.page-row[data-dragging] { opacity: var(--ui-opacity-0-5); }
+.pages[data-dragging] .page-row:hover { background: none; }
+.page-row[data-drop="above"]::before, .page-row[data-drop="below"]::after {
+  content: ""; position: absolute; left: var(--ui-size-8); right: var(--ui-size-8); height: var(--ui-size-2); background: var(--ui-focus-color); border-radius: var(--ui-line); pointer-events: none;
+}
+.page-row[data-drop="above"]::before { top: calc(-1 * var(--ui-size-1-5)); }
+.page-row[data-drop="below"]::after { bottom: calc(-1 * var(--ui-size-1-5)); }
+.layer-row[data-drop="below"]::after { bottom: calc(-1 * var(--ui-line)); }
+.layer-row[data-drop="into"] { box-shadow: inset 0 0 0 var(--ui-size-2) var(--ui-focus-color); border-radius: var(--ui-size-4); }
+.layers[data-dragging] .layer-row__actions { opacity: 0; }
+.layers[data-dragging] .layer-row__actions:has([data-pinned]) { opacity: 1; }

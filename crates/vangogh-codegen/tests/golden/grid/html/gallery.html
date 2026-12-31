@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallery</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      .gallery {
+        display: grid;
+        width: 360px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 80px;
+        grid-template-rows: repeat(2, max-content);
+        grid-auto-rows: max-content;
+        gap: 8px 12px;
+        justify-items: start;
+        align-items: start;
+        padding: 16px;
+        background-color: #FFFFFF;
+      }
+
+      .cell-1 {
+        height: 50px;
+        grid-column: span 2;
+        justify-self: stretch;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+
+      .cell-2 {
+        width: 60px;
+        height: 60px;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+
+      .cell-3 {
+        width: 60px;
+        height: 70px;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+
+      .cell-4 {
+        width: 60px;
+        height: 50px;
+        grid-column: 3;
+        grid-row: 3;
+        justify-self: center;
+        align-self: end;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+
+      .cell-5 {
+        justify-self: stretch;
+        align-self: stretch;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+
+      .cell-6 {
+        width: 60px;
+        height: 70px;
+        background-color: #DDE6F7;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gallery">
+      <div class="cell-1"></div>
+      <div class="cell-2"></div>
+      <div class="cell-3"></div>
+      <div class="cell-4"></div>
+      <div class="cell-5"></div>
+      <div class="cell-6"></div>
+    </div>
+  </body>
+</html>

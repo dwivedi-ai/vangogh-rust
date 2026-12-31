@@ -1,0 +1,61 @@
+/* Typography: font picker + type settings (TypographySection.tsx) */
+/* The font family is a field like its neighbours (DS-06 field family): fill, edge, hover, and the focus edge and halo. */
+.font-pick { font-size: var(--ui-fs-body, var(--ui-size-12)); }
+.font-pick.bui-select { background: var(--ui-field-fill); border-color: var(--ui-field-edge); transition: background-color var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease); }
+.font-pick.bui-select:hover { background: var(--ui-field-hover); border-color: var(--ui-field-hover-edge); }
+.font-pick.bui-select:is(:focus-visible, [data-state="open"]) { background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); outline: none; }
+.font-pick > .u-truncate { flex: 1; text-align: left; }
+.font-pick__warn.vg-icon { color: var(--ui-warning); width: var(--ui-size-14); height: var(--ui-size-14); }
+/* M-01 652:223 / 656:90: 312 wide, a pinned 40 px search (44 for touch) over up to eight 32 px rows 4 apart on a
+   4 px inset; the current family is the selected surface with a trailing check, the pointer's row a quiet hover,
+   the keyboard's row the focus ring. Google Fonts say once, in their heading, that picking one downloads it. */
+.font-pop.bui-popover { width: min(var(--ui-size-312), var(--radix-popover-content-available-width, var(--ui-size-312))); padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--ui-radius-menu); max-height: var(--radix-popover-content-available-height, none); }
+.font-pop .font-pop__search {
+  display: flex; align-items: center; gap: var(--ui-inline); flex: none; height: var(--ui-menu-search); margin: 0; padding: 0 calc(var(--ui-menu-inset) - var(--ui-line)) 0 calc(var(--ui-menu-inset) + var(--ui-inline) - var(--ui-line));
+  border: 0; border-bottom: var(--ui-line) solid var(--ui-border); border-radius: 0; background: none; box-shadow: none; cursor: text;
+}
+.font-pop .font-pop__search:hover { background: none; }
+.font-pop__search > svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; }
+.font-pop__search input, .font-pop__search input:focus { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: none; box-shadow: none; color: var(--ui-text); font-size: var(--ui-fs-body); }
+.font-pop__search input::placeholder { color: var(--ui-text-muted); }
+.font-pop__clear { display: grid; place-items: center; width: var(--ui-control); height: var(--ui-control); flex: none; border-radius: var(--ui-radius-control); color: var(--ui-text-muted); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.font-pop__clear svg { width: var(--ui-icon); height: var(--ui-icon); }
+.font-pop__clear:hover { background: var(--ui-hover); color: var(--ui-text); }
+.font-pop__clear:focus-visible { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+@media (pointer: coarse) { .font-pop .font-pop__search { height: var(--ui-touch); } }
+/* A virtualized list: every row (option, heading, note) takes one stride, a row and the gap under it. */
+.font-pop__list { position: relative; overflow-y: auto; padding: calc(var(--ui-menu-inset) - var(--ui-line)) calc(var(--ui-menu-inset) - var(--ui-line)) 0; min-height: 0; overscroll-behavior: contain; scrollbar-width: none; }
+.font-pop__list::-webkit-scrollbar { display: none; }
+/* A full list keeps its eight-row viewport from the first paint, before the virtual rows are measured. */
+.font-pop__list[data-full] { min-height: calc(8 * (var(--ui-row) + var(--ui-menu-inset)) - var(--ui-line)); }
+.u-row-metric.font-pop__metric { height: calc(var(--ui-row) + var(--ui-menu-inset)); }
+.font-pop__opt { display: flex; align-items: center; gap: var(--ui-inline); height: var(--ui-row); margin-bottom: var(--ui-menu-inset); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); cursor: default; font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); color: var(--ui-text); scroll-margin-block: var(--ui-menu-inset); }
+.font-pop__opt[data-active] { background: var(--ui-hover); }
+.font-pop__opt[aria-selected="true"] { background: var(--ui-accent-subtle); }
+.font-pop__opt[aria-selected="true"][data-active] { background-image: linear-gradient(var(--ui-hover), var(--ui-hover)); }
+.font-pop__list[data-nav="keys"] .font-pop__opt[data-active] { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(var(--ui-menu-inset) - var(--ui-line) - var(--ui-focus-width)); }
+.font-pop__check { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-focus-color); opacity: 0; transition: opacity var(--ui-dur-fast) var(--ui-ease); }
+.font-pop__opt[aria-selected="true"] .font-pop__check { opacity: 1; }
+.font-pop__opt > .u-truncate { flex: 1; }
+.font-pop__tag { display: inline-flex; align-items: center; gap: var(--ui-space-4); flex: none; font-family: var(--ui-font); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); color: var(--ui-text-muted); }
+.font-pop__tag svg { width: var(--ui-icon); height: var(--ui-icon); }
+.font-pop__note { display: flex; align-items: center; gap: var(--ui-inline); padding: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+/* Rows share the virtualized stride (CAT.1: the Google Fonts heading and its offline note). */
+.font-pop__note[data-row] { height: var(--ui-row); margin-bottom: var(--ui-menu-inset); padding: 0 var(--ui-inline); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: var(--ui-row); }
+.font-pop__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-inline); height: var(--ui-row); margin-bottom: var(--ui-menu-inset); padding: 0 var(--ui-inline); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); color: var(--ui-text-muted); }
+.font-pop__opt .bui-spinner { flex: none; }
+.type-set__anchor { display: inline-flex; }
+.type-pop.bui-popover { width: var(--ui-size-280); }
+.type-pop .fx-pop__row { grid-template-columns: var(--ui-size-68) minmax(0, 1fr); }
+.type-pop .seg { justify-self: start; }
+.type-pop__case { min-width: var(--ui-size-30); padding: 0 var(--ui-space-6); font-family: var(--ui-font, inherit); }
+.type-pop__trunc { display: flex; align-items: center; gap: var(--ui-space-6); min-width: 0; }
+.type-pop__trunc .bui-num { flex: 1; min-width: 0; }
+.type-pop__features { display: flex; flex-direction: column; gap: var(--ui-space-2); padding-top: var(--ui-space-6); border-top: var(--ui-line) solid var(--ui-border); }
+.type-pop__features > .fx-pop__label { margin-bottom: var(--ui-space-4); }
+.type-pop__axes { display: flex; flex-direction: column; gap: var(--ui-space-4); padding-top: var(--ui-space-6); border-top: var(--ui-line) solid var(--ui-border); }
+.type-pop__feature { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-24); border-radius: var(--ui-size-4); padding: 0 var(--ui-space-4); margin: 0 calc(-1 * var(--ui-space-4)); cursor: default; }
+.type-pop__feature:hover { background: var(--ui-hover); }
+.type-pop__feature input { accent-color: var(--ui-accent); margin: 0; }
+.type-pop__feature span { flex: 1; }
+.type-pop__feature code { font-size: var(--ui-size-10); }

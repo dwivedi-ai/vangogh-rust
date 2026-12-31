@@ -1,0 +1,64 @@
+[package]
+name = "vangogh-server"
+description = "vanGogh's local server: workspace of project folders, document hosting, live sync."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "vangogh-server"
+path = "src/main.rs"
+
+[dependencies]
+base64.workspace = true
+vangogh-schema.workspace = true
+vangogh-doc.workspace = true
+vangogh-commands.workspace = true
+vangogh-io.workspace = true
+vangogh-ai.workspace = true
+vangogh-adapters.workspace = true
+vangogh-render.workspace = true
+vangogh-capture = { path = "../vangogh-capture" }
+vangogh-lint = { path = "../vangogh-lint" }
+vangogh-versions = { path = "../vangogh-versions" }
+vangogh-codegen = { path = "../vangogh-codegen" }
+vangogh-tokens.workspace = true
+vangogh-store = { path = "../vangogh-store" }
+async-trait = "0.1"
+reqwest.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+ts-rs.workspace = true
+thiserror.workspace = true
+ulid.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+futures.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+time.workspace = true
+sha2.workspace = true
+crc32fast = "1"
+# Signals for the claude-adapter process group (the sidecar is unix-only: `process_group`).
+libc = "0.2"
+# Interact's proxy: WebSocket upgrades (HMR) pass through to the app.
+hyper = "1"
+hyper-util = { version = "0.1", features = ["tokio"] }
+
+tempfile.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite = "0.29"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+proptest.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+flate2 = "1"
+vangogh-geometry.workspace = true
+
+[features]
+bundled-web = []

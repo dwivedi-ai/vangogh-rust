@@ -1,0 +1,499 @@
+{
+  "derived": 1,
+  "format": "vangogh/0",
+  "nodes": {
+    "0:0": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:0",
+      "index": "V",
+      "kind": "document",
+      "locked": false,
+      "name": "Document",
+      "opacity": 1.0,
+      "parent": null,
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "0:1": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:1",
+      "index": "V",
+      "kind": "page",
+      "locked": false,
+      "name": "Page 1",
+      "opacity": 1.0,
+      "page": {
+        "background": {
+          "a": 1.0,
+          "b": 0.11764705926179886,
+          "g": 0.11764705926179886,
+          "r": 0.11764705926179886
+        }
+      },
+      "parent": "0:0",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:1": {
+      "clipsContent": true,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:1",
+      "index": "V",
+      "kind": "frame",
+      "locked": false,
+      "name": "Text",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "screen": {
+        "device": "custom"
+      },
+      "size": {
+        "h": 264.0,
+        "w": 360.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:2": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:2",
+      "index": "T",
+      "kind": "text",
+      "locked": false,
+      "name": "Heading",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 29.0,
+        "w": 297.78125
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Ship faster with vanGogh",
+        "fontFamily": "Geist",
+        "fontSize": 24.0,
+        "fontWeight": 700,
+        "letterSpacing": 0.0,
+        "resize": "autoWidth",
+        "runs": [
+          {
+            "end": 11,
+            "start": 5,
+            "style": {
+              "fills": [
+                {
+                  "color": {
+                    "a": 1.0,
+                    "b": 0.9019607901573181,
+                    "g": 0.45098039507865906,
+                    "r": 0.0784313753247261
+                  },
+                  "opacity": 1.0,
+                  "type": "solid",
+                  "visible": true
+                }
+              ]
+            }
+          },
+          {
+            "end": 24,
+            "start": 17,
+            "style": {
+              "italic": true
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 14.0
+      },
+      "visible": true
+    },
+    "1:3": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.24313725531101227,
+            "g": 0.24313725531101227,
+            "r": 0.24313725531101227
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:3",
+      "index": "U",
+      "kind": "text",
+      "locked": false,
+      "name": "Body",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 118.0,
+        "w": 200.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Plain, bold, underlined and struck.\nBullets\nFirst\nSecond",
+        "fontFamily": "Geist",
+        "fontSize": 13.0,
+        "fontWeight": 400,
+        "letterSpacing": 0.0,
+        "lineHeight": 20.0,
+        "paragraphSpacing": 6.0,
+        "paragraphs": [
+          {},
+          {
+            "list": "bullet"
+          },
+          {
+            "list": "ordered"
+          },
+          {
+            "list": "ordered"
+          }
+        ],
+        "resize": "autoHeight",
+        "runs": [
+          {
+            "end": 11,
+            "start": 7,
+            "style": {
+              "fontWeight": 700
+            }
+          },
+          {
+            "end": 23,
+            "start": 13,
+            "style": {
+              "decoration": "underline"
+            }
+          },
+          {
+            "end": 34,
+            "start": 28,
+            "style": {
+              "decoration": "strikethrough"
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 52.0
+      },
+      "visible": true
+    },
+    "1:4": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.5647059082984924,
+            "g": 0.5647059082984924,
+            "r": 0.5647059082984924
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:4",
+      "index": "UV",
+      "kind": "text",
+      "locked": false,
+      "name": "Label",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 13.0,
+        "w": 104.5
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "case": "upper",
+        "characters": "Section label",
+        "fontFamily": "Geist",
+        "fontSize": 11.0,
+        "fontWeight": 600,
+        "letterSpacing": 1.5,
+        "resize": "autoWidth"
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 236.0,
+        "f": 52.0
+      },
+      "visible": true
+    },
+    "1:5": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:5",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Clamp",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 32.0,
+        "w": 110.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Far too long to fit in two lines of this box.",
+        "fontFamily": "Geist",
+        "fontSize": 13.0,
+        "fontWeight": 400,
+        "letterSpacing": 0.0,
+        "maxLines": 2,
+        "resize": "autoHeight",
+        "truncate": true
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 236.0,
+        "f": 76.0
+      },
+      "visible": true
+    },
+    "1:6": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:6",
+      "index": "VV",
+      "kind": "text",
+      "locked": false,
+      "name": "Scripts",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 24.0,
+        "w": 168.09375
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Hello مرحبا 你好 नमस्ते",
+        "fontFamily": "Geist",
+        "fontSize": 18.0,
+        "fontWeight": 400,
+        "letterSpacing": 0.0,
+        "resize": "autoWidth"
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 182.0
+      },
+      "visible": true
+    },
+    "1:7": {
+      "clipsContent": false,
+      "constraints": {
+        "horizontal": "min",
+        "vertical": "max"
+      },
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "handles": [
+            {
+              "x": 0.0,
+              "y": 0.5
+            },
+            {
+              "x": 1.0,
+              "y": 0.5
+            },
+            {
+              "x": 0.0,
+              "y": 0.0
+            }
+          ],
+          "kind": "linear",
+          "opacity": 1.0,
+          "stops": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.9019607901573181,
+                "g": 0.45098039507865906,
+                "r": 0.0784313753247261
+              },
+              "position": 0.0
+            },
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.24705882370471954,
+                "g": 0.21568627655506134,
+                "r": 0.843137264251709
+              },
+              "position": 1.0
+            }
+          ],
+          "type": "gradient",
+          "visible": true
+        }
+      ],
+      "id": "1:7",
+      "index": "W",
+      "kind": "text",
+      "locked": false,
+      "name": "Gradient",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 34.0,
+        "w": 121.40625
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Gradient",
+        "fontFamily": "Geist",
+        "fontSize": 28.0,
+        "fontWeight": 800,
+        "letterSpacing": 0.0,
+        "resize": "autoWidth"
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 214.0
+      },
+      "visible": true
+    }
+  }
+}

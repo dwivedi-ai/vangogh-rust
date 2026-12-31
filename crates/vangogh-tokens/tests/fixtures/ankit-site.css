@@ -1,0 +1,631 @@
+/* ============================================================
+   Ankit Dwivedi — editorial reading theme
+   Four typefaces, each with one job:
+   · Instrument Serif (display) → hero, section headings, Notes fragments
+   · Merriweather (text serif)  → body copy, prose, all titles/headings (bold)
+   · Instrument Sans (grotesque) → mermaid diagram labels only
+   · JetBrains Mono (mono)      → labels, numbers, meta, code
+   Instrument Serif is the scarce one on purpose: once a section heading has
+   been set in it, titles inside that section are Merriweather bold instead —
+   weight and size carry the hierarchy, not a third face.
+   ============================================================ */
+
+/* Fonts first, then Tailwind (both are @import rules, order is legal). */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import 'tailwindcss';
+
+/* Scan every source file for utility classes (covers class strings kept in
+   .ts data modules like companies.ts). Relative to this file → the src/ tree. */
+@source '../**/*.{astro,html,js,jsx,ts,tsx,md,mdx}';
+
+/* ------------------------------------------------------------------
+   Design tokens
+------------------------------------------------------------------ */
+:root {
+  --font-serif: 'Instrument Serif', 'Tiro Devanagari Hindi', Georgia,
+    'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', 'Inter', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Reading face for running text. Merriweather is a text serif — it carries
+     paragraphs, not headings, so it never competes with Instrument Serif. */
+  --font-body: 'Merriweather', 'Tiro Devanagari Hindi', Georgia,
+    'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  /* Happy Hues palette #6 — https://www.happyhues.co/palettes/6 */
+  --paper: #fffffe; /* background — page base */
+  --dust: #d1d1e9; /* lavender — card / mesh accent */
+  --ink: #2b2c34; /* headline — strongest */
+  --ink-2: #2b2c34; /* paragraph text */
+  --muted: #737479; /* secondary, readable (AA) */
+  --faint: #919195; /* decorative labels, ticks */
+  --rule: #f8f8fb; /* hairlines */
+  --rule-strong: #ededf6; /* borders */
+  --link-rule: rgba(43, 44, 52, 0.32); /* resting link underline — quiet, but visible */
+  --accent: #6246ea; /* Happy Hues purple, used sparingly */
+  --accent-weak: rgba(98, 70, 234, 0.14);
+  --tertiary: #e45858; /* Happy Hues tertiary — the palette's unused swatch */
+  --tertiary-ink: #cf4444; /* same hue, deepened: the raw swatch is only 3.6:1
+                              on paper, which fails AA at meta size. 4.6:1. */
+  --code-bg: #1f2025; /* dark chip for fenced code blocks */
+  --code-fg: #e1e1f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------------------------------------------
+   Mesh-gradient backdrop: Parchment + Dust Grey, softened with blur,
+   textured with grain. Two fixed layers that sit behind all content.
+------------------------------------------------------------------ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(42% 46% at 16% 20%, var(--dust) 0%, rgba(209, 209, 233, 0) 62%),
+    radial-gradient(48% 52% at 84% 12%, var(--dust) 0%, rgba(209, 209, 233, 0) 58%),
+    radial-gradient(54% 58% at 80% 84%, var(--dust) 0%, rgba(209, 209, 233, 0) 60%),
+    radial-gradient(46% 50% at 8% 88%, var(--dust) 0%, rgba(209, 209, 233, 0) 58%),
+    radial-gradient(40% 44% at 50% 52%, var(--paper) 0%, rgba(255, 255, 254, 0) 68%);
+  filter: blur(70px) saturate(106%);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--accent-weak);
+  color: var(--ink);
+}
+/* The companies band is the one dark surface on the site, so the global
+   selection colours invert against it: --ink text on a 14%-alpha wash over
+   #272722 is effectively invisible. Solid accent + paper instead. */
+.marquee ::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ------------------------------------------------------------------
+   Accessibility: always-visible focus for keyboard users
+------------------------------------------------------------------ */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+:where(section, header):focus {
+  outline: none;
+}
+
+/* ------------------------------------------------------------------
+   Type utilities (plain classes so they compose with Tailwind)
+------------------------------------------------------------------ */
+.font-serif {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Category tag in a post's meta line. Coloured and half a step heavier so a
+   category reads as a category — next to it the date and reading time stay
+   --muted, which is what makes the tag the thing your eye lands on. Colour
+   is not the only signal: the tag is also the one word in the line that is
+   not a date or a duration. */
+.tag {
+  color: var(--tertiary-ink);
+  font-weight: 500;
+}
+
+/* Item titles inside a section — essay titles, project names, focus terms.
+   Deliberately sans, not serif: Instrument Serif is reserved for the hero,
+   the numbered section headings, and the Notes fragments, so it stays a
+   signal instead of becoming the page texture. Weight + size + ink colour
+   carry the hierarchy here, so one rule keeps every list reading alike. */
+.item-title {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+/* Same treatment, one step up — for /blog, where the list is the whole page. */
+.item-title.is-lg {
+  font-size: 1.28rem;
+}
+
+/* Inline text links — a link, without the decoration noise. Underlined at
+   rest: --rule-strong is a border tone and all but disappears on paper, which
+   left inline links reading as plain text. */
+.u-link,
+.rich a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--link-rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+.u-link:hover,
+.rich a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Inline markup coming from the data modules. Any home-page field rendered
+   with `set:html` sits inside a `.rich` scope, so a bare <a>, <strong> or <em>
+   written in `src/data/*.ts` picks up the site's own treatment with no class
+   to remember.
+
+   One weight scale across the whole site, by role:
+     700  titles          — .item-title, .prose h2/h3
+     600  inline emphasis — .rich strong/b and .prose strong (this rule)
+     500  small mono labels — .tag
+     400  display serif   — .font-serif
+   Emphasis is a step below a title on purpose: a bolded phrase inside a
+   sentence should not carry the weight of a heading above it. */
+.rich strong,
+.rich b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.rich em,
+.rich i {
+  font-style: italic;
+}
+.rich code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: rgba(43, 44, 52, 0.06);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+/* Essay / project title links. The resting underline is the whole point: a
+   linked title and a plain one are both Merriweather bold in --ink, so
+   without it there is nothing to say which of them you can click. Hover
+   then adds colour and weight on top of a cue that was already there. */
+.entry-title {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--link-rule);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease,
+    text-decoration-thickness 0.18s ease;
+}
+.entry-title:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Listing toolbars (/blog and /projects): search field and the topic/sort
+   selects. Hairlines and mono labels rather than boxes and chrome, to match
+   the rest of the page.
+------------------------------------------------------------------ */
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: transparent;
+  padding: 0.6rem 0 0.6rem 1.6rem; /* left pad clears the magnifier */
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+  transition: border-color 0.18s ease;
+}
+.field::placeholder {
+  color: var(--faint);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+/* The native clear button in WebKit sits oddly against a borderless field. */
+.field::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+
+.select {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.15rem 0.2rem 0.15rem 0;
+  cursor: pointer;
+}
+.select:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* The topic select holds the longest values (EVALUATION, FULL-STACK, and
+   whatever future tags are), and a content-sized <select> re-measures on every
+   change — so picking a topic would nudge the sort control sideways. A floor
+   stops that, and gives the widest option room to breathe. */
+.select-topic {
+  min-width: 10rem;
+}
+
+/* ------------------------------------------------------------------
+   Sticky rail navigation (scroll-spy active state via [aria-current])
+------------------------------------------------------------------ */
+.railitem {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0;
+}
+.railitem .tick {
+  height: 1px;
+  width: 0.5rem;
+  margin-right: 0.8rem;
+  background: var(--rule-strong);
+  transition: width 0.3s ease, background-color 0.2s ease;
+}
+.railitem .num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  margin-right: 0.6rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+.railitem .lbl {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.railitem:hover .lbl {
+  color: var(--ink);
+}
+.railitem:hover .tick {
+  width: 0.95rem;
+  background: var(--faint);
+}
+/* Contents-rail variant. A heading ("The full block: residuals and
+   normalization") is far longer than a section name, so the label wraps —
+   which means the tick and number align to its first line rather than to the
+   middle of the block. */
+.railitem-toc {
+  align-items: flex-start;
+}
+.railitem-toc .tick {
+  margin-top: 0.6rem;
+}
+.railitem-toc .num {
+  margin-top: 0.26rem;
+}
+.railitem-toc .lbl {
+  line-height: 1.4;
+}
+/* Active section — signalled by tick length + colour, never colour alone. */
+.railitem[aria-current='true'] .tick {
+  width: 1.4rem;
+  background: var(--accent);
+}
+.railitem[aria-current='true'] .num {
+  color: var(--accent);
+}
+.railitem[aria-current='true'] .lbl {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------
+   Skip link (accessibility)
+------------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3.5rem;
+  z-index: 60;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ------------------------------------------------------------------
+   Marquee: thin, single-line auto-scrolling band (two copies → -50% loop)
+------------------------------------------------------------------ */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 18s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0 1.9rem;
+}
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Article prose (blog posts). Preflight strips list/heading styles, so
+   everything a post needs is restated here in the editorial voice.
+------------------------------------------------------------------ */
+.prose {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* No max-width here: article text fills the reading column, the same way the
+   home sections do. The column itself (48rem less padding) is the only cap. */
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose figure {
+  margin: 1.25em 0;
+}
+/* Article headings — Merriweather bold, same treatment as .item-title, so a
+   post title in the /blog list and the headings inside that post read as one
+   system. Sizes sit slightly below the old sans values: Merriweather's larger
+   x-height makes it read bigger at the same nominal size. */
+.prose h2 {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 2.2em 0 0.4em;
+}
+.prose h3 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 1.8em 0 0.3em;
+}
+/* Links inside an article. Same resting underline as everywhere else — in
+   running prose this is the only thing separating a link from the sentence
+   around it, since both are Merriweather in --ink. */
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--link-rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose em {
+  font-style: italic;
+}
+.prose blockquote {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li {
+  margin-top: 0.4em;
+  padding-left: 0.3rem;
+}
+.prose li::marker {
+  color: var(--faint);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: rgba(43, 44, 52, 0.06);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.1rem 1.25rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  max-width: none;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+/* Tables. Preflight strips borders and spacing, and nothing in the archive used
+   a table until a project page did, so these are their first styles: a hairline
+   under the header, generous cell padding, and horizontal scroll on narrow
+   screens rather than a squeezed layout. */
+.prose table {
+  width: 100%;
+  margin: 1.75em 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  display: block;
+  overflow-x: auto;
+}
+.prose thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--rule-strong);
+  padding: 0 1.1em 0.55em 0;
+  white-space: nowrap;
+}
+.prose tbody td {
+  vertical-align: top;
+  padding: 0.55em 1.1em 0.55em 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5em 0;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.prose figure {
+  margin: 2em 0;
+  text-align: center;
+}
+.prose figcaption {
+  margin-top: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  text-align: center;
+}
+/* Mermaid diagrams: centered, on a faint card so they read as figures.
+   Before hydration the raw source is hidden to avoid a flash of diagram text. */
+.prose pre.mermaid {
+  visibility: hidden;
+  display: flex;
+  justify-content: center;
+  margin: 2em 0;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow-x: auto;
+  /* mermaid.run() renders *into* this element, so its labels inherit whatever
+     a <pre> computes to. It scopes font-family, font-size and fill to the
+     diagram id and so overrides those itself, but it never declares
+     white-space or line-height — which leaves node labels with the <pre>'s
+     `white-space: pre` (so they never wrap, and the diagram grows far wider
+     than the column before being scaled down to fit) and its 1.6 line-height
+     (taller label boxes than the geometry mermaid computed). */
+  white-space: normal;
+  line-height: normal;
+}
+.prose pre.mermaid[data-processed] {
+  visibility: visible;
+}
+.prose pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ------------------------------------------------------------------
+   Respect reduced motion
+------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

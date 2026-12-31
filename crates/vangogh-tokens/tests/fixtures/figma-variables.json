@@ -1,0 +1,125 @@
+{
+  "status": 200,
+  "error": false,
+  "meta": {
+    "variableCollections": {
+      "VariableCollectionId:1:2": {
+        "id": "VariableCollectionId:1:2",
+        "name": "Primitives",
+        "key": "4f1b2c0d9e8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+        "modes": [{ "modeId": "1:0", "name": "Value" }],
+        "defaultModeId": "1:0",
+        "remote": false,
+        "hiddenFromPublishing": true,
+        "variableIds": ["VariableID:1:4", "VariableID:1:3", "VariableID:1:5"]
+      },
+      "VariableCollectionId:2:1": {
+        "id": "VariableCollectionId:2:1",
+        "name": "Theme",
+        "key": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+        "modes": [{ "modeId": "2:0", "name": "Light" }, { "modeId": "2:1", "name": "Dark" }],
+        "defaultModeId": "2:0",
+        "remote": false,
+        "hiddenFromPublishing": false,
+        "variableIds": ["VariableID:2:2", "VariableID:2:3", "VariableID:2:4", "VariableID:2:5"]
+      }
+    },
+    "variables": {
+      "VariableID:1:3": {
+        "id": "VariableID:1:3",
+        "name": "color/gray/900",
+        "key": "b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0",
+        "variableCollectionId": "VariableCollectionId:1:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": { "1:0": { "r": 0.11764705926179886, "g": 0.11764705926179886, "b": 0.11764705926179886, "a": 1 } },
+        "remote": false,
+        "description": "",
+        "hiddenFromPublishing": true,
+        "scopes": ["ALL_SCOPES"],
+        "codeSyntax": {}
+      },
+      "VariableID:1:4": {
+        "id": "VariableID:1:4",
+        "name": "color/white",
+        "key": "c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0",
+        "variableCollectionId": "VariableCollectionId:1:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": { "1:0": { "r": 1, "g": 1, "b": 1, "a": 1 } },
+        "remote": false,
+        "description": "Pure white.",
+        "hiddenFromPublishing": true,
+        "scopes": ["ALL_SCOPES"],
+        "codeSyntax": {}
+      },
+      "VariableID:1:5": {
+        "id": "VariableID:1:5",
+        "name": "space/4",
+        "key": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0",
+        "variableCollectionId": "VariableCollectionId:1:2",
+        "resolvedType": "FLOAT",
+        "valuesByMode": { "1:0": 16 },
+        "remote": false,
+        "description": "",
+        "hiddenFromPublishing": true,
+        "scopes": ["GAP", "WIDTH_HEIGHT"],
+        "codeSyntax": { "WEB": "var(--space-4)" }
+      },
+      "VariableID:2:2": {
+        "id": "VariableID:2:2",
+        "name": "bg/surface",
+        "key": "e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0",
+        "variableCollectionId": "VariableCollectionId:2:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "2:0": { "type": "VARIABLE_ALIAS", "id": "VariableID:1:4" },
+          "2:1": { "type": "VARIABLE_ALIAS", "id": "VariableID:1:3" }
+        },
+        "remote": false,
+        "description": "Cards and panels.",
+        "hiddenFromPublishing": false,
+        "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+        "codeSyntax": { "WEB": "var(--bg-surface)", "iOS": "Color.bgSurface", "ANDROID": "VanGoghTheme.colors.bgSurface" }
+      },
+      "VariableID:2:3": {
+        "id": "VariableID:2:3",
+        "name": "overlay",
+        "key": "f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0",
+        "variableCollectionId": "VariableCollectionId:2:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": { "2:0": { "r": 0, "g": 0, "b": 0, "a": 0.5 }, "2:1": { "r": 0, "g": 0, "b": 0, "a": 0.7 } },
+        "remote": false,
+        "description": "",
+        "hiddenFromPublishing": false,
+        "scopes": ["ALL_SCOPES"],
+        "codeSyntax": {}
+      },
+      "VariableID:2:4": {
+        "id": "VariableID:2:4",
+        "name": "label/greeting",
+        "key": "a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1",
+        "variableCollectionId": "VariableCollectionId:2:1",
+        "resolvedType": "STRING",
+        "valuesByMode": { "2:0": "Good morning", "2:1": "Good evening" },
+        "remote": false,
+        "description": "",
+        "hiddenFromPublishing": false,
+        "scopes": ["TEXT_CONTENT"],
+        "codeSyntax": {}
+      },
+      "VariableID:2:5": {
+        "id": "VariableID:2:5",
+        "name": "feature/shadows",
+        "key": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+        "variableCollectionId": "VariableCollectionId:2:1",
+        "resolvedType": "BOOLEAN",
+        "valuesByMode": { "2:0": true, "2:1": false },
+        "remote": false,
+        "description": "",
+        "hiddenFromPublishing": false,
+        "scopes": ["ALL_SCOPES"],
+        "codeSyntax": {},
+        "deletedButReferenced": false
+      }
+    }
+  }
+}

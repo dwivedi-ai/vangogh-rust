@@ -1,0 +1,520 @@
+{
+  "$description": "Foreground/background pairs every Brand × Theme combination must meet. kind: text ≥ 4.5:1 (WCAG 1.4.3), large-text ≥ 3:1, non-text ≥ 3:1 (WCAG 1.4.11), separator ≥ 1.15:1 (design-sense grp-rule). A translucent bg (a wash) is checked composited over every one of 'backdrops': the opaque surfaces the SPEC places washes on.",
+  "minimums": {
+    "text": 4.5,
+    "large-text": 3.0,
+    "non-text": 3.0,
+    "separator": 1.15
+  },
+  "backdrops": {
+    "color/bg/canvas": "the page: site prose, editorial callouts, nav rows",
+    "color/bg/surface": "panels, cards, inputs: list rows, banners",
+    "color/bg/raised": "menus and dialogs: menu items, dialog callouts, wells in a dialog"
+  },
+  "pairs": [
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/canvas",
+      "use": "Body text, headings, values"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/surface",
+      "use": "Body text, headings, values"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/raised",
+      "use": "Body text, headings, values"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/sunken",
+      "use": "Body text, headings, values"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/hover",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/pressed",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/accent-subtle",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/danger-subtle",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/success-subtle",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/primary",
+      "bg": "color/bg/warning-subtle",
+      "use": "Text on washes"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/secondary",
+      "bg": "color/bg/canvas",
+      "use": "Descriptions, meta, placeholders"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/secondary",
+      "bg": "color/bg/surface",
+      "use": "Descriptions, meta, placeholders"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/secondary",
+      "bg": "color/bg/raised",
+      "use": "Descriptions, meta, placeholders"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/secondary",
+      "bg": "color/bg/sunken",
+      "use": "Secondary text in wells and hovered rows (washes otherwise carry text/primary)"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/secondary",
+      "bg": "color/bg/hover",
+      "use": "Secondary text in wells and hovered rows (washes otherwise carry text/primary)"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/on-accent",
+      "bg": "color/bg/accent",
+      "use": "Primary button label"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/on-accent",
+      "bg": "color/bg/accent-hover",
+      "use": "Primary button label"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/on-danger",
+      "bg": "color/bg/danger",
+      "use": "Destructive button label"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/on-danger",
+      "bg": "color/bg/danger-hover",
+      "use": "Destructive button label"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/on-inverse",
+      "bg": "color/bg/inverse",
+      "use": "Tooltip, companies band"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/code",
+      "bg": "color/bg/code",
+      "use": "Code blocks"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/link",
+      "bg": "color/bg/canvas",
+      "use": "Links"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/link",
+      "bg": "color/bg/surface",
+      "use": "Links"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/link",
+      "bg": "color/bg/raised",
+      "use": "Links"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/accent",
+      "bg": "color/bg/canvas",
+      "use": "Accent text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/accent",
+      "bg": "color/bg/surface",
+      "use": "Accent text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/accent",
+      "bg": "color/bg/raised",
+      "use": "Accent text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/tag",
+      "bg": "color/bg/canvas",
+      "use": "Tags"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/tag",
+      "bg": "color/bg/surface",
+      "use": "Tags"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/tag",
+      "bg": "color/bg/raised",
+      "use": "Tags"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/danger",
+      "bg": "color/bg/canvas",
+      "use": "Error text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/danger",
+      "bg": "color/bg/surface",
+      "use": "Error text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/danger",
+      "bg": "color/bg/raised",
+      "use": "Error text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/success",
+      "bg": "color/bg/canvas",
+      "use": "Success text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/success",
+      "bg": "color/bg/surface",
+      "use": "Success text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/success",
+      "bg": "color/bg/raised",
+      "use": "Success text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/warning",
+      "bg": "color/bg/canvas",
+      "use": "Warning text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/warning",
+      "bg": "color/bg/surface",
+      "use": "Warning text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/warning",
+      "bg": "color/bg/raised",
+      "use": "Warning text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/accent",
+      "bg": "color/bg/accent-subtle",
+      "use": "Callout title, selected row label"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/link",
+      "bg": "color/bg/accent-subtle",
+      "use": "Link inside a callout"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/danger",
+      "bg": "color/bg/danger-subtle",
+      "use": "Error banner text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/success",
+      "bg": "color/bg/success-subtle",
+      "use": "Success banner text"
+    },
+    {
+      "kind": "text",
+      "fg": "color/text/warning",
+      "bg": "color/bg/warning-subtle",
+      "use": "Warning banner text"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/control",
+      "bg": "color/bg/canvas",
+      "use": "Control boundaries"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/control",
+      "bg": "color/bg/surface",
+      "use": "Control boundaries"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/control",
+      "bg": "color/bg/raised",
+      "use": "Control boundaries"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/control",
+      "bg": "color/bg/sunken",
+      "use": "Control boundary on a well"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/focus",
+      "bg": "color/bg/canvas",
+      "use": "Focus ring"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/focus",
+      "bg": "color/bg/surface",
+      "use": "Focus ring"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/focus",
+      "bg": "color/bg/raised",
+      "use": "Focus ring"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/accent",
+      "bg": "color/bg/canvas",
+      "use": "Selected indicator"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/accent",
+      "bg": "color/bg/surface",
+      "use": "Selected indicator"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/accent",
+      "bg": "color/bg/raised",
+      "use": "Selected indicator"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/danger",
+      "bg": "color/bg/canvas",
+      "use": "Invalid field"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/danger",
+      "bg": "color/bg/surface",
+      "use": "Invalid field"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/border/danger",
+      "bg": "color/bg/raised",
+      "use": "Invalid field"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/primary",
+      "bg": "color/bg/canvas",
+      "use": "Icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/primary",
+      "bg": "color/bg/surface",
+      "use": "Icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/primary",
+      "bg": "color/bg/raised",
+      "use": "Icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/secondary",
+      "bg": "color/bg/canvas",
+      "use": "Inactive icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/secondary",
+      "bg": "color/bg/surface",
+      "use": "Inactive icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/secondary",
+      "bg": "color/bg/raised",
+      "use": "Inactive icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/success",
+      "bg": "color/bg/canvas",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/success",
+      "bg": "color/bg/surface",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/success",
+      "bg": "color/bg/raised",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/success",
+      "bg": "color/bg/success-subtle",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/warning",
+      "bg": "color/bg/canvas",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/warning",
+      "bg": "color/bg/surface",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/warning",
+      "bg": "color/bg/raised",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/warning",
+      "bg": "color/bg/warning-subtle",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/danger",
+      "bg": "color/bg/canvas",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/danger",
+      "bg": "color/bg/surface",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/danger",
+      "bg": "color/bg/raised",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/danger",
+      "bg": "color/bg/danger-subtle",
+      "use": "Status icons"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/faint",
+      "bg": "color/bg/canvas",
+      "use": "Ticks, dots, markers"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/icon/faint",
+      "bg": "color/bg/surface",
+      "use": "Ticks, dots, markers"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/bg/accent",
+      "bg": "color/bg/canvas",
+      "use": "Checked checkbox/switch fill against its surface"
+    },
+    {
+      "kind": "non-text",
+      "fg": "color/bg/accent",
+      "bg": "color/bg/surface",
+      "use": "Checked checkbox/switch fill against its surface"
+    },
+    {
+      "kind": "separator",
+      "fg": "color/border/subtle",
+      "bg": "color/bg/canvas",
+      "use": "Separators"
+    },
+    {
+      "kind": "separator",
+      "fg": "color/border/subtle",
+      "bg": "color/bg/surface",
+      "use": "Separators"
+    },
+    {
+      "kind": "separator",
+      "fg": "color/border/subtle",
+      "bg": "color/bg/raised",
+      "use": "Separators"
+    },
+    {
+      "kind": "separator",
+      "fg": "color/border/link",
+      "bg": "color/bg/canvas",
+      "use": "Resting link underline"
+    },
+    {
+      "kind": "separator",
+      "fg": "color/border/link",
+      "bg": "color/bg/surface",
+      "use": "Resting link underline"
+    }
+  ]
+}

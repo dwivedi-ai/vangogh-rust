@@ -1,0 +1,47 @@
+{
+  "name": "ds-empty-state",
+  "description": "On the reference design system: a first-run empty state.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Files, first run\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Files, first run"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design the Files page on first run, before there are any files: an empty state that says what vanGogh is and offers 'New file' and 'Open a folder'.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Files, first run",
+      "component": "StateBlock",
+      "min": 1
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Files, first run",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Files, first run",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Files, first run"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Files, first run"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

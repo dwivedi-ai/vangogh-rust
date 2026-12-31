@@ -1,0 +1,1148 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "7:12",
+    "kind": "stack",
+    "name": "Card",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 390.0,
+        "height": 400.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "fixed"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      },
+      "autoLayout": {
+        "mode": "vertical",
+        "wrap": false,
+        "gap": {
+          "type": "fixed",
+          "value": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "crossGap": {
+          "type": "raw",
+          "value": 0.0
+        },
+        "padding": {
+          "top": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "right": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "bottom": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "left": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "wrapContentAlign": "start",
+        "strokesInLayout": false,
+        "reverseZ": false
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "raw",
+            "value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ],
+      "clipsContent": true
+    },
+    "shape": "rectangle",
+    "children": [
+      {
+        "source": "7:13",
+        "kind": "componentRef",
+        "name": "List row",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 16.0,
+            "width": 94.40625,
+            "height": 36.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "autoLayout": {
+            "mode": "horizontal",
+            "wrap": false,
+            "gap": {
+              "type": "fixed",
+              "value": {
+                "type": "raw",
+                "value": 8.0
+              }
+            },
+            "crossGap": {
+              "type": "raw",
+              "value": 0.0
+            },
+            "padding": {
+              "top": {
+                "type": "raw",
+                "value": 8.0
+              },
+              "right": {
+                "type": "raw",
+                "value": 8.0
+              },
+              "bottom": {
+                "type": "raw",
+                "value": 8.0
+              },
+              "left": {
+                "type": "raw",
+                "value": 8.0
+              }
+            },
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "wrapContentAlign": "start",
+            "strokesInLayout": false,
+            "reverseZ": false
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "List row",
+          "source": "7:5",
+          "props": {
+            "Class name": {
+              "type": "text",
+              "value": "wide"
+            },
+            "Default": {
+              "type": "text",
+              "value": "Wi-Fi"
+            },
+            "Show icon": {
+              "type": "boolean",
+              "value": true
+            },
+            "Styles": {
+              "type": "boolean",
+              "value": false
+            },
+            "Switch": {
+              "type": "boolean",
+              "value": true
+            },
+            "show-icon": {
+              "type": "boolean",
+              "value": false
+            }
+          }
+        },
+        "children": [
+          {
+            "source": "2504651652:3531879361",
+            "kind": "text",
+            "name": "Label",
+            "layout": {
+              "bounds": {
+                "x": 8.0,
+                "y": 8.0,
+                "width": 38.40625,
+                "height": 19.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.06666667,
+                      "g": 0.06666667,
+                      "b": 0.06666667,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Wi-Fi"
+            },
+            "children": []
+          },
+          {
+            "source": "2977463250:2293742943",
+            "kind": "box",
+            "name": "Toggle",
+            "layout": {
+              "bounds": {
+                "x": 54.40625,
+                "y": 8.0,
+                "width": 32.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.20392157,
+                      "g": 0.78039217,
+                      "b": 0.34901962,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "children": []
+          }
+        ]
+      },
+      {
+        "source": "7:14",
+        "kind": "componentRef",
+        "name": "Card",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 68.0,
+            "width": 160.0,
+            "height": 40.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Card",
+          "import": "@/ui/card",
+          "props": {}
+        },
+        "children": []
+      },
+      {
+        "source": "7:15",
+        "kind": "componentRef",
+        "name": "Icon",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 124.0,
+            "width": 160.0,
+            "height": 40.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Icon",
+          "import": "@/ui/icon",
+          "props": {}
+        },
+        "children": []
+      },
+      {
+        "source": "7:16",
+        "kind": "componentRef",
+        "name": "Icon",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 180.0,
+            "width": 160.0,
+            "height": 40.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.14509805,
+                  "g": 0.3882353,
+                  "b": 0.92156863,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Icon",
+          "source": "7:11",
+          "props": {}
+        },
+        "children": []
+      },
+      {
+        "source": "7:17",
+        "kind": "stack",
+        "name": "Controls",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 236.0,
+            "width": 358.0,
+            "height": 40.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "autoLayout": {
+            "mode": "horizontal",
+            "wrap": false,
+            "gap": {
+              "type": "fixed",
+              "value": {
+                "type": "raw",
+                "value": 4.0
+              }
+            },
+            "crossGap": {
+              "type": "raw",
+              "value": 0.0
+            },
+            "padding": {
+              "top": {
+                "type": "raw",
+                "value": 0.0
+              },
+              "right": {
+                "type": "raw",
+                "value": 0.0
+              },
+              "bottom": {
+                "type": "raw",
+                "value": 0.0
+              },
+              "left": {
+                "type": "raw",
+                "value": 0.0
+              }
+            },
+            "mainAlign": "start",
+            "crossAlign": "start",
+            "wrapContentAlign": "start",
+            "strokesInLayout": false,
+            "reverseZ": false
+          }
+        },
+        "style": {
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "children": [
+          {
+            "source": "7:18",
+            "kind": "box",
+            "name": "switch",
+            "layout": {
+              "bounds": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "switch",
+              "label": "A switch"
+            },
+            "children": []
+          },
+          {
+            "source": "7:19",
+            "kind": "box",
+            "name": "checkbox",
+            "layout": {
+              "bounds": {
+                "x": 44.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "checkbox",
+              "label": "A checkbox"
+            },
+            "children": []
+          },
+          {
+            "source": "7:20",
+            "kind": "box",
+            "name": "radio",
+            "layout": {
+              "bounds": {
+                "x": 88.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "radio",
+              "label": "A radio"
+            },
+            "children": []
+          },
+          {
+            "source": "7:21",
+            "kind": "box",
+            "name": "tab",
+            "layout": {
+              "bounds": {
+                "x": 132.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "tab",
+              "label": "A tab"
+            },
+            "children": []
+          },
+          {
+            "source": "7:22",
+            "kind": "box",
+            "name": "menuItem",
+            "layout": {
+              "bounds": {
+                "x": 176.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "menuItem",
+              "label": "A menuItem"
+            },
+            "children": []
+          },
+          {
+            "source": "7:23",
+            "kind": "box",
+            "name": "slider",
+            "layout": {
+              "bounds": {
+                "x": 220.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "slider",
+              "label": "A slider"
+            },
+            "children": []
+          },
+          {
+            "source": "7:24",
+            "kind": "box",
+            "name": "dialog",
+            "layout": {
+              "bounds": {
+                "x": 264.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "dialog",
+              "label": "A dialog"
+            },
+            "children": []
+          },
+          {
+            "source": "7:25",
+            "kind": "box",
+            "name": "presentation",
+            "layout": {
+              "bounds": {
+                "x": 308.0,
+                "y": 0.0,
+                "width": 40.0,
+                "height": 20.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "semantics": {
+              "role": "presentation",
+              "label": "A presentation"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "source": "7:5",
+      "name": "List row",
+      "props": [
+        {
+          "name": "Class name",
+          "kind": "text",
+          "default": {
+            "type": "text",
+            "value": ""
+          }
+        },
+        {
+          "name": "Default",
+          "kind": "text",
+          "default": {
+            "type": "text",
+            "value": "Row"
+          }
+        },
+        {
+          "name": "Show icon",
+          "kind": "boolean",
+          "default": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "name": "Styles",
+          "kind": "boolean",
+          "default": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        {
+          "name": "Switch",
+          "kind": "boolean",
+          "default": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "name": "show-icon",
+          "kind": "boolean",
+          "default": {
+            "type": "boolean",
+            "value": false
+          }
+        }
+      ],
+      "variants": [
+        {
+          "values": {},
+          "root": {
+            "source": "7:5",
+            "kind": "stack",
+            "name": "List row",
+            "layout": {
+              "bounds": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 104.4375,
+                "height": 36.0
+              },
+              "position": "root",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              },
+              "autoLayout": {
+                "mode": "horizontal",
+                "wrap": false,
+                "gap": {
+                  "type": "fixed",
+                  "value": {
+                    "type": "raw",
+                    "value": 8.0
+                  }
+                },
+                "crossGap": {
+                  "type": "raw",
+                  "value": 0.0
+                },
+                "padding": {
+                  "top": {
+                    "type": "raw",
+                    "value": 8.0
+                  },
+                  "right": {
+                    "type": "raw",
+                    "value": 8.0
+                  },
+                  "bottom": {
+                    "type": "raw",
+                    "value": 8.0
+                  },
+                  "left": {
+                    "type": "raw",
+                    "value": 8.0
+                  }
+                },
+                "mainAlign": "start",
+                "crossAlign": "start",
+                "wrapContentAlign": "start",
+                "strokesInLayout": false,
+                "reverseZ": false
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "clipsContent": true
+            },
+            "shape": "rectangle",
+            "children": [
+              {
+                "source": "7:2",
+                "kind": "text",
+                "name": "Label",
+                "layout": {
+                  "bounds": {
+                    "x": 8.0,
+                    "y": 8.0,
+                    "width": 32.4375,
+                    "height": 19.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "hug",
+                    "y": "hug"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 0.06666667,
+                          "g": 0.06666667,
+                          "b": 0.06666667,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ],
+                  "text": {
+                    "fontFamily": "Geist",
+                    "fontWeight": 400,
+                    "fontSize": {
+                      "type": "raw",
+                      "value": 16.0
+                    },
+                    "align": "left",
+                    "resize": "autoWidth"
+                  }
+                },
+                "shape": "rectangle",
+                "text": {
+                  "content": "Row"
+                },
+                "bind": {
+                  "text": "Default"
+                },
+                "children": []
+              },
+              {
+                "source": "7:3",
+                "kind": "box",
+                "name": "Toggle",
+                "layout": {
+                  "bounds": {
+                    "x": 48.4375,
+                    "y": 8.0,
+                    "width": 32.0,
+                    "height": 20.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "fixed",
+                    "y": "fixed"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 0.20392157,
+                          "g": 0.78039217,
+                          "b": 0.34901962,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "shape": "rectangle",
+                "bind": {
+                  "visible": "Switch"
+                },
+                "children": []
+              },
+              {
+                "source": "7:4",
+                "kind": "box",
+                "name": "Badge",
+                "layout": {
+                  "bounds": {
+                    "x": 88.4375,
+                    "y": 8.0,
+                    "width": 8.0,
+                    "height": 8.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "fixed",
+                    "y": "fixed"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 0.8627451,
+                          "g": 0.14901961,
+                          "b": 0.14901961,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "shape": "rectangle",
+                "bind": {
+                  "visible": "Styles"
+                },
+                "children": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "7:11",
+      "name": "Icon",
+      "props": [],
+      "variants": [
+        {
+          "values": {},
+          "root": {
+            "source": "7:11",
+            "kind": "box",
+            "name": "Icon",
+            "layout": {
+              "bounds": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 160.0,
+                "height": 40.0
+              },
+              "position": "root",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.14509805,
+                      "g": 0.3882353,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "clipsContent": true
+            },
+            "shape": "rectangle",
+            "children": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "derived": 1,
+  "format": "vangogh/0",
+  "nodes": {
+    "0:0": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:0",
+      "index": "V",
+      "kind": "document",
+      "locked": false,
+      "name": "Document",
+      "opacity": 1.0,
+      "parent": null,
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "0:1": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:1",
+      "index": "V",
+      "kind": "page",
+      "locked": false,
+      "name": "Page 1",
+      "opacity": 1.0,
+      "page": {
+        "background": {
+          "a": 1.0,
+          "b": 0.11764705926179886,
+          "g": 0.11764705926179886,
+          "r": 0.11764705926179886
+        }
+      },
+      "parent": "0:0",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:1": {
+      "clipsContent": true,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:1",
+      "index": "V",
+      "kind": "frame",
+      "locked": false,
+      "name": "Strokes",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "screen": {
+        "device": "custom"
+      },
+      "size": {
+        "h": 240.0,
+        "w": 360.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:2": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9882352948188782,
+            "g": 0.9450980424880981,
+            "r": 0.9098039269447327
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:2",
+      "index": "T",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Inside",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 60.0,
+        "w": 80.0
+      },
+      "strokeWeight": 8.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9019607901573181,
+            "g": 0.45098039507865906,
+            "r": 0.0784313753247261
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 24.0,
+        "f": 24.0
+      },
+      "visible": true
+    },
+    "1:3": {
+      "clipsContent": false,
+      "constraints": {
+        "horizontal": "center",
+        "vertical": "min"
+      },
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9882352948188782,
+            "g": 0.9450980424880981,
+            "r": 0.9098039269447327
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:3",
+      "index": "U",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Center",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 60.0,
+        "w": 80.0
+      },
+      "strokeStyle": {
+        "align": "center",
+        "cap": "none",
+        "dashes": [],
+        "join": "miter"
+      },
+      "strokeWeight": 8.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9019607901573181,
+            "g": 0.45098039507865906,
+            "r": 0.0784313753247261
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 140.0,
+        "f": 24.0
+      },
+      "visible": true
+    },
+    "1:4": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9882352948188782,
+            "g": 0.9450980424880981,
+            "r": 0.9098039269447327
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:4",
+      "index": "UV",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Outside",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 60.0,
+        "w": 80.0
+      },
+      "strokeStyle": {
+        "align": "outside",
+        "cap": "none",
+        "dashes": [],
+        "join": "miter"
+      },
+      "strokeWeight": 8.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9019607901573181,
+            "g": 0.45098039507865906,
+            "r": 0.0784313753247261
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 256.0,
+        "f": 24.0
+      },
+      "visible": true
+    },
+    "1:5": {
+      "clipsContent": false,
+      "cornerRadius": 16.0,
+      "fills": [],
+      "id": "1:5",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Dashed",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 88.0,
+        "w": 120.0
+      },
+      "strokeStyle": {
+        "cap": "round",
+        "dashes": [
+          10.0,
+          6.0
+        ],
+        "join": "miter"
+      },
+      "strokeWeight": 3.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.24705882370471954,
+            "g": 0.21568627655506134,
+            "r": 0.843137264251709
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 24.0,
+        "f": 120.0
+      },
+      "visible": true
+    },
+    "1:6": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9686274528503418,
+            "g": 0.9607843160629272,
+            "r": 0.95686274766922
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:6",
+      "index": "VV",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Bottom only",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 40.0,
+        "w": 150.0
+      },
+      "strokeStyle": {
+        "cap": "none",
+        "dashes": [],
+        "join": "miter",
+        "weights": {
+          "bottom": 4.0,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      },
+      "strokeWeight": 4.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 180.0,
+        "f": 120.0
+      },
+      "visible": true
+    },
+    "1:7": {
+      "clipsContent": false,
+      "constraints": {
+        "horizontal": "min",
+        "vertical": "max"
+      },
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:7",
+      "index": "W",
+      "kind": "vector",
+      "locked": false,
+      "name": "Zigzag",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 20.0,
+        "w": 150.0
+      },
+      "strokeStyle": {
+        "cap": "square",
+        "dashes": [],
+        "join": "bevel"
+      },
+      "strokeWeight": 6.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.47058823704719543,
+            "g": 0.615686297416687,
+            "r": 0.1764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 180.0,
+        "f": 180.0
+      },
+      "vector": {
+        "regions": [],
+        "segments": [
+          {
+            "end": 1,
+            "start": 0,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 2,
+            "start": 1,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 3,
+            "start": 2,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 4,
+            "start": 3,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        "vertices": [
+          {
+            "x": 0.0,
+            "y": 20.0
+          },
+          {
+            "x": 40.0,
+            "y": 0.0
+          },
+          {
+            "x": 80.0,
+            "y": 20.0
+          },
+          {
+            "x": 120.0,
+            "y": 0.0
+          },
+          {
+            "x": 150.0,
+            "y": 20.0
+          }
+        ]
+      },
+      "visible": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "polish-hierarchy",
+  "description": "A flat card: give it a clear visual hierarchy without changing its words.",
+  "fixture": "<Frame name=\"Card\" x=24 y=24 w=320 h=180 fill=\"#FFFFFF\" radius=12><Text name=\"Title\" x=20 y=20 w=280 size=14 weight=400 fill=\"#5C6370\">Weekly report</Text><Text name=\"Body\" x=20 y=48 w=280 size=14 weight=400 fill=\"#5C6370\">Sales grew 12% this week, led by the new spring collection.</Text><Text name=\"Meta\" x=20 y=140 w=280 size=14 weight=400 fill=\"#5C6370\">Updated 2 hours ago</Text></Frame>",
+  "scope": ["Card"],
+  "skill": "polish-hierarchy",
+  "prompt": "Polish the hierarchy of this card.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "changed", "layer": "Title", "path": "text" },
+    { "check": "equals", "layer": "Title", "path": "text.characters", "value": "Weekly report" },
+    { "check": "equals", "layer": "Body", "path": "text.characters", "value": "Sales grew 12% this week, led by the new spring collection." },
+    { "check": "childrenInside", "layer": "Card" },
+    { "check": "finished" }
+  ]
+}

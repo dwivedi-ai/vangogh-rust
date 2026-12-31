@@ -1,0 +1,28 @@
+[package]
+name = "vangogh-lint"
+description = "vanGogh's design-quality lint engine: machine-checkable rules with structured findings and suggested commands (docs/12 F11)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+vangogh-layout = { path = "../vangogh-layout" }
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+vangogh-commands.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "lint"
+harness = false

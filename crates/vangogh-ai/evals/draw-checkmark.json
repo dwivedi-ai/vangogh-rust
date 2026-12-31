@@ -1,0 +1,28 @@
+{
+  "name": "draw-checkmark",
+  "description": "Vectors: draw a checkmark with a path inside an empty icon frame.",
+  "fixture": "<Screen name=\"Done\" device=\"phone\"><Frame name=\"Check icon\" x=24 y=80 w=24 h=24/></Screen>",
+  "scope": [
+    "Check icon"
+  ],
+  "prompt": "Draw a checkmark inside the Check icon frame: a 2 px #2D9D78 stroke, no fill.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "countKind",
+      "kind": "vector",
+      "within": "Check icon",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Check icon"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

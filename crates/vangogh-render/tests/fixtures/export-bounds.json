@@ -1,0 +1,746 @@
+{
+  "bounds": {
+    "1:1": {
+      "h": 58.0,
+      "w": 108.0,
+      "x": -4.0,
+      "y": -4.0
+    },
+    "1:10": {
+      "h": 100.0,
+      "w": 200.0,
+      "x": 400.0,
+      "y": 400.0
+    },
+    "1:11": {
+      "h": 100.0,
+      "w": 100.0,
+      "x": 550.0,
+      "y": 450.0
+    },
+    "1:12": {
+      "h": 50.0,
+      "w": 50.0,
+      "x": 800.0,
+      "y": 400.0
+    },
+    "1:13": {
+      "h": 50.0,
+      "w": 50.0,
+      "x": 800.0,
+      "y": 400.0
+    },
+    "1:14": {
+      "h": 216.0,
+      "w": 216.0,
+      "x": 792.0,
+      "y": 392.0
+    },
+    "1:15": {
+      "h": 250.0,
+      "w": 350.0,
+      "x": 0.0,
+      "y": 700.0
+    },
+    "1:16": {
+      "h": 100.0,
+      "w": 100.0,
+      "x": 250.0,
+      "y": 850.0
+    },
+    "1:2": {
+      "h": 54.0,
+      "w": 104.0,
+      "x": 198.0,
+      "y": -2.0
+    },
+    "1:3": {
+      "h": 50.0,
+      "w": 100.0,
+      "x": 400.0,
+      "y": 0.0
+    },
+    "1:4": {
+      "h": 78.0,
+      "w": 128.0,
+      "x": 586.0,
+      "y": -14.0
+    },
+    "1:5": {
+      "h": 114.0,
+      "w": 114.0,
+      "x": 783.0,
+      "y": -17.0
+    },
+    "1:6": {
+      "h": 16.0,
+      "w": 136.0,
+      "x": -8.0,
+      "y": 192.0
+    },
+    "1:7": {
+      "h": 180.0,
+      "w": 280.0,
+      "x": -14.0,
+      "y": 386.0
+    },
+    "1:8": {
+      "h": 104.0,
+      "w": 104.0,
+      "x": 148.0,
+      "y": 448.0
+    },
+    "1:9": {
+      "h": 50.0,
+      "w": 50.0,
+      "x": -100.0,
+      "y": 400.0
+    }
+  },
+  "document": {
+    "derived": 1,
+    "format": "vangogh/0",
+    "nodes": {
+      "0:0": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "0:0",
+        "index": "V",
+        "kind": "document",
+        "locked": false,
+        "name": "Document",
+        "opacity": 1.0,
+        "parent": null,
+        "size": {
+          "h": 0.0,
+          "w": 0.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "0:1": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "0:1",
+        "index": "V",
+        "kind": "page",
+        "locked": false,
+        "name": "Page 1",
+        "opacity": 1.0,
+        "page": {
+          "background": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          }
+        },
+        "parent": "0:0",
+        "size": {
+          "h": 0.0,
+          "w": 0.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:1": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:1",
+        "index": "R",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Outside stroke 4",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 50.0,
+          "w": 100.0
+        },
+        "strokeStyle": {
+          "align": "outside",
+          "cap": "none",
+          "dashes": [],
+          "join": "miter"
+        },
+        "strokeWeight": 4.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:10": {
+        "clipsContent": true,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:10",
+        "index": "Ul",
+        "kind": "frame",
+        "locked": false,
+        "name": "Clipped frame",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 100.0,
+          "w": 200.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 400.0,
+          "f": 400.0
+        },
+        "visible": true
+      },
+      "1:11": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:11",
+        "index": "V",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Clipped away",
+        "opacity": 1.0,
+        "parent": "1:10",
+        "size": {
+          "h": 100.0,
+          "w": 100.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 150.0,
+          "f": 50.0
+        },
+        "visible": true
+      },
+      "1:12": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:12",
+        "index": "V8",
+        "kind": "group",
+        "locked": false,
+        "name": "Group with a mask",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 50.0,
+          "w": 50.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 800.0,
+          "f": 400.0
+        },
+        "visible": true
+      },
+      "1:13": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:13",
+        "index": "VG",
+        "kind": "rectangle",
+        "locked": false,
+        "mask": "alpha",
+        "name": "Mask",
+        "opacity": 1.0,
+        "parent": "1:12",
+        "size": {
+          "h": 50.0,
+          "w": 50.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:14": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:14",
+        "index": "VV",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Masked",
+        "opacity": 1.0,
+        "parent": "1:12",
+        "size": {
+          "h": 200.0,
+          "w": 200.0
+        },
+        "strokeStyle": {
+          "align": "outside",
+          "cap": "none",
+          "dashes": [],
+          "join": "miter"
+        },
+        "strokeWeight": 8.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:15": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:15",
+        "index": "Vl",
+        "kind": "section",
+        "locked": false,
+        "name": "Section",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 200.0,
+          "w": 300.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 700.0
+        },
+        "visible": true
+      },
+      "1:16": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:16",
+        "index": "W",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Out of the section",
+        "opacity": 1.0,
+        "parent": "1:15",
+        "size": {
+          "h": 100.0,
+          "w": 100.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 250.0,
+          "f": 150.0
+        },
+        "visible": true
+      },
+      "1:2": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:2",
+        "index": "S",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Centre stroke 4",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 50.0,
+          "w": 100.0
+        },
+        "strokeStyle": {
+          "align": "center",
+          "cap": "none",
+          "dashes": [],
+          "join": "miter"
+        },
+        "strokeWeight": 4.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 200.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:3": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:3",
+        "index": "T",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Inside stroke 4",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 50.0,
+          "w": 100.0
+        },
+        "strokeStyle": {
+          "align": "inside",
+          "cap": "none",
+          "dashes": [],
+          "join": "miter"
+        },
+        "strokeWeight": 4.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 400.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:4": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "effects": [
+          {
+            "blur": 4.0,
+            "color": {
+              "a": 0.25,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "spread": 2.0,
+            "type": "dropShadow",
+            "visible": true,
+            "x": 0.0,
+            "y": 4.0
+          }
+        ],
+        "fills": [],
+        "id": "1:4",
+        "index": "TG",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Drop shadow",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 50.0,
+          "w": 100.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 600.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:5": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "effects": [
+          {
+            "blur": 10.0,
+            "type": "layerBlur",
+            "visible": true
+          }
+        ],
+        "fills": [],
+        "id": "1:5",
+        "index": "TV",
+        "kind": "ellipse",
+        "locked": false,
+        "name": "Layer blur",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 80.0,
+          "w": 80.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 800.0,
+          "f": 0.0
+        },
+        "visible": true
+      },
+      "1:6": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:6",
+        "index": "U",
+        "kind": "line",
+        "line": {
+          "endCap": "triangleArrow",
+          "startCap": "arrow"
+        },
+        "locked": false,
+        "name": "Line with arrowheads",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 0.0,
+          "w": 120.0
+        },
+        "strokeWeight": 2.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 200.0
+        },
+        "visible": true
+      },
+      "1:7": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "effects": [
+          {
+            "blur": 4.0,
+            "color": {
+              "a": 0.25,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "spread": 2.0,
+            "type": "dropShadow",
+            "visible": true,
+            "x": 0.0,
+            "y": 4.0
+          }
+        ],
+        "fills": [],
+        "id": "1:7",
+        "index": "U8",
+        "kind": "frame",
+        "locked": false,
+        "name": "Unclipped frame",
+        "opacity": 1.0,
+        "parent": "0:1",
+        "size": {
+          "h": 100.0,
+          "w": 200.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 400.0
+        },
+        "visible": true
+      },
+      "1:8": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:8",
+        "index": "UG",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Sticks out",
+        "opacity": 1.0,
+        "parent": "1:7",
+        "size": {
+          "h": 100.0,
+          "w": 100.0
+        },
+        "strokeStyle": {
+          "align": "outside",
+          "cap": "none",
+          "dashes": [],
+          "join": "miter"
+        },
+        "strokeWeight": 2.0,
+        "strokes": [
+          {
+            "color": {
+              "a": 1.0,
+              "b": 0.0,
+              "g": 0.0,
+              "r": 0.0
+            },
+            "opacity": 1.0,
+            "type": "solid",
+            "visible": true
+          }
+        ],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": 150.0,
+          "f": 50.0
+        },
+        "visible": true
+      },
+      "1:9": {
+        "clipsContent": false,
+        "cornerRadius": 0.0,
+        "fills": [],
+        "id": "1:9",
+        "index": "UV",
+        "kind": "rectangle",
+        "locked": false,
+        "name": "Hidden",
+        "opacity": 1.0,
+        "parent": "1:7",
+        "size": {
+          "h": 50.0,
+          "w": 50.0
+        },
+        "strokeWeight": 0.0,
+        "strokes": [],
+        "transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "e": -100.0,
+          "f": 0.0
+        },
+        "visible": false
+      }
+    }
+  }
+}

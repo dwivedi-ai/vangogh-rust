@@ -1,0 +1,17 @@
+{
+  "id": "quick-edit",
+  "name": "Quick Edit",
+  "description": "Draw, edit and ask AI from the canvas.",
+  "groups": [
+    { "kind": "dropdown", "label": "Move", "items": ["move", "scale", "eyedropper", "measure"] },
+    { "kind": "single", "items": ["hand"] },
+    { "kind": "dropdown", "label": "Frame", "items": ["frame", "section", "slice"] },
+    { "kind": "dropdown", "label": "Shapes", "items": ["rect", "line", "arrow", "ellipse", "polygon", "star", "image"] },
+    { "kind": "dropdown", "label": "Pen", "items": ["pen", "pencil"] },
+    { "kind": "single", "items": ["text"] },
+    { "kind": "single", "items": ["comment"] },
+    { "kind": "separator" },
+    { "kind": "single", "items": ["ask-ai"], "accent": "ai" },
+    { "kind": "overflow", "label": "AI tools", "items": ["select-elements", "visual-edits", "interact", "dev-mode", "toolbar-settings"] }
+  ]
+}

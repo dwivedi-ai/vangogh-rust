@@ -1,0 +1,1985 @@
+{
+  "light": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.50}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.100}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.950}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.925}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-4}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-8}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.blue-12}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.red-12}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.green-14}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.amber-16}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-40}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.975}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.550}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "tag": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.vangogh.green.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.vangogh.amber.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.550}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.975}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "faint": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.550}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.vangogh.green.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.vangogh.amber.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-12}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.925}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.900}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.850}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.950}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.950}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.white-6}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.white-10}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.700}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.blue-18}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.600}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.red-12}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.green-14}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.amber-16}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-60}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.0}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.975}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "code": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.300}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.300}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "tag": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.300}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.vangogh.green.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.vangogh.amber.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.800}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.vangogh.blue.300}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.150}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "faint": {
+        "$type": "color",
+        "$value": "{palette.vangogh.neutral.500}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.vangogh.green.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.vangogh.amber.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.vangogh.red.400}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{palette.vangogh.alpha.black-45}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": []
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{family.geist}",
+      "$description": "Hero, page titles, 404",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    },
+    "heading": {
+      "$type": "fontFamily",
+      "$value": "{family.geist}",
+      "$description": "Headings inside sections and prose (bold)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{family.geist}",
+      "$description": "Running text",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    },
+    "ui": {
+      "$type": "fontFamily",
+      "$value": "{family.geist}",
+      "$description": "Controls, navigation, meta",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "{family.geist-mono}",
+      "$description": "Code and numbers",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    },
+    "diagram": {
+      "$type": "fontFamily",
+      "$value": "{family.geist}",
+      "$description": "Diagram labels (mermaid)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        }
+      }
+    }
+  },
+  "type": {
+    "display": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Hero name, page titles (Writing, Projects, 404)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.1,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.96,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "heading-1": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Post and project titles",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "heading-2": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Numbered section headings",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.25,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.12,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "heading-3": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Prose h2",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "heading-4": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        },
+        "$description": "Prose h3",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.35,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "List item titles: essays, projects, focus terms",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "lead": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "Subtitle under a page title (italic in Site)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.45,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Running text and section decks",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.6,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "body-small": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Item descriptions, callouts, dialog text",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.55,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "quote": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "Block quotes and notes (italic in Site)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "ui": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "Buttons, nav links, inputs, footer",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.medium}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "label": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Eyebrows, meta lines, field labels (uppercase in Site)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.35,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.medium}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "code": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "Code blocks and inline code",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.6,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "caption": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Figure captions",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    },
+    "diagram": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "Diagram node and edge labels",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 1.35,
+        "$description": "Multiple of the size",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "FONT_WEIGHT"
+            ]
+          }
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "hairline": {
+      "$type": "dimension",
+      "$value": "{scale.space.2}",
+      "$description": "Optical offsets under one step: a link's underline, chip and inline-code vertical padding, a segmented track's inset",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "control-x": {
+      "$type": "dimension",
+      "$value": "{scale.space.12}",
+      "$description": "Horizontal padding of buttons, inputs, menu items",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "control-gap": {
+      "$type": "dimension",
+      "$value": "{scale.space.6}",
+      "$description": "Gap between an icon and its label",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "inset": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{scale.space.8}",
+        "$description": "Padding of chips, tooltips, list rows",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{scale.space.12}",
+        "$description": "Padding of cards, menus, toasts",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{scale.space.16}",
+        "$description": "Padding of dialogs and callouts",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "stack": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{scale.space.4}",
+        "$description": "Within a group: label to field, title to meta",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{scale.space.8}",
+        "$description": "Within a group: lines of a list item",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{scale.space.12}",
+        "$description": "Between items of a list",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{scale.space.24}",
+        "$description": "Between groups (at least 1.5× md)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{scale.space.32}",
+        "$description": "Between sections",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{scale.space.16}",
+      "$description": "Page side padding",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{scale.space.24}",
+        "$description": "Small control height (≥ 24 px target)",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{scale.space.28}",
+        "$description": "Default control height",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{scale.space.36}",
+        "$description": "Large and touch control height",
+        "$extensions": {
+          "vangogh": {
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{scale.space.16}",
+      "$description": "Icon box",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": {
+        "value": 576,
+        "unit": "px"
+      },
+      "$description": "Reading column: 45–75 characters per line at type/body",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "page": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1152,
+        "unit": "px"
+      },
+      "$description": "Page container (the site's 72rem shell)",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{scale.radius.4}",
+      "$description": "Buttons, inputs, chips, inline code",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "{scale.radius.8}",
+      "$description": "Cards, menus, dialogs, code blocks",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{scale.radius.9999}",
+      "$description": "Pills, avatars, switches",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    }
+  },
+  "stroke": {
+    "default": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Borders and separators",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "$value": "{scale.space.2}",
+      "$description": "Focus ring width",
+      "$extensions": {
+        "vangogh": {
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    }
+  }
+}

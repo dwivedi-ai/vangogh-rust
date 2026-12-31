@@ -1,0 +1,69 @@
+{
+  "name": "ds-settings",
+  "description": "On the reference design system: settings built from Radio, Switch, Checkbox and Button.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Appearance\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Appearance"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design Settings ▸ Appearance: the theme as three radios (Dark, Light, System), switches for Reduce motion and High contrast, a 'Show measurement labels' checkbox, and Save as the primary action.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Appearance",
+      "component": "Radio",
+      "min": 3
+    },
+    {
+      "check": "instances",
+      "within": "Appearance",
+      "component": "Switch",
+      "min": 2
+    },
+    {
+      "check": "instances",
+      "within": "Appearance",
+      "component": "Checkbox",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Appearance",
+      "component": "Button",
+      "props": {
+        "Kind": "primary"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Appearance",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Appearance",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Appearance"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Appearance"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

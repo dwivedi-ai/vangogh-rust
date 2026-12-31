@@ -1,0 +1,89 @@
+:where(.gallery, .gallery *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.gallery) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.gallery) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.gallery) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.gallery) :where(img, svg) {
+  display: block;
+}
+
+.gallery {
+  display: grid;
+  width: 360px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 80px;
+  grid-template-rows: repeat(2, max-content);
+  grid-auto-rows: max-content;
+  gap: 8px 12px;
+  justify-items: start;
+  align-items: start;
+  padding: 16px;
+  background-color: #FFFFFF;
+}
+
+.cell1 {
+  height: 50px;
+  grid-column: span 2;
+  justify-self: stretch;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}
+
+.cell2 {
+  width: 60px;
+  height: 60px;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}
+
+.cell3 {
+  width: 60px;
+  height: 70px;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}
+
+.cell4 {
+  width: 60px;
+  height: 50px;
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: center;
+  align-self: end;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}
+
+.cell5 {
+  justify-self: stretch;
+  align-self: stretch;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}
+
+.cell6 {
+  width: 60px;
+  height: 70px;
+  background-color: #DDE6F7;
+  border-radius: 6px;
+}

@@ -1,0 +1,35 @@
+[package]
+name = "vangogh-cli"
+description = "Headless vanGogh: create, validate, inspect and edit design files from the terminal."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "vangogh"
+path = "src/main.rs"
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-doc.workspace = true
+vangogh-commands.workspace = true
+vangogh-io.workspace = true
+vangogh-store = { path = "../vangogh-store" }
+vangogh-tokens.workspace = true
+vangogh-ai.workspace = true
+vangogh-adapters.workspace = true
+vangogh-lint = { path = "../vangogh-lint" }
+vangogh-codegen = { path = "../vangogh-codegen" }
+vangogh-render.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+sha2.workspace = true

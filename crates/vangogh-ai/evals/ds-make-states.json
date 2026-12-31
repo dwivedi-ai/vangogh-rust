@@ -1,0 +1,41 @@
+{
+  "name": "ds-make-states",
+  "description": "Skill make-variants-states: a lone main becomes a set with State variants, each on the system.",
+  "designSystem": "reference",
+  "fixture": "<Frame name=\"Chip\" x=0 y=0 layout=\"horizontal\" padding=\"{space/stack/xs} {space/inset/sm}\" sizingH=\"hug\" sizingV=\"hug\" fill=\"{color/bg/sunken}\" radius=\"{radius/full}\"><Text name=\"Chip label\" style=\"text/label\" fill=\"{color/text/primary}\">Design</Text></Frame>",
+  "setup": [
+    [
+      "component.create",
+      {
+        "ids": [
+          "{Chip}"
+        ]
+      }
+    ]
+  ],
+  "scope": [
+    "Chip"
+  ],
+  "skill": "make-variants-states",
+  "prompt": "",
+  "checks": [
+    {
+      "check": "variants",
+      "component": "Chip",
+      "property": "State",
+      "values": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled"
+      ]
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

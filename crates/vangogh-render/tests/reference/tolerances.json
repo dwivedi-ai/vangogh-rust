@@ -1,0 +1,31 @@
+{
+  "_": "Per-design tolerances (shares of pixels) where a check can't meet docs/PHASE5_GATE.md §5 by default (pdf 0.02, svg 0.02, wasm8 0.01, wasm24 0.002), each with its reason and what was measured (2026-10-09; WASM on headless Chrome's SwiftShader).",
+  "vectors": {
+    "wasm8": 0.02,
+    "wasm24": 0.008,
+    "why": "WASM: anti-aliased edges of curved strokes and outlines (the wave, the blob, the star) differ between Skia's GPU and CPU rasterizers; measured 1.47 % > 8/255, 0.575 % > 24/255, all on edges"
+  },
+  "booleans": {
+    "wasm8": 0.02,
+    "wasm24": 0.008,
+    "why": "WASM: anti-aliased edges of the curved boolean outlines (GPU vs CPU); measured 1.21 % > 8/255, 0.567 % > 24/255, all on edges"
+  },
+  "masks": {
+    "wasm8": 0.015,
+    "wasm24": 0.005,
+    "why": "WASM: anti-aliased mask edges (the circle and star masks, GPU vs CPU); measured 0.98 % > 8/255, 0.340 % > 24/255"
+  },
+  "gradients": {
+    "wasm24": 0.004,
+    "why": "WASM: anti-aliased edges of the ellipse and the rounded gradient stroke (GPU vs CPU); measured 0.215 % > 24/255"
+  },
+  "strokes": {
+    "wasm24": 0.005,
+    "why": "WASM: anti-aliased dash ends and round corners of the dashed stroke (GPU vs CPU); measured 0.306 % > 24/255"
+  },
+  "text": {
+    "pdf": 0.03,
+    "svg": 0.04,
+    "why": "PDF: the densest text of the set; MuPDF anti-aliases glyph edges differently from Skia (same glyphs, same places: measured 2.05 % > 24/255, all on glyph edges). SVG: the export's text is HTML, and the browser's own fallback fonts for the Arabic, CJK and Devanagari line make that line's box 2 px taller (the Latin text is within 1 px); measured 3.18 % > 24/255 within 1 px"
+  }
+}

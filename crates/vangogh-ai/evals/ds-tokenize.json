@@ -1,0 +1,38 @@
+{
+  "name": "ds-tokenize",
+  "description": "Skill bind-tokens: a card drawn with raw values that the system has; every colour bound (or styled) after, the look unchanged.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Account\" device=\"desktop\" fill=\"#F7F7F7\"><Frame name=\"Plan card\" x=40 y=40 w=360 h=160 fill=\"#FFFFFF\" stroke=\"#E1E1E1\" strokeWeight=1 radius=8><Text name=\"Plan\" x=16 y=16 size=16 weight=600 fill=\"#1F1F1F\">Pro plan</Text><Text name=\"Renews\" x=16 y=44 size=14 fill=\"#6B6B6B\">Renews on 1 November</Text><Frame name=\"Upgrade\" x=16 y=104 w=120 h=36 fill=\"#1473E6\" radius=4><Text name=\"Upgrade label\" x=24 y=10 size=13 weight=500 fill=\"#FFFFFF\">Upgrade</Text></Frame></Frame></Screen>",
+  "scope": [
+    "Account"
+  ],
+  "skill": "bind-tokens",
+  "prompt": "",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "boundColors",
+      "layer": "Account",
+      "min": 1.0
+    },
+    {
+      "check": "unchanged",
+      "layer": "Plan card",
+      "path": "size"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Upgrade",
+      "path": "transform"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

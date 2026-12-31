@@ -1,0 +1,27 @@
+# Keep native webview dependencies out of the editor and server builds.
+[workspace]
+resolver = "3"
+
+[package]
+name = "vangogh-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "Apache-2.0"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", optional = true }
+
+[dependencies]
+tauri = { version = "2.10", optional = true }
+url = "2"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:tauri-build"]
+
+[[bin]]
+name = "vangogh-desktop"
+path = "src/main.rs"
+required-features = ["desktop"]

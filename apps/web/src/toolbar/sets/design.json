@@ -1,0 +1,17 @@
+{
+  "id": "design",
+  "name": "Design",
+  "description": "Figma's default ordering for drawing-heavy work.",
+  "groups": [
+    { "kind": "dropdown", "label": "Move", "items": ["move", "hand", "scale"] },
+    { "kind": "single", "items": ["interact"] },
+    { "kind": "dropdown", "label": "Frame", "items": ["frame", "section", "slice"] },
+    { "kind": "dropdown", "label": "Shapes", "items": ["rect", "line", "arrow", "ellipse", "polygon", "star", "image"] },
+    { "kind": "dropdown", "label": "Pen", "items": ["pen", "pencil"] },
+    { "kind": "single", "items": ["text"] },
+    { "kind": "single", "items": ["comment"] },
+    { "kind": "separator" },
+    { "kind": "single", "items": ["ask-ai"], "accent": "ai" },
+    { "kind": "single", "items": ["dev-mode"] }
+  ]
+}

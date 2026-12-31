@@ -1,0 +1,21 @@
+[package]
+name = "vangogh-versions"
+description = "Version history of a vanGogh project in a private git repository (`.vangogh/versions.git`), written with gix."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+gix = { version = "0.90", default-features = false, features = ["sha1", "parallel"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror.workspace = true
+sha2.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+flate2 = "1"

@@ -1,0 +1,48 @@
+{
+  "name": "match-style",
+  "description": "Skill match-style: an off-style button takes the radius, color and type of the screen's other buttons.",
+  "fixture": "<Screen name=\"Settings\" device=\"phone\"><Rect name=\"Save button\" x=24 y=600 w=345 h=48 radius=12 fill=\"#1473E6\"/><Text name=\"Save label\" x=170 y=614 size=16 weight=600 fill=\"#FFFFFF\">Save</Text><Rect name=\"Next button\" x=24 y=664 w=345 h=48 radius=12 fill=\"#1473E6\"/><Text name=\"Next label\" x=170 y=678 size=16 weight=600 fill=\"#FFFFFF\">Next</Text><Rect name=\"Odd button\" x=24 y=728 w=345 h=48 radius=4 fill=\"#2680EB\"/><Text name=\"Odd label\" x=166 y=743 size=14 weight=400 fill=\"#FFFFFF\">Share</Text></Screen>",
+  "scope": [
+    "Odd button",
+    "Odd label"
+  ],
+  "skill": "match-style",
+  "prompt": "",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "matches",
+      "layer": "Odd button",
+      "like": "Save button",
+      "path": "cornerRadius"
+    },
+    {
+      "check": "matches",
+      "layer": "Odd button",
+      "like": "Save button",
+      "path": "fills"
+    },
+    {
+      "check": "matches",
+      "layer": "Odd label",
+      "like": "Save label",
+      "path": "text.fontSize"
+    },
+    {
+      "check": "matches",
+      "layer": "Odd label",
+      "like": "Save label",
+      "path": "text.fontWeight"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Odd label",
+      "path": "text.characters"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

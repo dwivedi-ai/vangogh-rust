@@ -1,0 +1,720 @@
+[
+  {
+    "expect": {
+      "clipsContent": false,
+      "cornerRadius": 16.0,
+      "effects": [
+        {
+          "blur": 1000.0,
+          "color": {
+            "a": 0.25,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 0.0
+          },
+          "spread": -4.0,
+          "type": "dropShadow",
+          "visible": true,
+          "x": 0.0,
+          "y": 8.0
+        },
+        {
+          "blur": 6.0,
+          "type": "layerBlur",
+          "visible": true
+        }
+      ],
+      "fills": [],
+      "id": "1:1",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Card",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 100.0,
+        "w": 200.0
+      },
+      "strokeStyle": {
+        "cap": "none",
+        "dashes": [
+          8.0,
+          1000.0
+        ],
+        "join": "miter",
+        "weights": {
+          "bottom": 1000.0,
+          "left": 0.0,
+          "right": 4.0,
+          "top": 2.0
+        }
+      },
+      "strokeWeight": 3.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 0.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 2,
+    "name": "strokes, corners, dashes, side weights and effects",
+    "node": {
+      "clipsContent": false,
+      "cornerRadius": 8.0,
+      "effects": [
+        {
+          "blur": 600.0,
+          "color": {
+            "a": 0.25,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 0.0
+          },
+          "spread": -2.0,
+          "type": "dropShadow",
+          "visible": true,
+          "x": 0.0,
+          "y": 4.0
+        },
+        {
+          "blur": 3.0,
+          "type": "layerBlur",
+          "visible": true
+        }
+      ],
+      "fills": [],
+      "id": "1:1",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Card",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 50.0,
+        "w": 100.0
+      },
+      "strokeStyle": {
+        "cap": "none",
+        "dashes": [
+          4.0,
+          600.0
+        ],
+        "join": "miter",
+        "weights": {
+          "bottom": 700.0,
+          "left": 0.0,
+          "right": 2.0,
+          "top": 1.0
+        }
+      },
+      "strokeWeight": 1.5,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.0,
+            "g": 0.0,
+            "r": 0.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  },
+  {
+    "expect": {
+      "autoLayout": {
+        "crossAlign": "start",
+        "crossGap": 3.0,
+        "gap": 6.0,
+        "grid": {
+          "columnGap": 4.0,
+          "columns": [
+            {
+              "kind": "fixed",
+              "size": 60.0
+            },
+            {
+              "fr": 1.0,
+              "kind": "fr"
+            },
+            {
+              "kind": "hug"
+            }
+          ],
+          "rowGap": 2.0,
+          "rows": [
+            {
+              "kind": "fixed",
+              "size": 20.0
+            }
+          ]
+        },
+        "mainAlign": "start",
+        "mode": "grid",
+        "padding": {
+          "bottom": 8.0,
+          "left": 12.0,
+          "right": 12.0,
+          "top": 8.0
+        },
+        "reverseZ": false,
+        "strokesInLayout": false,
+        "wrap": false,
+        "wrapAlign": "start"
+      },
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:2",
+      "index": "V",
+      "kind": "frame",
+      "layout": {
+        "absolute": false,
+        "maxH": 500.0,
+        "minW": 50.0,
+        "sizingH": "fixed",
+        "sizingV": "hug"
+      },
+      "locked": false,
+      "name": "Grid",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 150.0,
+        "w": 200.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 0.5,
+    "name": "auto layout spacing, tracks and limits",
+    "node": {
+      "autoLayout": {
+        "crossAlign": "start",
+        "crossGap": 6.0,
+        "gap": 12.0,
+        "grid": {
+          "columnGap": 8.0,
+          "columns": [
+            {
+              "kind": "fixed",
+              "size": 120.0
+            },
+            {
+              "fr": 1.0,
+              "kind": "fr"
+            },
+            {
+              "kind": "hug"
+            }
+          ],
+          "rowGap": 4.0,
+          "rows": [
+            {
+              "kind": "fixed",
+              "size": 40.0
+            }
+          ]
+        },
+        "mainAlign": "start",
+        "mode": "grid",
+        "padding": {
+          "bottom": 16.0,
+          "left": 24.0,
+          "right": 24.0,
+          "top": 16.0
+        },
+        "reverseZ": false,
+        "strokesInLayout": false,
+        "wrap": false,
+        "wrapAlign": "start"
+      },
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:2",
+      "index": "V",
+      "kind": "frame",
+      "layout": {
+        "absolute": false,
+        "maxH": 1000.0,
+        "minW": 100.0,
+        "sizingH": "fixed",
+        "sizingV": "hug"
+      },
+      "locked": false,
+      "name": "Grid",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 300.0,
+        "w": 400.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  },
+  {
+    "expect": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:3",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Title",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 57.0,
+        "w": 360.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Hello world",
+        "fontFamily": "Geist",
+        "fontSize": 48.0,
+        "fontWeight": 400,
+        "letterSpacing": -1.5,
+        "lineHeight": 60.0,
+        "paragraphIndent": 6.0,
+        "paragraphSpacing": 12.0,
+        "resize": "autoWidth",
+        "runs": [
+          {
+            "end": 5,
+            "start": 0,
+            "style": {
+              "fontSize": 72.0,
+              "letterSpacing": 3.0
+            }
+          },
+          {
+            "end": 11,
+            "start": 6,
+            "style": {
+              "fontWeight": 700
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 3,
+    "name": "text sizes, spacing and runs",
+    "node": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:3",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Title",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 19.0,
+        "w": 120.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Hello world",
+        "fontFamily": "Geist",
+        "fontSize": 16.0,
+        "fontWeight": 400,
+        "letterSpacing": -0.5,
+        "lineHeight": 20.0,
+        "paragraphIndent": 2.0,
+        "paragraphSpacing": 4.0,
+        "resize": "autoWidth",
+        "runs": [
+          {
+            "end": 5,
+            "start": 0,
+            "style": {
+              "fontSize": 24.0,
+              "letterSpacing": 1.0
+            }
+          },
+          {
+            "end": 11,
+            "start": 6,
+            "style": {
+              "fontWeight": 700
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  },
+  {
+    "expect": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "effects": [
+        {
+          "blur": 1000.0,
+          "type": "backgroundBlur",
+          "visible": true
+        }
+      ],
+      "fills": [],
+      "id": "1:4",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Huge",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 200.0,
+        "w": 200.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "A",
+        "fontFamily": "Geist",
+        "fontSize": 4096.0,
+        "fontWeight": 400,
+        "letterSpacing": 0.0,
+        "resize": "fixed"
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 2,
+    "name": "limits: font size and effect reach",
+    "node": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "effects": [
+        {
+          "blur": 900.0,
+          "type": "backgroundBlur",
+          "visible": true
+        }
+      ],
+      "fills": [],
+      "id": "1:4",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Huge",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 100.0,
+        "w": 100.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "A",
+        "fontFamily": "Geist",
+        "fontSize": 3000.0,
+        "fontWeight": 400,
+        "letterSpacing": 0.0,
+        "resize": "fixed"
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  },
+  {
+    "expect": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "height": 16,
+          "opacity": 1.0,
+          "scale": 3.0,
+          "scaleMode": "tile",
+          "type": "image",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "height": 16,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "scaleMode": "fill",
+          "type": "image",
+          "visible": true,
+          "width": 16
+        }
+      ],
+      "id": "1:5",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Pattern",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 128.0,
+        "w": 128.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 2,
+    "name": "tiled images scale their tiles",
+    "node": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "height": 16,
+          "opacity": 1.0,
+          "scale": 1.5,
+          "scaleMode": "tile",
+          "type": "image",
+          "visible": true,
+          "width": 16
+        },
+        {
+          "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "height": 16,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "scaleMode": "fill",
+          "type": "image",
+          "visible": true,
+          "width": 16
+        }
+      ],
+      "id": "1:5",
+      "index": "V",
+      "kind": "rectangle",
+      "locked": false,
+      "name": "Pattern",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 64.0,
+        "w": 64.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  },
+  {
+    "expect": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:3",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Percent",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 38.0,
+        "w": 240.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Hi there",
+        "fontFamily": "Geist",
+        "fontSize": 32.0,
+        "fontWeight": 400,
+        "letterSpacing": {
+          "unit": "percent",
+          "value": 3.0
+        },
+        "lineHeight": {
+          "unit": "percent",
+          "value": 120.0
+        },
+        "resize": "autoWidth",
+        "runs": [
+          {
+            "end": 8,
+            "start": 3,
+            "style": {
+              "letterSpacing": 4.0
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "k": 2.0,
+    "name": "percent text lengths stay; px ones scale",
+    "node": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:3",
+      "index": "V",
+      "kind": "text",
+      "locked": false,
+      "name": "Percent",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "size": {
+        "h": 19.0,
+        "w": 120.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "text": {
+        "align": "left",
+        "characters": "Hi there",
+        "fontFamily": "Geist",
+        "fontSize": 16.0,
+        "fontWeight": 400,
+        "letterSpacing": {
+          "unit": "percent",
+          "value": 3.0
+        },
+        "lineHeight": {
+          "unit": "percent",
+          "value": 120.0
+        },
+        "resize": "autoWidth",
+        "runs": [
+          {
+            "end": 8,
+            "start": 3,
+            "style": {
+              "letterSpacing": 2.0
+            }
+          }
+        ]
+      },
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    }
+  }
+]

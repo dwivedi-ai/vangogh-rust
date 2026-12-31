@@ -1,0 +1,16 @@
+[package]
+name = "vangogh-geometry"
+description = "2D math for vanGogh: affine transforms, vectors, rectangles."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+schemars.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

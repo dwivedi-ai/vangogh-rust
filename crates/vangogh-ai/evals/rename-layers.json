@@ -1,0 +1,14 @@
+{
+  "name": "rename-layers",
+  "description": "Generic layer names in a card: give them meaningful names, change nothing else.",
+  "fixture": "<Screen name=\"Profile\" device=\"phone\"><Frame name=\"Frame 1\" x=24 y=120 w=345 h=140 fill=\"#FFFFFF\" radius=12><Ellipse name=\"Ellipse 1\" x=16 y=16 w=48 h=48 fill=\"#D9D9D9\"/><Text name=\"Text 1\" x=76 y=20 size=18 weight=600>Ada Lovelace</Text><Text name=\"Text 2\" x=76 y=46 size=14>Mathematician</Text><Rect name=\"Rectangle 3\" x=16 y=88 w=313 h=36 fill=\"#1473E6\" radius=8/></Frame></Screen>",
+  "scope": ["Frame 1"],
+  "skill": "rename-layers",
+  "prompt": "Give these layers clear names.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "noGenericNames", "layer": "Profile" },
+    { "check": "layerCount", "min": 6, "max": 6 },
+    { "check": "finished" }
+  ]
+}

@@ -1,0 +1,339 @@
+[
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Screen",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/canvas"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": null,
+    "layer": "Card",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/surface",
+      "color/bg/raised"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "strokes.0.color",
+    "variables": [
+      "color/border/subtle"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": null,
+    "layer": "Card",
+    "property": "autoLayout.gap",
+    "variables": [
+      "space/inset/sm",
+      "space/stack/sm"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "cornerRadius",
+    "variables": [
+      "radius/container"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Title",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/primary"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Caption",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/secondary"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Accent",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/accent"
+    ]
+  },
+  {
+    "combo": "vanGogh × Light",
+    "fix": "variable.bind",
+    "layer": "Icon",
+    "property": "fills.0.color",
+    "variables": [
+      "color/icon/secondary"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Screen",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/canvas"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/surface"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "strokes.0.color",
+    "variables": [
+      "color/border/subtle"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": null,
+    "layer": "Card",
+    "property": "autoLayout.gap",
+    "variables": [
+      "space/inset/sm",
+      "space/stack/sm"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "cornerRadius",
+    "variables": [
+      "radius/container"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": null,
+    "layer": "Title",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/primary",
+      "color/text/code"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Caption",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/secondary"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Accent",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/accent"
+    ]
+  },
+  {
+    "combo": "vanGogh × Dark",
+    "fix": "variable.bind",
+    "layer": "Icon",
+    "property": "fills.0.color",
+    "variables": [
+      "color/icon/secondary"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": null,
+    "layer": "Screen",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/canvas",
+      "color/bg/surface",
+      "color/bg/raised"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": null,
+    "layer": "Card",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/canvas",
+      "color/bg/surface",
+      "color/bg/raised"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "strokes.0.color",
+    "variables": [
+      "color/border/subtle"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": null,
+    "layer": "Card",
+    "property": "autoLayout.gap",
+    "variables": [
+      "space/control-gap",
+      "space/stack/sm"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "cornerRadius",
+    "variables": [
+      "radius/container"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": null,
+    "layer": "Title",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/primary",
+      "color/text/link"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": "variable.bind",
+    "layer": "Caption",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/secondary"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": "variable.bind",
+    "layer": "Accent",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/accent"
+    ]
+  },
+  {
+    "combo": "Site × Light",
+    "fix": "variable.bind",
+    "layer": "Icon",
+    "property": "fills.0.color",
+    "variables": [
+      "color/icon/secondary"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Screen",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/canvas"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/surface"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "strokes.0.color",
+    "variables": [
+      "color/border/subtle"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": null,
+    "layer": "Card",
+    "property": "autoLayout.gap",
+    "variables": [
+      "space/control-gap",
+      "space/stack/sm"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Card",
+    "property": "cornerRadius",
+    "variables": [
+      "radius/container"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": null,
+    "layer": "Title",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/primary",
+      "color/text/code",
+      "color/text/link"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Caption",
+    "property": "fills.0.color",
+    "variables": [
+      "color/text/secondary"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Accent",
+    "property": "fills.0.color",
+    "variables": [
+      "color/bg/accent"
+    ]
+  },
+  {
+    "combo": "Site × Dark",
+    "fix": "variable.bind",
+    "layer": "Icon",
+    "property": "fills.0.color",
+    "variables": [
+      "color/icon/secondary"
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "name": "ds-extract-component",
+  "description": "Skill extract-component: three hand-made rows become one main component and instances that keep their texts.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Preferences\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl}\" gap=\"{space/stack/sm}\" fill=\"{color/bg/canvas}\"><Frame name=\"Setting row\" layout=\"horizontal\" padding=\"{space/inset/md}\" gap=\"auto\" w=480 sizingV=\"hug\" crossAlign=\"center\" fill=\"{color/bg/surface}\" radius=\"{radius/container}\"><Text name=\"Setting\" style=\"text/ui\" fill=\"{color/text/primary}\">Language</Text><Text name=\"Value\" style=\"text/ui\" fill=\"{color/text/secondary}\">English</Text></Frame><Frame name=\"Setting row\" layout=\"horizontal\" padding=\"{space/inset/md}\" gap=\"auto\" w=480 sizingV=\"hug\" crossAlign=\"center\" fill=\"{color/bg/surface}\" radius=\"{radius/container}\"><Text name=\"Setting\" style=\"text/ui\" fill=\"{color/text/primary}\">Region</Text><Text name=\"Value\" style=\"text/ui\" fill=\"{color/text/secondary}\">India</Text></Frame><Frame name=\"Setting row\" layout=\"horizontal\" padding=\"{space/inset/md}\" gap=\"auto\" w=480 sizingV=\"hug\" crossAlign=\"center\" fill=\"{color/bg/surface}\" radius=\"{radius/container}\"><Text name=\"Setting\" style=\"text/ui\" fill=\"{color/text/primary}\">Time zone</Text><Text name=\"Value\" style=\"text/ui\" fill=\"{color/text/secondary}\">IST</Text></Frame></Screen>",
+  "scope": [
+    "Preferences"
+  ],
+  "skill": "extract-component",
+  "prompt": "Make 'Setting row' a component and use it for all three rows.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "countKind",
+      "kind": "component",
+      "within": "Preferences",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "component": "Setting row",
+      "within": "Preferences",
+      "min": 2
+    },
+    {
+      "check": "select",
+      "selector": "Text",
+      "within": "Preferences",
+      "min": 6
+    },
+    {
+      "check": "noDetached",
+      "layer": "Preferences"
+    },
+    {
+      "check": "boundColors",
+      "layer": "Preferences",
+      "min": 1.0
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

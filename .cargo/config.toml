@@ -1,0 +1,10 @@
+[build]
+jobs = 2
+
+[env]
+RUST_TEST_THREADS = "2"
+# Property tests take the same cases every time, so a check changes only when the code does. To look
+# for new cases, give another number: PROPTEST_RNG_SEED=$RANDOM cargo test -p vangogh-commands
+PROPTEST_RNG_SEED = "20261225"
+# ts-rs writes generated TypeScript types here when `cargo test` runs.
+TS_RS_EXPORT_DIR = { value = "packages/engine/src/generated", relative = true }

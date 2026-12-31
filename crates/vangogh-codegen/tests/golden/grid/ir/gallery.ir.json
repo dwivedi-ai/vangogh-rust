@@ -1,0 +1,442 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "1:1",
+    "kind": "grid",
+    "name": "Gallery",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 360.0,
+        "height": 228.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "hug"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      },
+      "autoLayout": {
+        "mode": "grid",
+        "wrap": false,
+        "gap": {
+          "type": "fixed",
+          "value": {
+            "type": "raw",
+            "value": 0.0
+          }
+        },
+        "crossGap": {
+          "type": "raw",
+          "value": 0.0
+        },
+        "padding": {
+          "top": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "right": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "bottom": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "left": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "wrapContentAlign": "start",
+        "strokesInLayout": false,
+        "reverseZ": false,
+        "grid": {
+          "columns": [
+            {
+              "type": "fr",
+              "value": 1.0
+            },
+            {
+              "type": "fr",
+              "value": 1.0
+            },
+            {
+              "type": "fixed",
+              "value": 80.0
+            }
+          ],
+          "rows": [
+            {
+              "type": "hug"
+            },
+            {
+              "type": "hug"
+            }
+          ],
+          "columnGap": {
+            "type": "raw",
+            "value": 12.0
+          },
+          "rowGap": {
+            "type": "raw",
+            "value": 8.0
+          }
+        }
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "raw",
+            "value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "shape": "rectangle",
+    "children": [
+      {
+        "source": "1:2",
+        "kind": "box",
+        "name": "Cell 1",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 16.0,
+            "width": 236.0,
+            "height": 50.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fill",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "grid": {
+            "column": {
+              "span": 2
+            },
+            "row": {
+              "span": 1
+            },
+            "resolvedColumn": 0,
+            "resolvedRow": 0
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      },
+      {
+        "source": "1:3",
+        "kind": "box",
+        "name": "Cell 2",
+        "layout": {
+          "bounds": {
+            "x": 264.0,
+            "y": 16.0,
+            "width": 60.0,
+            "height": 60.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "grid": {
+            "column": {
+              "span": 1
+            },
+            "row": {
+              "span": 1
+            },
+            "resolvedColumn": 2,
+            "resolvedRow": 0
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      },
+      {
+        "source": "1:4",
+        "kind": "box",
+        "name": "Cell 3",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 84.0,
+            "width": 60.0,
+            "height": 70.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "grid": {
+            "column": {
+              "span": 1
+            },
+            "row": {
+              "span": 1
+            },
+            "resolvedColumn": 0,
+            "resolvedRow": 1
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      },
+      {
+        "source": "1:5",
+        "kind": "box",
+        "name": "Cell 4",
+        "layout": {
+          "bounds": {
+            "x": 274.0,
+            "y": 162.0,
+            "width": 60.0,
+            "height": 50.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "alignSelf": "end",
+          "justifySelf": "center",
+          "grid": {
+            "column": {
+              "start": 2,
+              "span": 1
+            },
+            "row": {
+              "start": 2,
+              "span": 1
+            },
+            "resolvedColumn": 2,
+            "resolvedRow": 2
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      },
+      {
+        "source": "1:6",
+        "kind": "box",
+        "name": "Cell 5",
+        "layout": {
+          "bounds": {
+            "x": 140.0,
+            "y": 84.0,
+            "width": 112.0,
+            "height": 70.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fill",
+            "y": "fill"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "grid": {
+            "column": {
+              "span": 1
+            },
+            "row": {
+              "span": 1
+            },
+            "resolvedColumn": 1,
+            "resolvedRow": 1
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      },
+      {
+        "source": "1:7",
+        "kind": "box",
+        "name": "Cell 6",
+        "layout": {
+          "bounds": {
+            "x": 264.0,
+            "y": 84.0,
+            "width": 60.0,
+            "height": 70.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "fixed",
+            "y": "fixed"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "grid": {
+            "column": {
+              "span": 1
+            },
+            "row": {
+              "span": 1
+            },
+            "resolvedColumn": 2,
+            "resolvedRow": 1
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8666667,
+                  "g": 0.9019608,
+                  "b": 0.96862745,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 6.0
+          }
+        },
+        "shape": "rectangle",
+        "children": []
+      }
+    ]
+  }
+}

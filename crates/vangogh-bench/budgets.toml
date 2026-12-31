@@ -1,0 +1,89 @@
+# Performance budgets (docs/14), one table per scenario in crates/vangogh-bench/src/scenarios.rs.
+#
+#   unit         ms or MiB (must match the scenario)
+#   budget       the p10 (fastest tenth of the rounds; README § why) must stay at or below this
+#   docs14       the docs/14 budget this enforces, or how the number is derived from docs/14
+#   description  what the scenario measures
+#   known        optional: the open issue behind a known miss. `--check` reports it as KNOWN instead
+#                of failing; delete the line when the fix lands (the table says "drop known").
+#
+# Budgets are for the reference machine (the JSON report records the CPU); no cross-machine
+# normalization.
+
+[relayout]
+unit = "ms"
+budget = 4.0
+docs14 = "Incremental relayout after one property change (10k nested auto layout) ≤ 4 ms"
+description = "node.resize of one leaf in 10 sections × 10 rows × 100 leaves of hugging auto layout"
+
+[variables]
+unit = "ms"
+budget = 4.0
+docs14 = "PLAN-P5-P6 5.2: re-resolve after one variable change on a 10k-binding file ≤ 4 ms"
+description = "variable.setValue of one semantic colour (Light mode) in a themed file of 10k bound layers: its users re-resolved, changed values stored"
+
+[components]
+unit = "ms"
+budget = 16.0
+docs14 = "PLAN-P5-P6 5.4: main component edit → 5k instances ≤ 16 ms"
+description = "node.setFill of a main component's background with 5k instances (each label overridden): every instance's copy updated in the same transaction"
+
+[nested-components]
+unit = "ms"
+budget = 16.0
+docs14 = "PLAN-P5-P6 5.4: main component edit → 5k instances ≤ 16 ms, through a main it is placed in"
+description = "node.setFill of a main component's background, the main placed in another with 5k instances: every outer instance's copy updated in the same transaction"
+
+[drag]
+unit = "ms"
+budget = 8.0
+docs14 = "Drag single node, 10k-node frame, with snapping ≤ 8 ms per frame (snapping is TS-side)"
+description = "node.translate of one layer in a frame of 10k layers"
+
+[typing]
+unit = "ms"
+budget = 4.0
+docs14 = "Typing in a 5k-character text node ≤ 4 ms per keystroke"
+description = "text.setContent adding or removing one character of a 5k-character auto-height text, with Skia measurement"
+
+[undo-redo-1k]
+unit = "ms"
+budget = 16.0
+docs14 = "Derived: one undo or redo step fits a 60 fps frame (16 ms)"
+description = "History undo / redo of node.translate on 1k layers (1k ops) in a 10k-layer frame; one step per sample"
+
+[bulk-delete]
+unit = "ms"
+budget = 100.0
+docs14 = "Derived: a discrete action on a 100k-node document answers within 100 ms"
+description = "node.delete of all 100k layers on a page"
+
+[bulk-delete-undo]
+unit = "ms"
+budget = 100.0
+docs14 = "Derived: a discrete action on a 100k-node document answers within 100 ms"
+description = "History undo of that delete: 100k layers re-created in one transaction"
+
+[load]
+unit = "ms"
+budget = 1000.0
+docs14 = "Cold load → interactive, 10 MB file ≤ 2.0 s; the document load gets half, the rest is WASM, sync and first frame"
+description = "vangogh_io::load of a ~10 MB .vangogh file (read, parse, migrate, validate, index)"
+
+[save]
+unit = "ms"
+budget = 500.0
+docs14 = "Derived: saving a 10 MB file takes at most half of what loading it may"
+description = "vangogh_io::save of the same document (serialize, write, fsync, rename)"
+
+[render-frame]
+unit = "ms"
+budget = 16.7
+docs14 = "Pan/zoom on 100k-node page ≥ 60 fps median (16.7 ms per frame)"
+description = "draw_page_culled of a 100k-layer page into a 1440×900 CPU raster viewport at 100%"
+
+[memory]
+unit = "MiB"
+budget = 200.0
+docs14 = "Memory, 100k-node document ≤ 1 GB tab total (target 600 MB); the document gets a third of the target"
+description = "Heap retained by a loaded 100k-node realistic design (counting allocator)"

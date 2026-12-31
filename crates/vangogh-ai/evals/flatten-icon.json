@@ -1,0 +1,40 @@
+{
+  "name": "flatten-icon",
+  "description": "Vectors: flatten an icon's shapes into one vector that keeps its place.",
+  "fixture": "<Screen name=\"Toolbar\" device=\"desktop\"><Frame name=\"Icon\" x=40 y=40 w=24 h=24><Rect name=\"Body\" x=4 y=8 w=16 h=12 radius=2 fill=\"#1E1E1E\"/><Ellipse name=\"Dot\" x=9 y=3 w=6 h=6 fill=\"#1E1E1E\"/></Frame></Screen>",
+  "scope": [
+    "Icon"
+  ],
+  "prompt": "Flatten the icon's shapes into a single vector.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "countKind",
+      "kind": "vector",
+      "within": "Icon",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "countKind",
+      "kind": "rectangle",
+      "within": "Icon",
+      "max": 0
+    },
+    {
+      "check": "countKind",
+      "kind": "ellipse",
+      "within": "Icon",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Icon"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

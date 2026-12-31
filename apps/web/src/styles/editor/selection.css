@@ -1,0 +1,28 @@
+/* Rotate zones just outside the corners; a curved-arrow cursor like Figma's. */
+.cv-rotate {
+  fill: transparent; pointer-events: all;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 15a7 7 0 0 1 7-7h2' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M6 15a7 7 0 0 1 7-7h2' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14 4l4 4-4 4' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, crosshair;
+}
+/* Export (Q-03 717:1): rows of scale (64, the alignment matrix's column), suffix and format fields 8 px
+   apart with remove in the action slot, then the one primary export action across the column. */
+.export { display: flex; flex-direction: column; gap: var(--ui-inline); }
+/* C-01 761:1: scale 60 · suffix 104 · format 76 · remove 32, 8 apart at 296; the values share what's left. */
+.export__row { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 104fr) minmax(0, 76fr) var(--ui-control); gap: var(--ui-inline); align-items: center; }
+.export__suffix { min-width: 0; }
+.export__mixed { margin: 0; font-size: var(--ui-fs-label); line-height: var(--ui-size-16); color: var(--ui-text-muted); }
+.export__btn { width: 100%; justify-content: center; }
+.cv-handles [data-line-end] { pointer-events: all; }
+/* Alt measurements (docs/18: ruby lines, white label on ruby). */
+.cv-redline { stroke: var(--ui-danger); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+/* Equal-spacing markers while moving (Figma: the matching gaps, with their size). */
+.cv-spacing { stroke: var(--ui-danger); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+.cv-redline[data-kind="target"] { stroke-dasharray: 3 2; }
+.cv-redlabel { position: absolute; left: 0; top: 0; padding: var(--ui-line) var(--ui-space-4); border-radius: var(--ui-size-3); background: var(--ui-danger); color: var(--ui-on-accent); font-size: var(--ui-size-10); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-14); pointer-events: none; white-space: nowrap; z-index: var(--ui-z-3); }
+
+/* Files dragged over the canvas (SVG import): an inset accent frame. */
+.canvas[data-file-drag]::after { content: ""; position: absolute; inset: var(--ui-size-6); border: var(--ui-size-2) dashed var(--ui-accent); border-radius: var(--ui-size-8); pointer-events: none; z-index: var(--ui-z-30); }
+
+/* Canvas right-click menu */
+.cv-context { min-width: var(--ui-size-240); max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; }
+.cv-context__skills { max-width: var(--ui-size-420); }
+.cv-context__skills .bui-menu__hint { max-width: var(--ui-size-240); overflow: hidden; color: var(--ui-text-muted); }

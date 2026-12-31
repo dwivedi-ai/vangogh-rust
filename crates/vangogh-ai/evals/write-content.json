@@ -1,0 +1,48 @@
+{
+  "name": "write-content",
+  "description": "Skill write-content: placeholder copy becomes real copy; styles stay.",
+  "fixture": "<Screen name=\"Plans\" device=\"phone\"><Frame name=\"Plan card\" x=24 y=120 w=345 h=220 radius=16 fill=\"#FFFFFF\"><Text name=\"Plan name\" x=20 y=20 size=20 weight=600 fill=\"#1E1E1E\">Lorem ipsum</Text><Text name=\"Plan details\" x=20 y=56 w=305 size=14 fill=\"#5C5C5C\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Text><Rect name=\"Choose button\" x=20 y=152 w=305 h=48 radius=12 fill=\"#1473E6\"/><Text name=\"Choose label\" x=150 y=166 size=16 weight=600 fill=\"#FFFFFF\">Button</Text></Frame></Screen>",
+  "scope": [
+    "Plan card"
+  ],
+  "skill": "write-content",
+  "prompt": "This is the Pro plan of a note-taking app, $8 a month.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "changed",
+      "layer": "Plan name",
+      "path": "text.characters"
+    },
+    {
+      "check": "changed",
+      "layer": "Plan details",
+      "path": "text.characters"
+    },
+    {
+      "check": "changed",
+      "layer": "Choose label",
+      "path": "text.characters"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Plan name",
+      "path": "text.fontSize"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Plan details",
+      "path": "fills"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Choose button",
+      "path": "size"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

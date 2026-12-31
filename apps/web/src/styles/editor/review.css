@@ -1,0 +1,145 @@
+.run-card__note[data-tone="neutral"] svg { color: var(--ui-text-muted); }
+.topbar__split { display: inline-flex; }
+.topbar__split > .topbar__pill:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: var(--ui-space-8); margin-right: 0; }
+.topbar__pill--caret { border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 0 var(--ui-space-5); margin-left: var(--ui-line); }
+.topbar__pill--caret svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.topbar__pill[data-tone="paused"] { color: var(--ui-warning); }
+.topbar__pill[data-tone="paused"] svg { color: var(--ui-warning); }
+/* An agent waiting on the person (D-06): reads before "AI running". */
+.topbar__pill[data-tone="attention"] svg { color: var(--ui-warning); }
+
+/* Review panel (Atelier R-02): one suggestion, read in order. 16 px content edge; the change
+ * list's surfaces extend 8 px past it on both sides. No boxes around groups or rows. */
+/* The panel's content keeps the 16 px edges from the panel's outer edges: no reserved scrollbar gutter. */
+.review-panel .bui-scroll__viewport { scrollbar-gutter: auto; }
+.right-panel.review-panel { width: clamp(var(--ui-size-260), calc(var(--ui-viewport-100vw) - var(--ui-size-544)), var(--studio-right)); }
+/* C-01 777:120: the panel's 56 px band — mark, title, the picker and Close (32) on the 16 px edges. */
+.rv-head { display: flex; align-items: center; gap: var(--ui-inline); flex: none; min-height: var(--ui-tool); padding-inline: var(--ui-edge-panel) var(--ui-panel-gap); border-bottom: var(--ui-line) solid var(--ui-border); }
+.rv-head__icon { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-review); }
+.rv-head__title { flex: 1; min-width: 0; margin: 0; font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); }
+.rv-run { display: flex; flex-direction: column; min-height: 100%; }
+.rv-run :is(p, h3) { margin: 0; }
+.rv-summary { display: grid; gap: var(--ui-space-4); padding: var(--ui-panel-gap) var(--ui-panel-gap) var(--ui-inline) var(--ui-edge-panel); }
+.rv-summary__title { font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-20); overflow-wrap: anywhere; }
+.rv-prov > summary { display: inline-flex; align-items: center; gap: var(--ui-space-6); max-width: 100%; min-height: var(--ui-row-quiet); padding-inline: var(--ui-space-4); margin-inline-start: calc(-1 * var(--ui-space-4)); border-radius: var(--ui-size-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); cursor: pointer; list-style: none; }
+.rv-prov > summary::-webkit-details-marker { display: none; }
+.rv-prov > summary:hover { background: var(--ui-hover); color: var(--ui-text); }
+.rv-prov .pixel-companion { color: var(--ui-ai); }
+.rv-prov__chevron { width: var(--ui-icon); height: var(--ui-icon); flex: none; transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.rv-prov[open] .rv-prov__chevron { transform: rotate(90deg); }
+.rv-prov__body { display: grid; gap: var(--ui-space-4); padding-block: var(--ui-space-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.rv-prov__prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-compare { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-inline); min-height: var(--ui-tool); padding-inline: var(--ui-edge-panel) var(--ui-panel-gap); border-bottom: var(--ui-line) solid var(--ui-border); font-weight: var(--ui-weight-medium); }
+/* Before · After in the panel: the bar's flat choices (60 + 4 + 60), the shown state on the selection fill. */
+.rv-compare .seg.seg--review { padding: 0; gap: var(--ui-list-gap); background: none; }
+.rv-compare .seg--review .seg__btn { min-width: calc(var(--ui-control) + var(--ui-row-quiet) + var(--ui-space-4)); border-radius: var(--ui-radius-control); }
+.rv-compare .seg--review .seg__btn:hover:not([aria-checked="true"]) { background: var(--ui-hover); }
+.rv-compare .seg--review .seg__btn[aria-checked="true"] { background: var(--ui-accent-subtle); box-shadow: none; }
+.rv-section { display: grid; gap: var(--ui-inline); justify-items: start; padding: var(--ui-inline) var(--ui-panel-gap) var(--ui-inline) var(--ui-edge-panel); }
+.rv-note { display: flex; gap: var(--ui-inline); align-items: flex-start; padding: var(--ui-inset) var(--ui-panel-gap) 0 var(--ui-edge-panel); }
+.rv-note > svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-review); }
+.rv-note > div { display: grid; gap: var(--ui-inline); justify-items: start; }
+.rv-run__gate, .rv-run__conflicts { margin: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); }
+.rv-run__gate strong, .rv-run__conflicts strong { display: block; color: var(--ui-text); font-weight: var(--ui-weight-semibold); }
+.rv-run__meta { margin: 0; padding: 0 var(--ui-panel-gap) var(--ui-inline) var(--ui-edge-panel); overflow-wrap: anywhere; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.rv-count { display: flex; align-items: center; gap: var(--ui-inline); min-height: calc(var(--ui-control) + var(--ui-panel-gap)); /* 48 (C-02 899:235) */ padding-inline: var(--ui-edge-panel) var(--ui-panel-gap); }
+.rv-count strong { font-weight: var(--ui-weight-semibold); flex: none; }
+.rv-count__state { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.rv-count__state:empty { display: none; }
+/* State and scope share what the count leaves, on one line: each shortens with an ellipsis, never wraps. */
+.rv-scope { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: var(--ui-space-6); min-width: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.rv-scope__names { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-scope svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-scope); }
+.work-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-inline); overflow-wrap: anywhere; }
+.work-summary__item { display: grid; gap: var(--ui-list-gap); color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.work-summary__item > .run-card__note { color: var(--ui-text); padding: 0; }
+.rv-run > .work-summary, .rv-run > .rv-lint, .rv-run > .rv-lint__line { margin: 0 var(--ui-panel-gap) var(--ui-inline) var(--ui-edge-panel); }
+.rv-run__changes { display: flex; flex-direction: column; gap: var(--ui-list-gap); padding-inline: var(--ui-edge-inline) var(--ui-inline); }
+.rv-run > .bui-btn { align-self: flex-start; margin: var(--ui-space-4) var(--ui-inline) 0; }
+/* The bulk answers (several changes only): a 64 px footer — two equal raised keys on the 16 px edges — with a
+   divider above, sticky when the list overflows. */
+.rv-run__foot { position: sticky; bottom: 0; margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--ui-inline); padding: var(--ui-panel-gap) var(--ui-panel-gap) var(--ui-panel-gap) var(--ui-edge-panel); background: var(--ui-panel); border-top: var(--ui-line) solid var(--ui-border); }
+.rv-run__changes + .rv-run__foot, .rv-run > .bui-btn + .rv-run__foot { margin-block-start: var(--ui-inline); }
+.rv-run__foot > * { width: 100%; min-width: 0; }
+
+/* One change (C-02 899:235): 312 wide from x8, 8 in, radius 14 (8 + the 6 px control radius). Collapsed 56
+   (4 · name 24 · diff 24 · 4); open 104 (8 · name 24 · 4 · diff 24 · 4 · answers 32 · 8) on the selection fill.
+   Hover is the quiet fill. Never a ring. */
+.rv-layer {
+  display: grid; gap: var(--ui-list-gap); padding: var(--ui-inline); border-radius: var(--ui-radius-panel); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.rv-layer:not([data-open]) { gap: 0; padding-block: var(--ui-list-gap); }
+.rv-layer:hover { background: var(--ui-hover); }
+.rv-layer[data-open] { background: var(--ui-accent-subtle); }
+/* On the open change's fill, Reject stays a visible raised key: the secondary mix taken over the change's surface. */
+.rv-layer[data-open] .bui-btn[data-variant="secondary"]:not(:disabled) { background-color: var(--ui-key-fill); }
+.rv-layer[data-open] .bui-btn[data-variant="secondary"]:not(:disabled):hover { background-color: var(--ui-key-hover); }
+.rv-layer__toggle { display: flex; align-items: center; gap: var(--ui-inline); min-width: 0; min-height: var(--ui-row-quiet); text-align: start; border-radius: var(--ui-size-4); }
+.rv-layer__icon { display: grid; place-items: center; width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.rv-layer__icon svg { width: var(--ui-icon); height: var(--ui-icon); }
+.rv-layer__icon[data-kind="added"] { color: var(--ui-success); }
+.rv-layer__icon[data-kind="removed"] { color: var(--ui-danger); }
+.rv-layer__name { flex: 1; min-width: 0; font-weight: var(--ui-weight-semibold); }
+.rv-layer__conflict { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-review); }
+.rv-layer__chevron { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.rv-layer__note { display: flex; gap: var(--ui-space-6); align-items: flex-start; margin: 0; padding-inline-start: var(--ui-size-24); color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.rv-layer__note svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-review); }
+.rv-layer__body { display: grid; gap: var(--ui-space-4); }
+/* current → suggested, the values in one right-aligned column; the label indents under the name. */
+.rv-prop, .rv-prop__pick { display: flex; align-items: center; gap: var(--ui-inline); min-width: 0; min-height: var(--ui-row-quiet); }
+.rv-prop { flex-wrap: wrap; row-gap: var(--ui-list-gap); padding-inline-start: var(--ui-size-24); }
+.rv-prop__pick { flex: 1 1 100%; margin-inline-start: calc(-1 * var(--ui-space-4)); padding-inline: var(--ui-space-4); border-radius: var(--ui-size-4); text-align: start; }
+.rv-prop__pick:hover { background: var(--ui-hover); }
+.rv-prop__pick[aria-pressed="true"] { background: var(--ui-accent-subtle); }
+.rv-prop__label { display: inline-flex; align-items: center; gap: var(--ui-space-4); flex: 1; min-width: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.rv-prop__conflict { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-review); flex: none; }
+.rv-prop__values { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--ui-space-6); min-width: 0; max-width: 70%; font-size: var(--ui-fs-body); }
+.rv-prop__before { display: inline-flex; align-items: center; gap: var(--ui-space-4); min-width: 0; color: var(--ui-text-muted); }
+.rv-prop__after { display: inline-flex; align-items: center; gap: var(--ui-space-4); min-width: 0; font-weight: var(--ui-weight-semibold); }
+.rv-prop[data-conflict] .rv-prop__before { color: var(--ui-text); }
+.rv-prop__arrow { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; }
+.rv-swatch { width: var(--ui-size-12); height: var(--ui-size-12); border-radius: var(--ui-size-2); flex: none; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-18); }
+/* The open change's answers: Show at the start, Reject and Accept as one pair at the end. */
+/* Show 72 · Reject 104 · Accept 104, 8 apart, 32 high (C-01 777:120). */
+.rv-answers { display: flex; align-items: center; gap: var(--ui-inline); flex: 1 1 100%; margin-inline-start: calc(-1 * var(--ui-size-24)); }
+.rv-answers__show.bui-btn { flex: none; padding-inline: var(--ui-inline); }
+.rv-layer__body > .rv-answers { margin-inline-start: 0; }
+.rv-answers__decide { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--ui-inline); flex: 1; justify-content: end; min-width: 0; }
+.rv-answers__decide > * { min-width: 0; }
+/* A-08 / DS-07: Undo and Remember are quiet neutral actions, never scope-coloured. */
+.run-outcome__action { margin-inline-start: auto; flex: none; display: inline-flex; align-items: center; gap: var(--ui-space-4); padding: 0 var(--ui-space-6); height: var(--ui-size-24); border-radius: var(--ui-size-4); color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); }
+.run-outcome__action svg { width: var(--ui-icon); height: var(--ui-icon); margin: 0; color: inherit; }
+.run-outcome__action:hover { background: var(--ui-hover); color: var(--ui-text); }
+.run-outcome__action:active { background: var(--ui-pressed); }
+.run-outcome__action:focus-visible { box-shadow: var(--ui-focus); }
+
+/* "2 of 3" (M-01 851:1): a 32 px raised key in the panel header and on the canvas bar, 12 / 8 px insets, the count
+   in tabular figures so its width holds; open, its fill deepens and the disclosure turns up. */
+.rv-picker { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--ui-inline); flex: none; height: var(--ui-control); min-width: var(--ui-answer-key); padding-inline: var(--ui-inset) var(--ui-inline); border-radius: var(--ui-radius-control); background: var(--ui-button-fill); box-shadow: var(--ui-button-lift); transition: background-color var(--ui-dur-fast) var(--ui-ease); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rv-picker:hover { background: var(--ui-button-hover); }
+.rv-picker:active { background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed)); transition-duration: var(--ui-dur-press); }
+.rv-picker[data-state="open"] { background: var(--ui-button-fill); background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed)); }
+.rv-picker:focus-visible { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); box-shadow: var(--ui-button-lift); }
+.rv-picker svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.rv-picker[data-state="open"] svg { transform: rotate(180deg); }
+/* The picker (M-01 §4): 352 wide (the window's room less 8 a side when narrower), up to six 56 px rows 4 apart.
+   A row: a 48 x 32 preview 8 in, the two lines 8 after it (x 68), a 16 px check slot 8 from the row's end. */
+.rv-picker__menu.bui-menu { width: min(var(--ui-menu-review), var(--radix-dropdown-menu-content-available-width)); max-width: none; }
+.rv-picker__menu .bui-menu__item.rv-picker__row { height: var(--ui-rich-row); }
+.rv-picker__item { display: flex; align-items: center; gap: var(--ui-inline); flex: 1; min-width: 0; }
+.rv-picker__row .bui-menu__label-text { display: flex; }
+.rv-picker__text { display: flex; flex-direction: column; gap: var(--ui-space-4); min-width: 0; flex: 1; }
+.rv-picker__name { font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); color: var(--ui-text); }
+.rv-picker__meta { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-picker__row[data-highlighted] .rv-picker__meta { color: var(--ui-text-muted); }
+/* The preview slot is there from the first paint: a quiet tinted well with the changed layer's glyph. The
+   decoded image fades in over it in the same box (160 ms), so the name beside it never moves. */
+.rv-thumb { position: relative; display: grid; place-items: center; flex: none; width: var(--ui-thumb-w); height: var(--ui-thumb-h); border-radius: var(--ui-radius-control); background: var(--ui-button-fill); overflow: hidden; }
+.rv-thumb__glyph { display: grid; place-items: center; color: var(--ui-text-muted); }
+.rv-thumb__glyph svg { width: var(--ui-icon); height: var(--ui-icon); }
+.rv-thumb__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ui-preview-mat); }
+.rv-thumb__img[data-fade] { animation: bui-fade-in var(--ui-dur) var(--ui-ease); }
+@media (pointer: coarse) {
+  .rv-run__foot .bui-btn, .rv-answers .bui-btn, .rv-picker { min-height: var(--ui-size-44); }
+}
+/* Every change conflicts (C-02 899:1): Reject all is the footer's only key, in the trailing slot. */
+.rv-run__foot[data-single] > * { grid-column: 2; }

@@ -1,0 +1,29 @@
+{
+  "name": "link-terms",
+  "description": "Rich text: link a phrase inside a sentence, leave the rest alone.",
+  "fixture": "<Screen name=\"Sign up\" device=\"phone\"><Text name=\"Legal\" x=24 y=700 w=345 size=13 fill=\"#5C5C5C\">By continuing you agree to the Terms of Service.</Text></Screen>",
+  "scope": [
+    "Legal"
+  ],
+  "prompt": "Link “Terms of Service” to https://example.com/terms.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "textStyled",
+      "layer": "Legal",
+      "text": "Terms of Service",
+      "link": "https://example.com/terms",
+      "restUnchanged": true
+    },
+    {
+      "check": "unchanged",
+      "layer": "Legal",
+      "path": "text.characters"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01" 0;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: default; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; }
+ul, ol { list-style: none; }
+::selection { background: var(--ui-text-selection); }
+/* Interface text entry: blue caret and selection (DS-06); the canvas text editor keeps its own. */
+:is(input, textarea) { caret-color: var(--ui-focus-color); }
+:is(input, textarea)::selection { background: var(--ui-text-selection); color: inherit; }
+
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+
+.u-row-metric { position: absolute; visibility: hidden; height: var(--ui-row); pointer-events: none; }
+.u-mono { font-family: var(--ui-font-mono); }
+.u-muted { color: var(--ui-text-muted); }
+.u-num { font-variant-numeric: tabular-nums; }
+.u-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.u-sr-only {
+  position: absolute; width: var(--ui-line); height: var(--ui-line); padding: 0; margin: calc(-1 * var(--ui-line));
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Thin, quiet scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--ui-border) transparent; }
+*::-webkit-scrollbar { width: var(--ui-size-10); height: var(--ui-size-10); }
+*::-webkit-scrollbar-thumb { background: var(--ui-border); border-radius: var(--ui-size-8); border: var(--ui-size-3) solid transparent; background-clip: content-box; }

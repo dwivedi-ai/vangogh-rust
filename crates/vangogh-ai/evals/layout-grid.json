@@ -1,0 +1,46 @@
+{
+  "name": "layout-grid",
+  "description": "A desktop page without a grid: add a 12-column layout grid (gutter 24, margin 80) to the screen, changing nothing else.",
+  "fixture": "<Screen name=\"Home\" device=\"desktop\"><Text name=\"Title\" x=80 y=80 size=48 weight=700 fill=\"#1E1E1E\">Welcome</Text></Screen>",
+  "scope": [
+    "Home"
+  ],
+  "prompt": "Give the Home screen a 12-column layout grid with a 24 px gutter and 80 px margins.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "equals",
+      "layer": "Home",
+      "path": "layoutGrids.0.pattern",
+      "value": "columns"
+    },
+    {
+      "check": "equals",
+      "layer": "Home",
+      "path": "layoutGrids.0.count",
+      "value": 12
+    },
+    {
+      "check": "equals",
+      "layer": "Home",
+      "path": "layoutGrids.0.gutter",
+      "value": 24.0
+    },
+    {
+      "check": "equals",
+      "layer": "Home",
+      "path": "layoutGrids.0.margin",
+      "value": 80.0
+    },
+    {
+      "check": "unchanged",
+      "layer": "Title",
+      "path": "transform"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

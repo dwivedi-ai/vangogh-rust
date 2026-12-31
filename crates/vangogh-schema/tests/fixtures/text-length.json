@@ -1,0 +1,20 @@
+{
+  "lengths": [
+    { "name": "px stays px", "length": 3, "fontSize": 20, "px": 3, "scaledBy3": 9 },
+    { "name": "zero", "length": 0, "fontSize": 16, "px": 0, "scaledBy3": 0 },
+    { "name": "a percentage of the font size", "length": { "value": -2, "unit": "percent" }, "fontSize": 20, "px": -0.4, "scaledBy3": { "value": -2, "unit": "percent" } },
+    { "name": "150% at 32 px", "length": { "value": 150, "unit": "percent" }, "fontSize": 32, "px": 48, "scaledBy3": { "value": 150, "unit": "percent" } }
+  ],
+  "equal": [
+    { "a": { "value": 2, "unit": "percent" }, "b": { "value": 2, "unit": "percent" }, "equal": true },
+    { "a": { "value": 2, "unit": "percent" }, "b": 2, "equal": false },
+    { "a": 2, "b": 2, "equal": true },
+    { "a": 2, "b": 3, "equal": false }
+  ],
+  "lineHeight": [
+    { "name": "150% at 16 px", "lineHeight": { "value": 150, "unit": "percent" }, "fontSize": 16, "px": 24 },
+    { "name": "150% at 32 px", "lineHeight": { "value": 150, "unit": "percent" }, "fontSize": 32, "px": 48 },
+    { "name": "px ignores the size", "lineHeight": 20, "fontSize": 32, "px": 20 },
+    { "name": "Auto", "lineHeight": null, "fontSize": 16, "px": null }
+  ]
+}

@@ -1,0 +1,174 @@
+/* ---------- Components and instances (P5 5.W3) ---------- */
+/* Canvas: mains, sets, instances and the layers inside them are outlined in the component colour (Figma). */
+.cv-outline[data-ds] { stroke: var(--ui-component); }
+.cv-overlay[data-ds] .cv-handle { stroke: var(--ui-component); }
+.cv-overlay[data-ds] [data-handle]:hover .cv-handle { fill: color-mix(in srgb, var(--ui-component) 12%, var(--ui-white)); }
+/* Layers: mains, sets and instances have purple names and icons; the layers inside them have purple icons. */
+.layer-row[data-ds] .layer-row__icon { color: var(--ui-component); }
+.layer-row[data-ds="main"] .layer-row__name { color: var(--ui-component-text); }
+/* Selected, they share the ordinary selected row (studio.css, panels.css); the diamond keeps their identity. */
+/* Canvas name labels of top-level mains, sets and instances: purple, with their glyph. */
+.screen-header[data-ds] .screen-header__name { color: var(--ui-component-text); display: inline-flex; align-items: center; gap: var(--ui-space-3); }
+.screen-header__ds { display: inline-grid; place-items: center; flex: none; color: var(--ui-component); }
+.screen-header__ds svg { width: var(--ui-size-11); height: var(--ui-size-11); }
+/* Design tab: the component section (UI3 order: first). */
+.ds-head { display: flex; align-items: center; gap: var(--ui-space-8); min-width: 0; }
+.ds-head > svg { width: var(--ui-size-16); height: var(--ui-size-16); flex: none; color: var(--ui-component); }
+.ds-head__text { flex: 1; min-width: 0; display: grid; }
+.ds-head__name { font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.ds-head__source { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.ds-head[data-missing] .ds-head__source { color: var(--ui-warning); }
+.ds-head__goto { opacity: 0; }
+.ds-head:hover .ds-head__goto, .ds-head__goto:focus-visible { opacity: 1; }
+.ds-missing { display: grid; gap: var(--ui-space-8); justify-items: start; padding: var(--ui-space-8) var(--ui-space-10); border-radius: var(--ui-radius-control); background: var(--ui-warning-subtle); }
+.ds-missing p, .ds-desc, .ds-changes { margin: 0; line-height: var(--ui-size-16); }
+.ds-desc { color: var(--ui-text-muted); white-space: pre-wrap; }
+.ds-changes { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+/* Grows with its text (Figma shows the whole description), up to 7 lines, then scrolls. */
+.ds-desc-field { resize: none; field-sizing: content; min-height: var(--ui-size-32); max-height: var(--ui-size-128); padding: var(--ui-space-6) var(--ui-space-8); border-radius: var(--ui-radius-control); color: var(--ui-text); font: inherit; line-height: var(--ui-size-16); outline: none; }
+.ds-create { display: inline-flex; }
+.ds-create__more { width: var(--ui-size-16); }
+.ds-create__more svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.ds-return { position: absolute; top: var(--ui-size-12); inset-inline: 0; margin-inline: auto; width: max-content; /* margins centre it: bui-pop-in owns transform */ z-index: var(--ui-z-6); display: flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-3) var(--ui-space-3) var(--ui-space-3) var(--ui-space-4); border-radius: var(--ui-radius-pill); background: var(--ui-component); color: var(--ui-on-accent); box-shadow: var(--ui-shadow-pop); pointer-events: auto; animation: bui-pop-in var(--ui-dur) var(--ui-ease); }
+.ds-return__btn { display: inline-flex; align-items: center; gap: var(--ui-space-6); height: var(--ui-size-26); padding: 0 var(--ui-space-10); border: 0; border-radius: var(--ui-radius-pill); background: none; color: inherit; font: inherit; font-weight: var(--ui-weight-semibold); cursor: default; }
+.ds-return__btn:hover { background: var(--ui-text-alpha-14); }
+.ds-return__btn svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.ds-return .bui-iconbtn { color: var(--ui-on-accent); border-radius: var(--ui-radius-pill); }
+.ds-return .bui-iconbtn:hover { background: var(--ui-text-alpha-14); }
+.cv-size[data-ds] { background: var(--ui-component); }
+/* The + below a selected component set (adds a variant). */
+.ds-add-variant { position: absolute; left: 0; top: 0; width: var(--ui-size-22); height: var(--ui-size-22); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ui-component); color: var(--ui-on-accent); box-shadow: 0 var(--ui-line) var(--ui-size-3) var(--ui-black-alpha-40); pointer-events: auto; cursor: default; transition: filter var(--ui-dur-fast) var(--ui-ease); }
+.ds-add-variant:hover { filter: brightness(1.15); }
+.ds-add-variant:focus-visible { box-shadow: var(--ui-focus); outline: none; }
+.ds-add-variant svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+/* Properties of a main or set; property controls of an instance; a layer's wiring. */
+.props { display: grid; gap: var(--ui-space-2); }
+.props__row { display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-size-28); padding: 0 var(--ui-space-2) 0 var(--ui-space-6); margin: 0 calc(-1 * var(--ui-space-6)); border-radius: var(--ui-radius-control); min-width: 0; cursor: default; }
+.props__row:hover { background: var(--ui-hover); }
+.props__glyph { display: grid; place-items: center; width: var(--ui-size-16); flex: none; color: var(--ui-component); }
+.props__glyph svg { width: var(--ui-size-14); height: var(--ui-size-14); }
+.props__name { flex: 1; min-width: 0; }
+.props__value { max-width: 45%; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.props__edit { opacity: 0; flex: none; }
+.props__row:hover .props__edit, .props__edit:focus-visible, .props__edit[data-state="open"] { opacity: 1; }
+.props__chooser { display: flex; align-items: center; gap: var(--ui-space-6); min-width: 0; width: 100%; height: var(--ui-control); padding: 0 var(--ui-space-8); border: var(--ui-line) solid transparent; border-radius: var(--ui-radius-control); background: var(--ui-canvas); color: var(--ui-text); font: inherit; text-align: left; cursor: default; }
+.props__chooser { transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.props__chooser:hover { background: var(--ui-field-hover); } /* the field family's hover fill, no edge (C-01 749:578) */
+.props__chooser svg { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; color: var(--ui-component); }
+.props__values { display: grid; gap: var(--ui-space-4); }
+.props__value-row { position: relative; display: grid; grid-template-columns: 1fr; gap: var(--ui-space-2); align-items: center; }
+.props__value-row:has(.props__chooser) { grid-template-columns: 1fr var(--ui-size-24); }
+.props__submit { justify-self: end; margin-top: var(--ui-space-4); }
+.iprops { display: grid; gap: var(--ui-space-4); }
+.iprops__row { grid-template-columns: var(--ui-size-88) minmax(0, 1fr); }
+.iprops__toggle { display: inline-flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-control); cursor: default; }
+.iprops__toggle input { accent-color: var(--ui-component); width: var(--ui-size-14); height: var(--ui-size-14); margin: 0; }
+.iprops__nested { display: grid; gap: var(--ui-space-4); padding-top: var(--ui-space-4); }
+.iprops__nested-name { display: flex; align-items: center; gap: var(--ui-space-6); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); }
+.iprops__nested-name svg { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-component); }
+.ds-head__swap { display: inline-flex; align-items: center; gap: var(--ui-space-2); max-width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--ui-weight-semibold); color: var(--ui-text); text-align: left; cursor: default; }
+.ds-head__swap svg { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-text-muted); flex: none; }
+.ds-head__swap:hover svg { color: var(--ui-text); }
+.lprops__row { grid-template-columns: var(--ui-size-64) minmax(0, 1fr); }
+.lprops__pill { display: inline-flex; align-items: center; gap: var(--ui-space-6); height: var(--ui-size-24); padding: 0 0 0 var(--ui-space-8); max-width: 100%; border-radius: var(--ui-radius-control); background: color-mix(in srgb, var(--ui-component) 22%, var(--ui-panel)); color: color-mix(in srgb, var(--ui-component) 35%, var(--ui-text)); justify-self: start; }
+.lprops__pill > svg { width: var(--ui-size-12); height: var(--ui-size-12); flex: none; }
+.lprops__pill .bui-iconbtn { color: inherit; }
+.lprops__apply { display: inline-flex; align-items: center; gap: var(--ui-space-6); justify-self: start; height: var(--ui-size-24); padding: 0 var(--ui-space-8); border: var(--ui-line) dashed var(--ui-border); border-radius: var(--ui-radius-control); background: none; color: var(--ui-text-muted); font: inherit; cursor: default; }
+.lprops__apply:hover, .lprops__apply[data-state="open"] { color: var(--ui-text); border-color: var(--ui-component); }
+.lprops__apply svg { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-component); }
+/* Search fields draw their own focus border; no inner ring. */
+.vpick__search input:focus-visible, .vars__search input:focus-visible { box-shadow: none; outline: none; }
+/* Drag to reorder in the variables table: mode columns by their header, rows by the hover grip. */
+.vtable__th--mode { position: relative; cursor: default; }
+.vtable__th--mode[data-dragging], .vtable__row[data-dragging] { opacity: var(--ui-opacity-0-45); }
+.vtable__th--mode[data-drop]::after { content: ""; position: absolute; top: var(--ui-size-4); bottom: var(--ui-size-4); width: var(--ui-size-2); border-radius: var(--ui-line); background: var(--ui-accent); pointer-events: none; }
+.vtable__th--mode[data-drop="before"]::after { left: calc(-1 * var(--ui-line)); }
+.vtable__th--mode[data-drop="after"]::after { right: calc(-1 * var(--ui-line)); }
+.vtable__row { position: relative; }
+.vtable__row[data-drop]::after { content: ""; position: absolute; left: 0; right: 0; height: var(--ui-size-2); background: var(--ui-accent); pointer-events: none; z-index: var(--ui-z-2); }
+.vtable__row[data-drop="before"]::after { top: calc(-1 * var(--ui-line)); }
+.vtable__row[data-drop="after"]::after { bottom: calc(-1 * var(--ui-line)); }
+.vtable__body[data-dragging] .vtable__row:not([data-selected]):hover { background: var(--ui-panel); }
+/* The grip lives in the row's 8 px inset (never past the row's edge) and takes no width from the name. */
+.vtable__grip { display: grid; place-items: center; width: var(--ui-inline); margin: 0 calc(-1 * var(--ui-inline)) 0 calc(-1 * var(--ui-inline)); flex: none; color: var(--ui-text-muted); cursor: grab; opacity: 0; }
+.vtable__grip svg { width: var(--ui-inline); height: var(--ui-size-12); }
+.vtable__row:hover .vtable__grip { opacity: 1; }
+.vtable__grip:active { cursor: grabbing; }
+/* Drag to reorder properties (hover handle in the left gutter) and a variant property's values. */
+.props__row { position: relative; }
+/* The gutter is under the panel's resize handle: a grip stays above it (pointing at one shows it). */
+.props__grip { position: absolute; left: calc(-1 * var(--ui-size-10)); top: 0; bottom: 0; z-index: var(--ui-z-6); display: grid; place-items: center; width: var(--ui-size-12); color: var(--ui-text-muted); cursor: grab; opacity: 0; }
+.props__grip svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.props__row:hover .props__grip, .props__value-row:hover .props__grip { opacity: 1; }
+.props__grip:active { cursor: grabbing; }
+.props__grip--value { left: calc(-1 * var(--ui-size-14)); }
+.props__row[data-dragging], .props__value-row[data-dragging] { opacity: var(--ui-opacity-0-45); }
+.props[data-dragging] .props__row:hover { background: none; }
+.props__row[data-drop]::after, .props__value-row[data-drop]::after { content: ""; position: absolute; left: 0; right: 0; height: var(--ui-size-2); border-radius: var(--ui-line); background: var(--ui-accent); pointer-events: none; }
+.props__row[data-drop="before"]::after { top: calc(-1 * var(--ui-line)); }
+.props__row[data-drop="after"]::after { bottom: calc(-1 * var(--ui-line)); }
+.props__value-row[data-drop="before"]::after { top: calc(-1 * var(--ui-size-3)); }
+.props__value-row[data-drop="after"]::after { bottom: calc(-1 * var(--ui-size-3)); }
+/* Corrupted / conflicting variants: calm, named, one Select each (never blocking). */
+.props__warnings { display: grid; gap: var(--ui-space-4); margin-bottom: var(--ui-space-6); }
+.props__warning { display: flex; align-items: flex-start; gap: var(--ui-space-8); padding: var(--ui-space-6) var(--ui-space-4) var(--ui-space-6) var(--ui-space-8); border-radius: var(--ui-radius-control); background: color-mix(in srgb, var(--ui-warning) 10%, transparent); color: var(--ui-text); line-height: var(--ui-size-16); }
+.props__warning > svg { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; margin-top: var(--ui-line); color: var(--ui-warning); }
+.props__warning-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.props__warning .bui-btn { flex: none; margin-top: calc(-1 * var(--ui-space-4)); margin-bottom: calc(-1 * var(--ui-space-4)); }
+.cv-overlay .cv-outline[data-kind="slot"] { stroke: var(--ui-slot); stroke-width: 1.5; }
+/* A slot row on an instance: its layer count (orange past its limits) and + Add instances. */
+.iprops__slot { display: flex; align-items: center; gap: var(--ui-space-4); min-width: 0; }
+.iprops__slot-count { flex: 1; min-width: 0; color: var(--ui-text-muted); }
+.iprops__slot-count[data-breach] { color: var(--ui-warning); }
+/* A layer's picture from the server (swap preview, Assets tiles). */
+/* One cell exactly the box's size, so the picture's max 100% is the box (a tall set used to spill out). */
+.node-thumb { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+.node-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.node-thumb:not([data-state="ready"]) img { position: absolute; opacity: 0; }
+.node-thumb[data-state="ready"] img { animation: bui-fade-in var(--ui-dur-fast) var(--ui-ease); }
+.node-thumb__fallback { display: grid; place-items: center; color: var(--ui-text-muted); }
+/* The swap picker's preview: a card beside the list, for the item under the pointer. */
+.vpick { position: relative; }
+.vpick__preview { position: absolute; right: calc(100% + var(--ui-size-8)); top: 0; width: var(--ui-size-200); display: grid; gap: var(--ui-space-6); padding: var(--ui-space-8); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-panel); background: var(--ui-panel); box-shadow: var(--ui-shadow-pop); pointer-events: none; animation: bui-fade-in var(--ui-dur-fast) var(--ui-ease); }
+.vpick__thumb { height: var(--ui-size-140); border-radius: var(--ui-size-4); background: var(--ui-canvas); }
+.vpick__thumb .node-thumb__fallback svg { width: var(--ui-size-20); height: var(--ui-size-20); color: var(--ui-component); }
+.vpick__preview-name { font-weight: var(--ui-weight-semibold); }
+.vpick__preview-desc { color: var(--ui-text-muted); line-height: var(--ui-size-16); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Assets (⌥2), Q-03 737:1: search and view tools directly below the rail, on the left panel's row edges
+   (8 px in from both sides, like the Layers tools); text and glyphs start 16 px in. */
+.assets-tools { display: flex; align-items: center; gap: var(--ui-inline); padding: var(--ui-stack) var(--ui-inline); flex: none; }
+.assets-tools > .bui-input { flex: 1; min-width: 0; }
+/* C-01 789:60: one line and one action, 16 in on every side, 12 apart. */
+.assets-empty { display: grid; justify-items: start; gap: var(--ui-stack); padding: var(--ui-panel-gap); }
+.assets-empty__text { margin: 0; color: var(--ui-text); line-height: var(--ui-size-16); }
+/* Folders of components as a grid of pictures or a list of 40 px rows with 40 × 32 previews. */
+.assets { display: grid; gap: 0; padding: 0 var(--ui-inline) var(--ui-panel-gap); }
+.assets__none { padding: var(--ui-stack) var(--ui-panel-gap); color: var(--ui-text-muted); }
+.assets__section { display: flex; align-items: center; height: var(--ui-control); padding: 0 var(--ui-inline); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.assets__folder-head { display: flex; align-items: center; gap: var(--ui-inline); width: 100%; height: var(--ui-control); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); color: var(--ui-text); font-weight: var(--ui-weight-semibold); text-align: left; transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.assets__folder-head:hover { background: var(--ui-hover); }
+.assets__folder-head svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); transition: transform var(--ui-dur-fast) var(--ui-ease); }
+.assets__folder-head svg[data-open] { transform: rotate(90deg); }
+.assets__items { display: grid; gap: var(--ui-inline); padding: var(--ui-list-gap) var(--ui-inline) var(--ui-inline); }
+.assets[data-view="grid"] .assets__items { grid-template-columns: repeat(auto-fill, minmax(var(--ui-size-84), 1fr)); }
+.assets[data-view="list"] .assets__items { gap: 0; padding: 0; }
+.asset { display: grid; gap: var(--ui-space-4); min-width: 0; padding: 0; border-radius: var(--ui-radius-control); color: var(--ui-text); text-align: left; cursor: grab; transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.asset:active { cursor: grabbing; }
+.asset:focus-visible { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.asset__thumb { aspect-ratio: 1; border-radius: var(--ui-radius-control); background: var(--ui-canvas); padding: var(--ui-space-8); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+/* Hover and an open menu deepen the tile (no edge ring); the asset itself is never tinted. */
+.assets[data-view="grid"] .asset:hover .asset__thumb, .assets[data-view="grid"] .asset[data-state="open"] .asset__thumb { background: linear-gradient(var(--ui-hover), var(--ui-hover)) var(--ui-canvas); }
+.asset__thumb .node-thumb__fallback svg, .asset-details__thumb .node-thumb__fallback svg { width: var(--ui-size-20); height: var(--ui-size-20); color: var(--ui-component); }
+.asset__name { font-size: var(--ui-fs-label); color: var(--ui-text-muted); }
+.assets[data-view="list"] .asset { grid-template-columns: var(--ui-size-40) minmax(0, 1fr); align-items: center; gap: var(--ui-inline); height: calc(var(--ui-row) + var(--ui-inline)); padding: 0 var(--ui-inline); }
+.assets[data-view="list"] .asset:hover { background: var(--ui-hover); }
+.assets[data-view="list"] .asset[data-state="open"] { background: var(--ui-accent-subtle); }
+.assets[data-view="list"] .asset__thumb { aspect-ratio: auto; width: var(--ui-size-40); height: var(--ui-size-32); padding: 0; border: 0; background: none; }
+.assets[data-view="list"] .asset__thumb .node-thumb__fallback svg { width: var(--ui-icon); height: var(--ui-icon); }
+.assets[data-view="list"] .asset__name { font-size: inherit; color: var(--ui-text); }
+.asset-pop { width: var(--ui-size-248); padding: var(--ui-space-12); }
+.asset-details { display: grid; gap: var(--ui-space-8); }
+.asset-details__thumb { height: var(--ui-size-140); border-radius: var(--ui-radius-control); background: var(--ui-canvas); padding: var(--ui-space-12); }
+.asset-details__name { margin: 0; font-weight: var(--ui-weight-semibold); }
+.asset-details__desc { margin: 0; color: var(--ui-text-muted); line-height: var(--ui-size-16); }
+.asset-details__prop { display: grid; grid-template-columns: var(--ui-size-80) minmax(0, 1fr); align-items: center; gap: var(--ui-space-8); color: var(--ui-text-muted); }

@@ -1,0 +1,31 @@
+{
+  "name": "mask-avatar",
+  "description": "Masks: crop a photo to a circle with the circle below it as the mask.",
+  "fixture": "<Screen name=\"Profile\" device=\"phone\"><Frame name=\"Avatar\" x=24 y=80 w=96 h=96><Ellipse name=\"Circle\" x=0 y=0 w=96 h=96 fill=\"#000000\"/><Rect name=\"Photo\" x=0 y=0 w=96 h=96 fill=\"linear-gradient(135deg, #F5A623, #D7373F)\"/></Frame></Screen>",
+  "scope": [
+    "Avatar"
+  ],
+  "prompt": "Crop the photo to a circle: use the circle under it as a mask.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "changed",
+      "layer": "Circle",
+      "path": "mask"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Photo",
+      "path": "fills"
+    },
+    {
+      "check": "looksSame",
+      "layer": "Avatar"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

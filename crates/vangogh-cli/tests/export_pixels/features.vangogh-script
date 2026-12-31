@@ -1,0 +1,64 @@
+# The export pixel test's page (tests/integration/export_pixels.rs): one 180 x 110 white box per
+# feature the canvas draws, six to a row, each named cell:<feature>.
+$page = $1(Page)
+markup.apply {"parent": $page, "markup": <<<}
+<Frame name="Features" x=0 y=0 w=1164 h=988 fill="#D1D5DB">
+<Frame name="cell:side-bottom" x=12 y=12 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=30 w=140 h=50 fill="#EEF2FF" stroke="#1D4ED8" strokeWeights="0 0 3 0"/></Frame>
+<Frame name="cell:side-left-radius" x=204 y=12 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=30 w=140 h=50 radius=10 fill="#FEF3C7" stroke="#B45309" strokeWeights="0 0 0 6"/></Frame>
+<Frame name="cell:side-mixed" x=396 y=12 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=30 w=140 h=50 fill="#ECFDF5" stroke="#047857" strokeWeights="1 6 1 6"/></Frame>
+<Frame name="cell:stroke-outside" x=588 y=12 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=30 w=120 h=50 radius=8 fill="#FFFFFF" stroke="#DB2777" strokeWeight=6 strokeAlign="outside"/></Frame>
+<Frame name="cell:stroke-dashed" x=780 y=12 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=30 w=140 h=50 radius=8 fill="#FFFFFF" stroke="#111827" strokeWeight=2 dash="6 4"/></Frame>
+<Frame name="cell:run-bold-blue" x=972 y=12 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=17 font="Geist" weight=400 fill="#111827">Plain <span weight=700 color="#1473E6">bold blue</span> end</Text></Frame>
+<Frame name="cell:run-italic" x=12 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=20 font="Geist" fill="#111827">Plain <i>italic part</i></Text></Frame>
+<Frame name="cell:whole-italic" x=204 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=20 font="Geist" italic fill="#111827">Italic text</Text></Frame>
+<Frame name="cell:underline-strike" x=396 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=20 font="Geist" fill="#111827"><u>under</u> and <s>struck</s></Text></Frame>
+<Frame name="cell:case-upper" x=588 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=20 font="Geist" case="upper" fill="#111827">upper case</Text></Frame>
+<Frame name="cell:run-size" x=780 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=36 size=14 font="Geist" fill="#111827">small <span size=28>BIG</span> small</Text></Frame>
+<Frame name="cell:list" x=972 y=134 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=14 w=156 resize="autoHeight" size=14 font="Geist" fill="#111827"><li>first item</li>
+<li>second item</li>
+<li>third item</li></Text></Frame>
+<Frame name="cell:para-spacing" x=12 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=14 w=156 resize="autoHeight" size=14 font="Geist" paragraphSpacing=16 fill="#111827">Paragraph one
+Paragraph two
+Paragraph three</Text></Frame>
+<Frame name="cell:truncate" x=204 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=20 w=156 h=40 resize="fixed" size=14 font="Geist" truncate maxLines=2 fill="#111827">This sentence is far too long to fit inside two short lines of this box</Text></Frame>
+<Frame name="cell:align-v-bottom" x=396 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=10 w=156 h=90 resize="fixed" size=16 font="Geist" alignV="bottom" fill="#111827">At the bottom</Text></Frame>
+<Frame name="cell:letter-line" x=588 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=14 w=156 resize="autoHeight" size=14 font="Geist" letterSpacing="10%" lineHeight="180%" fill="#111827">Wide letters and tall lines here</Text></Frame>
+<Frame name="cell:tnum" x=780 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=20 font="Geist" features="tnum" fill="#111827">1111 0000</Text></Frame>
+<Frame name="cell:weight-light" x=972 y=256 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=40 size=22 font="Geist" weight=300 fill="#111827">Light 300</Text></Frame>
+<Frame name="cell:gradient-linear" x=12 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=20 w=140 h=70 radius=8 fill="linear-gradient(90deg, #F97316 0%, #7C3AED 100%)"/></Frame>
+<Frame name="cell:gradient-radial" x=204 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=20 y=20 w=140 h=70 radius=8 fill="radial-gradient(#FDE047 0%, #0EA5E9 100%)"/></Frame>
+<Frame name="cell:shadow" x=396 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=25 w=120 h=55 radius=10 fill="#FFFFFF" shadow="0 6 14 0 #0000004D"/></Frame>
+<Frame name="cell:inner-shadow" x=588 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=25 w=120 h=55 radius=10 fill="#E5E7EB" innerShadow="0 4 8 0 #00000066"/></Frame>
+<Frame name="cell:layer-blur" x=780 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=40 y=25 w=100 h=55 radius=10 fill="#2563EB" blur=8/></Frame>
+<Frame name="cell:blend-multiply" x=972 y=378 w=180 h=110 clip fill="#FFFFFF"><Rect name="a" x=30 y=20 w=80 h=60 fill="#F59E0B"/><Rect name="b" x=70 y=40 w=80 h=60 fill="#3B82F6" blend="multiply"/></Frame>
+<Frame name="cell:opacity" x=12 y=500 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=25 w=120 h=60 fill="#DC2626" opacity=0.4/></Frame>
+<Frame name="cell:mask" x=204 y=500 w=180 h=110 clip fill="#FFFFFF"><Ellipse name="m" x=50 y=15 w=80 h=80 fill="#000000" mask="alpha"/><Rect name="under" x=20 y=20 w=140 h=70 fill="#10B981"/></Frame>
+<Frame name="cell:rotated" x=396 y=500 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=60 y=20 w=60 h=60 fill="#8B5CF6" rotation=30/></Frame>
+<Frame name="cell:smoothing" x=588 y=500 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=40 y=15 w=100 h=80 radius=30 smoothing=1 fill="#0F766E"/></Frame>
+<Frame name="cell:arc" x=780 y=500 w=180 h=110 clip fill="#FFFFFF"><Ellipse name="shape" x=50 y=15 w=80 h=80 fill="#E11D48" start=0 sweep=270 ratio=0.5/></Frame>
+<Frame name="cell:star" x=972 y=500 w=180 h=110 clip fill="#FFFFFF"><Star name="shape" x=50 y=15 w=80 h=80 points=5 inner=0.45 fill="#FACC15" stroke="#92400E" strokeWeight=2/></Frame>
+<Frame name="cell:arrow-line" x=12 y=622 w=180 h=110 clip fill="#FFFFFF"><Line name="shape" x1=20 y1=55 x2=160 y2=55 stroke="#111827" strokeWeight=3 arrow="end"/></Frame>
+<Frame name="cell:boolean" x=204 y=622 w=180 h=110 clip fill="#FFFFFF"><Boolean name="shape" op="subtract" fill="#1E40AF"><Rect name="a" x=30 y=20 w=120 h=70 radius=8/><Ellipse name="b" x=70 y=35 w=40 h=40/></Boolean></Frame>
+<Frame name="cell:clip" x=396 y=622 w=180 h=110 clip fill="#FFFFFF"><Frame name="box" x=30 y=20 w=120 h=70 radius=12 clip fill="#FDE68A"><Ellipse name="big" x=60 y=30 w=100 h=100 fill="#B91C1C"/></Frame></Frame>
+<Frame name="cell:stack" x=588 y=622 w=180 h=110 clip fill="#FFFFFF"><Frame name="row" x=12 y=30 layout="row" gap=8 padding=10 radius=8 fill="#F3F4F6"><Rect name="a" w=40 h=30 fill="#6366F1"/><Rect name="b" w=40 h=30 fill="#22C55E"/><Rect name="c" w=40 h=30 fill="#F43F5E"/></Frame></Frame>
+<Frame name="cell:line-plain" x=780 y=622 w=180 h=110 clip fill="#FFFFFF"><Line name="shape" x1=20 y1=55 x2=160 y2=55 stroke="#111827" strokeWeight=2/></Frame>
+<Frame name="cell:line-vertical" x=972 y=622 w=180 h=110 clip fill="#FFFFFF"><Line name="shape" x1=90 y1=15 x2=90 y2=95 stroke="#DC2626" strokeWeight=4/></Frame>
+<Frame name="cell:mask-row" x=12 y=744 w=180 h=110 clip fill="#FFFFFF"><Frame name="row" x=20 y=15 layout="row"><Ellipse name="m" absolute x=30 y=0 w=80 h=80 fill="#000000" mask="alpha"/><Rect name="a" w=70 h=80 fill="#6366F1"/><Rect name="b" w=70 h=80 fill="#F59E0B"/></Frame></Frame>
+<Frame name="cell:vector-shadows" x=204 y=744 w=180 h=110 clip fill="#FFFFFF"><Star name="shape" x=50 y=12 w=80 h=80 points=5 inner=0.45 fill="#FACC15" shadow="0 4 6 0 #0000004D" innerShadow="2 3 4 1 #92400EB3"/></Frame>
+<Frame name="cell:text-shadow" x=396 y=744 w=180 h=110 clip fill="#FFFFFF"><Text name="word" x=20 y=35 size=30 weight=700 font="Geist" fill="#1D4ED8" stroke="#DC2626" strokeWeight=2 shadow="0 3 4 0 #00000066">Shadow</Text></Frame>
+<Frame name="cell:turned-fraction" x=588 y=744 w=180 h=110 clip fill="#FFFFFF"><Rect name="turned-rect" x=20.25 y=20.375 w=50 h=36 fill="#8B5CF6" rotation=20/><Rect name="skewed-rect" x=100.75 y=18.125 w=50 h=36 fill="#0EA5E9"/><Text name="skewed-text" x=16.25 y=70.625 size=17 font="Geist" fill="#111827">Skewed at a fraction</Text></Frame>
+<Frame name="cell:turned-in-row" x=780 y=744 w=180 h=110 clip fill="#FFFFFF"><Frame name="row" x=20.25 y=30.375 layout="row" gap=12 crossAlign="center"><Rect name="a" w=40 h=40 fill="#6366F1"/><Rect name="turned" w=40 h=40 fill="#F97316" rotation=15/></Frame></Frame>
+<Frame name="cell:gradient-text-shadow" x=972 y=744 w=180 h=110 clip fill="#FFFFFF"><Text name="glow" x=16 y=34 size=30 weight=700 font="Geist" fill="linear-gradient(90deg, #F97316 0%, #DB2777 100%)" shadow="0 3 4 0 #00000066">Sunrise</Text></Frame>
+<Frame name="cell:mask-group" x=12 y=866 w=180 h=110 clip fill="#FFFFFF"><Rect name="m" x=10 y=10 w=160 h=90 fill="linear-gradient(90deg, #000000 0%, #00000000 100%)" mask="alpha"/><Rect name="photo" x=10 y=10 w=160 h=90 fill="#2563EB"/><Rect name="label" x=30 y=35 w=120 h=40 radius=6 fill="#F97316"/></Frame>
+<Frame name="cell:cut-near-fit" x=204 y=866 w=180 h=110 clip fill="#FFFFFF"><Text name="t" x=12 y=12 w=156 h=71 resize="fixed" size=16 font="Geist" lineHeight=24 truncate fill="#111827">One two three four five six seven eight nine ten eleven twelve thirteen fourteen</Text></Frame>
+<Frame name="cell:overlap-row" x=396 y=866 w=180 h=110 clip fill="#FFFFFF"><Frame name="row" x=20 y=25 layout="row" gap=-16><Ellipse name="a" w=56 h=56 fill="#6366F1" stroke="#111827" strokeWeight=3 dash="6 3"/><Ellipse name="b" w=56 h=56 fill="#F59E0B"/><Ellipse name="c" w=56 h=56 fill="#10B981" opacity=0.9/></Frame></Frame>
+<Frame name="cell:spread-vector" x=588 y=866 w=180 h=110 clip fill="#FFFFFF"><Star name="shape" x=50 y=12 w=80 h=80 points=5 inner=0.45 fill="#FACC1599" shadow="0 4 4 4 #0000004D"/></Frame>
+<Frame name="cell:shadow-behind" x=780 y=866 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=25 w=120 h=55 radius=10 fill="#2563EB66" shadow="0 6 10 0 #000000AA behind"/></Frame>
+<Frame name="cell:spread-round" x=972 y=866 w=180 h=110 clip fill="#FFFFFF"><Rect name="shape" x=30 y=25 w=120 h=55 radius=12 fill="#FFFFFF" shadow="0 6 4 8 #00000066"/></Frame>
+</Frame>
+>>>
+# Sheared at quarter pixels: Chrome lays a turned box at whole pixels unless its transform keeps
+# the fraction.
+$sr = $1(Rect[name="skewed-rect"])
+$st = $1(Text[name="skewed-text"])
+node.setGeometry {"items": [{"id": $sr, "transform": {"a": 1, "b": 0, "c": -0.25, "d": 1, "e": 100.75, "f": 18.125}}, {"id": $st, "transform": {"a": 1, "b": 0, "c": -0.25, "d": 1, "e": 16.25, "f": 70.625}}]}

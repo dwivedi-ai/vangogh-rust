@@ -1,0 +1,17 @@
+[package]
+name = "vangogh-tokens"
+description = "vanGogh's design-token interchange: a neutral token model (docs/08 variables), W3C DTCG JSON import/export, and CSS / Tailwind / SwiftUI / Compose exports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+# float_roundtrip: parse JSON numbers correctly rounded, so DTCG numbers round-trip exactly.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

@@ -1,0 +1,5 @@
+<!-- Icon/swap-paints · I-01 master 791:75 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 4L20 4L20 10M20 4L14 10M4 14L4 20L10 20M4 20L10 14M15 14L20 14C20.667 14 21 14.333 21 15L21 20C21 20.667 20.667 21 20 21L15 21C14.333 21 14 20.667 14 20L14 15C14 14.333 14.333 14 15 14Z"/>
+  <path d="M4 3L9 3C9.667 3 10 3.333 10 4L10 9C10 9.667 9.667 10 9 10L4 10C3.333 10 3 9.667 3 9L3 4C3 3.333 3.333 3 4 3Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+</svg>

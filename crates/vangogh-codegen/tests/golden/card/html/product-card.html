@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product card</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      button {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        text-align: inherit;
+        cursor: pointer;
+      }
+
+      .product-card {
+        /* A spread shadow's corners grow round by the spread here; the canvas spreads with a square filter, which keeps their radius. */
+        display: flex;
+        width: 320px;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 24px;
+        background-color: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        font-optical-sizing: none;
+      }
+
+      .hero {
+        height: 160px;
+        flex-shrink: 0;
+        align-self: stretch;
+        background: linear-gradient(120.47deg, #7B61FF 14.64%, #1473E6 85.36%);
+        border-radius: 12px;
+      }
+
+      .van-gogh-pro {
+        flex-shrink: 0;
+        align-self: stretch;
+        font-family: "Geist", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 29px;
+        overflow-wrap: break-word;
+        color: #111111;
+      }
+
+      .design-with-an-ai-that-edits-through-the-same-commands-you-do {
+        flex-shrink: 0;
+        align-self: stretch;
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+        overflow-wrap: break-word;
+        color: #555555;
+      }
+
+      .actions {
+        display: flex;
+        flex-shrink: 0;
+        align-self: stretch;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .text-12-mo {
+        flex-shrink: 0;
+        font-family: "Geist", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 24px;
+        white-space: nowrap;
+        color: #111111;
+      }
+
+      .get-started {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        align-items: center;
+        padding: 12px 20px;
+        background-color: #1473E6;
+        border-radius: 8px;
+      }
+
+      .get-started-2 {
+        display: block;
+        flex-shrink: 0;
+        font-family: "Geist", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 18px;
+        white-space: nowrap;
+        color: #FFFFFF;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="product-card">
+      <div class="hero"></div>
+      <h2 class="van-gogh-pro">vanGogh Pro</h2>
+      <p class="design-with-an-ai-that-edits-through-the-same-commands-you-do">Design with an AI that edits through the same commands you do.</p>
+      <div class="actions">
+        <p class="text-12-mo">$12/mo</p>
+        <button class="get-started" type="button">
+          <span class="get-started-2">Get started</span>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

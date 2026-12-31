@@ -1,0 +1,377 @@
+{
+  "$extensions": {
+    "vangogh": {
+      "collections": [
+        {
+          "id": "Tokens",
+          "name": "Tokens",
+          "modes": [
+            {
+              "id": "Default",
+              "name": "Default"
+            }
+          ],
+          "defaultMode": "Default"
+        }
+      ]
+    }
+  },
+  "font": {
+    "serif": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Serif",
+        "Tiro Devanagari Hindi",
+        "Georgia",
+        "Times New Roman",
+        "serif"
+      ],
+      "$extensions": {
+        "vangogh": {
+          "id": "font/serif",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Instrument Sans",
+        "Inter",
+        "ui-sans-serif",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "vangogh": {
+          "id": "font/sans",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": [
+        "Merriweather",
+        "Tiro Devanagari Hindi",
+        "Georgia",
+        "Times New Roman",
+        "serif"
+      ],
+      "$extensions": {
+        "vangogh": {
+          "id": "font/body",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "SF Mono",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ],
+      "$extensions": {
+        "vangogh": {
+          "id": "font/mono",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "paper": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        0.99607843
+      ],
+      "hex": "#FFFFFE"
+    },
+    "$description": "background — page base",
+    "$extensions": {
+      "vangogh": {
+        "id": "paper",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "dust": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.81960785,
+        0.81960785,
+        0.9137255
+      ],
+      "hex": "#D1D1E9"
+    },
+    "$description": "lavender — card / mesh accent",
+    "$extensions": {
+      "vangogh": {
+        "id": "dust",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.16862746,
+        0.17254902,
+        0.20392157
+      ],
+      "hex": "#2B2C34"
+    },
+    "$description": "headline — strongest",
+    "$extensions": {
+      "vangogh": {
+        "id": "ink",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "ink-2": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.16862746,
+        0.17254902,
+        0.20392157
+      ],
+      "hex": "#2B2C34"
+    },
+    "$description": "paragraph text",
+    "$extensions": {
+      "vangogh": {
+        "id": "ink-2",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "muted": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4509804,
+        0.45490196,
+        0.4745098
+      ],
+      "hex": "#737479"
+    },
+    "$description": "secondary, readable (AA)",
+    "$extensions": {
+      "vangogh": {
+        "id": "muted",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "faint": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5686275,
+        0.5686275,
+        0.58431375
+      ],
+      "hex": "#919195"
+    },
+    "$description": "decorative labels, ticks",
+    "$extensions": {
+      "vangogh": {
+        "id": "faint",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "rule": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.972549,
+        0.972549,
+        0.9843137
+      ],
+      "hex": "#F8F8FB"
+    },
+    "$description": "hairlines",
+    "$extensions": {
+      "vangogh": {
+        "id": "rule",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "rule-strong": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.92941177,
+        0.92941177,
+        0.9647059
+      ],
+      "hex": "#EDEDF6"
+    },
+    "$description": "borders",
+    "$extensions": {
+      "vangogh": {
+        "id": "rule-strong",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "link-rule": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.16862746,
+        0.17254902,
+        0.20392157
+      ],
+      "alpha": 0.32,
+      "hex": "#2B2C34"
+    },
+    "$description": "resting link underline — quiet, but visible",
+    "$extensions": {
+      "vangogh": {
+        "id": "link-rule",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.38431373,
+        0.27450982,
+        0.91764706
+      ],
+      "hex": "#6246EA"
+    },
+    "$description": "Happy Hues purple, used sparingly",
+    "$extensions": {
+      "vangogh": {
+        "id": "accent",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "accent-weak": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.38431373,
+        0.27450982,
+        0.91764706
+      ],
+      "alpha": 0.14,
+      "hex": "#6246EA"
+    },
+    "$extensions": {
+      "vangogh": {
+        "id": "accent-weak",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "tertiary": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.89411765,
+        0.34509805,
+        0.34509805
+      ],
+      "hex": "#E45858"
+    },
+    "$description": "Happy Hues tertiary — the palette's unused swatch",
+    "$extensions": {
+      "vangogh": {
+        "id": "tertiary",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "tertiary-ink": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8117647,
+        0.26666668,
+        0.26666668
+      ],
+      "hex": "#CF4444"
+    },
+    "$description": "same hue, deepened: the raw swatch is only 3.6:1 on paper, which fails AA at meta size. 4.6:1.",
+    "$extensions": {
+      "vangogh": {
+        "id": "tertiary-ink",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "code-bg": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.12156863,
+        0.1254902,
+        0.14509805
+      ],
+      "hex": "#1F2025"
+    },
+    "$description": "dark chip for fenced code blocks",
+    "$extensions": {
+      "vangogh": {
+        "id": "code-bg",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "code-fg": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.88235295,
+        0.88235295,
+        0.9411765
+      ],
+      "hex": "#E1E1F0"
+    },
+    "$extensions": {
+      "vangogh": {
+        "id": "code-fg",
+        "collection": "Tokens"
+      }
+    }
+  }
+}

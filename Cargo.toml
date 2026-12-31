@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = ["crates/vangogh-geometry", "crates/vangogh-schema", "crates/vangogh-doc", "crates/vangogh-commands", "crates/vangogh-io", "crates/vangogh-cli", "crates/vangogh-server", "crates/vangogh-ai", "crates/vangogh-runtime", "crates/vangogh-adapters", "crates/vangogh-render", "crates/vangogh-wasm", "crates/vangogh-layout", "crates/vangogh-codegen", "crates/vangogh-lint", "crates/vangogh-mcp", "crates/vangogh-layout-web", "crates/vangogh-tokens", "crates/vangogh-bench", "crates/vangogh-versions", "crates/vangogh-capture", "crates/vangogh-store"]
+
+[workspace.package]
+authors = ["Ankit Dwivedi"]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.94"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+# float_roundtrip: parse JSON numbers correctly rounded everywhere (shared float fixtures compare exactly;
+# vangogh-tokens enabled it, so it was already on in workspace builds and off in crate-scoped ones).
+serde_json = { version = "1", features = ["float_roundtrip"] }
+thiserror = "2"
+schemars = "1"
+ts-rs = { version = "12", features = ["serde-json-impl"] }
+time = { version = "0.3", features = ["formatting", "parsing", "macros", "serde"] }
+ulid = { version = "3", features = ["serde"] }
+proptest = "1"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures = "0.3"
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+vangogh-schema = { path = "crates/vangogh-schema" }
+vangogh-geometry = { path = "crates/vangogh-geometry" }
+vangogh-doc = { path = "crates/vangogh-doc" }
+vangogh-commands = { path = "crates/vangogh-commands" }
+vangogh-io = { path = "crates/vangogh-io" }
+vangogh-runtime = { path = "crates/vangogh-runtime" }
+vangogh-adapters = { path = "crates/vangogh-adapters" }
+vangogh-ai = { path = "crates/vangogh-ai" }
+vangogh-render = { path = "crates/vangogh-render" }
+vangogh-layout = { path = "crates/vangogh-layout" }
+vangogh-tokens = { path = "crates/vangogh-tokens" }
+reqwest = { version = "0.13", features = ["json", "stream"] }
+tempfile = "3"
+sha2 = "0.10"
+base64 = "0.22"
+imagesize = "0.14"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[profile.dev]
+debug = "line-tables-only"
+incremental = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The browser's layout module (crates/vangogh-layout-web, `pnpm build:layout`): small over fast.
+[profile.wasm-layout]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"

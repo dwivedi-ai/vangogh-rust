@@ -1,0 +1,63 @@
+{
+  "name": "ds-profile",
+  "description": "On the reference design system: a profile form.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Profile\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Profile"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design a profile page: the person's avatar, name and email fields, a short bio field, and Save (primary) and Cancel.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Profile",
+      "component": "Avatar",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Profile",
+      "component": "TextField",
+      "min": 3
+    },
+    {
+      "check": "instances",
+      "within": "Profile",
+      "component": "Button",
+      "props": {
+        "Kind": "primary"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Profile",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Profile",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Profile"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Profile"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

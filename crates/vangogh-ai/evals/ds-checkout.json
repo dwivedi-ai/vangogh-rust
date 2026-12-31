@@ -1,0 +1,75 @@
+{
+  "name": "ds-checkout",
+  "description": "On the reference design system: a checkout form.",
+  "designSystem": "reference",
+  "fixture": "<Screen name=\"Checkout\" device=\"desktop\" layout=\"vertical\" padding=\"{space/stack/xl} {space/gutter}\" gap=\"{space/stack/md}\" fill=\"{color/bg/canvas}\"/>",
+  "scope": [
+    "Checkout"
+  ],
+  "skill": "on-system-screen",
+  "prompt": "Design a checkout: contact email, shipping address fields, a country select, a 'Save my details' checkbox, a note about delivery times, and 'Pay $24' as the primary action.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "instances",
+      "within": "Checkout",
+      "component": "TextField",
+      "min": 3
+    },
+    {
+      "check": "instances",
+      "within": "Checkout",
+      "component": "Select",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Checkout",
+      "component": "Checkbox",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Checkout",
+      "component": "Callout",
+      "min": 1
+    },
+    {
+      "check": "instances",
+      "within": "Checkout",
+      "component": "Button",
+      "props": {
+        "Kind": "primary"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "libraryShare",
+      "layer": "Checkout",
+      "min": 0.9
+    },
+    {
+      "check": "boundColors",
+      "layer": "Checkout",
+      "min": 1.0
+    },
+    {
+      "check": "noDetached",
+      "layer": "Checkout"
+    },
+    {
+      "check": "lintDelta",
+      "max": 0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "Checkout"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

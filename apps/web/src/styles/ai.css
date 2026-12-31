@@ -1,0 +1,426 @@
+/* Atelier 445:48, 451:433, 465:1 and 527:1. Provider assets retain their native geometry. */
+.pixel-companion,
+.provider-mark[data-provider] {
+  display: inline-block;
+  flex: none;
+  width: var(--ui-icon);
+  aspect-ratio: 1;
+  background: currentColor;
+}
+.pixel-companion {
+  color: var(--ui-ai);
+  mask: url("../assets/pixel-companion.svg") center / contain no-repeat;
+}
+.sess-head__switch {
+  display: inline-flex;
+  gap: var(--ui-inline);
+  align-items: center;
+  border-radius: var(--ui-radius-control);
+  min-width: 0;
+  min-height: var(--ui-control);
+  padding-inline: var(--ui-space-4);
+  font-weight: var(--ui-weight-medium);
+}
+.sess-head__switch:is(:hover,[data-state="open"]) { background: var(--ui-hover); }
+.sess-head__switch svg { width: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.sess-fork-divider__link { text-decoration: underline; }
+
+/* Conversation navigation */
+.sess-list, .sess-list [role="listbox"], .sess-view, .sess-msgs, .sess-cta, .sess-empty, .msg, .composer, .composer__box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sess-view { flex: 1; min-height: 0; }
+.sess-list [role="listbox"] { padding: var(--ui-inline); }
+.sess-row {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--ui-space-4) var(--ui-inline);
+  padding: var(--ui-inset);
+  text-align: start;
+  border-radius: var(--ui-radius-control);
+}
+.sess-row:hover, .msg__fork:hover, .msg__version:hover, .sess-archived-toggle:hover, .sess-cta__btn:hover { background: var(--ui-hover); }
+/* A selected session is a selection, not AI: the selection surface, no bars or edges. */
+.sess-row[data-active] { background: var(--ui-accent-subtle); }
+/* A-09: two lines, so similar titles keep their distinguishing endings. */
+.sess-row__name { font-weight: var(--ui-weight-medium); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.sess-row__time, .sess-row__meta { font-size: var(--ui-fs-label); color: var(--ui-text-muted); }
+.sess-row__meta { grid-column: 2 / 4; display: flex; gap: var(--ui-space-4); align-items: center; }
+.sess-row__meta > .u-truncate { flex: 1; min-width: 0; }
+.sess-row__ctx { color: var(--ui-warning); }
+.sess-row[data-archived] { color: var(--ui-text-muted); }
+.sess-row--skeleton { pointer-events: none; }
+.sess-search { padding-top: var(--ui-inline); }
+.sess-cta, .sess-empty {
+  align-items: flex-start;
+  text-align: start;
+  gap: var(--ui-inline);
+  color: var(--ui-text-muted);
+  padding: var(--ui-space-24) var(--ui-inset);
+}
+.sess-cta__btn, .sess-archived-toggle, .msg__version, .msg__fork {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-4);
+  min-height: var(--ui-size-24);
+  padding-inline: var(--ui-space-4);
+  border-radius: var(--ui-radius-control);
+}
+.sess-archived-toggle { margin: var(--ui-inset); }
+.msg__version, .msg__fork { border-radius: var(--ui-size-4); } /* 24 px compact controls, like the outcome actions */
+.sess-cta__btn svg, .sess-archived-toggle svg, .msg__version svg, .msg__fork svg, .sess-fork-divider svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.sess-head__controls, .sess-fork-divider, .msg__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-list-gap);
+}
+/* A-09b session header: 48 px under the tab band. The name starts on the 16 px content edge (its
+ * hover fill extends by the inline step); 32 px New and More end with their glyphs on that edge. */
+.sess-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--ui-list-gap);
+  min-height: var(--ui-size-48);
+  padding: 0 var(--ui-inline) 0 var(--ui-panel-gap);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+}
+.sess-head > .sess-head__name, .sess-head > .sess-head__switch, .sess-head > .sess-head__rename { order: 1; font-weight: var(--ui-weight-medium); }
+.sess-head > .sess-head__switch { padding-inline: var(--ui-inline); margin-inline-start: calc(-1 * var(--ui-inline)); flex: 0 1 auto; }
+.sess-head > .sess-head__controls { order: 2; margin-inline-start: auto; flex: none; }
+.sess-head__name, .sess-head__switch, .sess-head__rename { min-width: 0; flex: 1; }
+.sess-head__controls { max-width: 100%; }
+.sess-switch { min-width: var(--ui-size-248); max-width: var(--ui-size-304); }
+.sess-loading { display: grid; place-items: center; padding: var(--ui-panel-gap); }
+
+/* A-09b conversation. One reading size on both sides (Geist Body 16/24); interface lines are
+ * 13/16. 16 px between a request and its reply, 24 px between exchanges; new and short
+ * conversations sit at the bottom, next to the composer. */
+.sess-view {
+  --chat-turn: calc(var(--ui-panel-gap) + var(--ui-inline)); /* 24: between exchanges */
+  --chat-text-col: calc(var(--ui-icon) + var(--ui-inline)); /* 24: text after a 16 px glyph */
+  --chat-gutter: var(--ui-size-10); /* the transcript's stable scrollbar gutter (base.css scrollbar width) */
+}
+.sess-msgs-wrap { flex: 1; min-height: 0; }
+.sess-msgs-wrap > .bui-scroll__viewport { display: flex; flex-direction: column; }
+/* The end edge discounts the scrollbar gutter, so requests end on the composer's edge. */
+.sess-msgs { flex: 1 0 auto; justify-content: flex-end; gap: var(--chat-turn); padding: var(--ui-panel-gap) calc(var(--ui-panel-gap) - var(--chat-gutter)) var(--ui-panel-gap) var(--ui-panel-gap); }
+.sess-fork-divider { border-top: var(--ui-line) solid var(--ui-border); padding-top: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+.msg-exchange { display: flex; flex-direction: column; gap: var(--ui-panel-gap); min-width: 0; }
+.msg { gap: var(--ui-inline); overflow-wrap: anywhere; }
+.msg__text, .msg--user p, .composer__box textarea {
+  white-space: pre-wrap;
+  font-size: var(--ui-size-14);
+  line-height: var(--geist-body-line-height);
+  font-weight: var(--ui-weight-normal);
+}
+.msg__text { color: var(--ui-text); }
+/* The request: same reading size, raised and end-aligned to the composer's edge. */
+.msg--user {
+  align-self: flex-end;
+  max-width: min(100%, var(--ui-size-272));
+  background: var(--ui-header);
+  border-radius: var(--ui-radius-panel);
+  padding: var(--ui-inline) var(--ui-inset);
+  gap: var(--ui-list-gap);
+}
+.msg--user p { max-width: var(--ui-size-248); }
+.msg__foot { flex-wrap: wrap; }
+.msg__skill { color: var(--ui-scope-text); font-weight: var(--ui-weight-medium); }
+/* Sent scope: the cyan scope glyph, then what the request covered (24 px row, 13/16). */
+.msg__scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ui-inline);
+  min-height: var(--ui-row-quiet);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+  font-weight: var(--ui-weight-medium);
+  color: var(--ui-text-muted);
+}
+.msg__scope > svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-scope); }
+.msg__scope-layer { color: inherit; border-radius: var(--ui-size-4); transition: color var(--ui-dur-fast) var(--ui-ease); }
+.msg__scope-layer:hover { color: var(--ui-text); }
+/* Agent identity (violet, AI): companion and provider at attention points only. */
+.msg__agent {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-inline);
+  min-height: var(--ui-row-quiet);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+  font-weight: var(--ui-weight-medium);
+  color: var(--ui-ai-text);
+}
+.run-provenance { display: flex; align-items: center; min-height: var(--ui-row-quiet); padding-inline-start: var(--chat-text-col); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.msg__narration { padding-inline-start: var(--chat-text-col); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); color: var(--ui-text-muted); white-space: pre-wrap; }
+/* The live operation: one reading-size line in the AI's ink. */
+.msg__live { font-size: var(--ui-size-14); line-height: var(--geist-body-line-height); color: var(--ui-ai-text); }
+/* While the AI works, a brighter band sweeps left to right through the text (creator, 2026-12-15).
+   Reduced motion stops the sweep and leaves the AI colour. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .msg__live {
+    width: fit-content;
+    background: linear-gradient(90deg, var(--ui-ai-text) 40%, var(--ui-text) 50%, var(--ui-ai-text) 60%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: live-sweep var(--ui-duration-1400) var(--ui-linear) infinite;
+  }
+  .msg__live::selection { color: var(--ui-text); }
+}
+@keyframes live-sweep { from { background-position-x: 100%; } to { background-position-x: 0%; } }
+.msg__warning { display: flex; align-items: flex-start; gap: var(--ui-inline); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); color: var(--ui-text); }
+.msg__warning svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; margin-block: var(--ui-size-2); color: var(--ui-warning); }
+/* The occasional actions, last in the details: one 24 px row each on the text column, a list gap apart. */
+.msg__foot { flex-direction: column; align-items: flex-start; gap: var(--ui-list-gap); padding-inline-start: var(--chat-text-col); }
+.msg-exchange, .msg-exchange + .sess-fork-divider { animation: chat-in var(--ui-dur) var(--ui-ease) both; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(var(--ui-space-4)); } }
+@media (prefers-reduced-motion: reduce) { .msg-exchange, .msg-exchange + .sess-fork-divider { animation: none; } }
+/* An outstanding request sits on the composer's edges, above it; long requests scroll on their
+ * own while the decision row stays reachable, and the transcript yields space first. */
+.sess-view > .session-requests { flex: 0 1 auto; min-height: 0; max-height: 60%; overflow: auto; padding: var(--ui-inline) var(--ui-panel-gap); }
+/* Empty: directly above the composer, left on the content edge; one example and how to target. */
+.sess-view .sess-empty { align-items: stretch; text-align: start; gap: var(--ui-list-gap); padding: 0; color: var(--ui-text); }
+.sess-empty__hint { font-size: var(--ui-size-14); line-height: var(--geist-body-line-height); }
+
+/* Composer (A-09b): one raised surface 16 px from the panel's edges: the message, scope and mode,
+ * then add, runtime and Send/Stop, on one 8 px rhythm with no divider. Message history scrolls
+ * independently of the draft. */
+.composer {
+  position: relative;
+  flex: none;
+  padding: 0 var(--ui-panel-gap) var(--ui-panel-gap);
+  gap: var(--ui-inline);
+}
+.composer__box {
+  border-radius: var(--ui-radius-panel);
+  /* The field edge is inside the 12/8 insets, so the rows sit 8 px from the outer edge. */
+  padding: calc(var(--ui-inset) - var(--ui-line)) calc(var(--ui-inline) - var(--ui-line)) calc(var(--ui-inline) - var(--ui-line));
+  gap: var(--ui-inline);
+}
+/* Dropping a file is not typing: a dashed edge, no focus halo. */
+.composer__box[data-drop] { border-style: dashed; border-color: var(--ui-focus-color); }
+.composer__text { position: relative; display: flex; align-items: flex-start; gap: var(--ui-inline); padding-inline: var(--ui-inline); }
+.composer__box textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  min-height: var(--ui-size-24);
+  max-height: var(--ui-size-132);
+  resize: none;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+}
+.composer__box textarea:focus-visible { box-shadow: none; }
+.composer__box textarea::placeholder { color: var(--ui-text-muted); }
+.composer__steer { flex: none; }
+
+/* One 32 px row per image or status: a failure never moves the draft. */
+.composer__attachments { display: grid; margin: 0; padding: 0; list-style: none; }
+.composer__attachment, .composer__status {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-inline);
+  min-height: var(--ui-control);
+  min-width: 0;
+  padding-inline: var(--ui-inline);
+  font-size: var(--ui-fs-body);
+  line-height: var(--ui-size-16);
+}
+.composer__attachment > .u-truncate { flex: 1; }
+.composer__attachment-state { display: inline-flex; align-items: center; gap: var(--ui-space-4); flex: none; color: var(--ui-text-muted); }
+.composer__attachment[data-state="failed"] .composer__attachment-state { color: var(--ui-danger); }
+.composer__attachment[data-state="text-only"] .composer__attachment-state { color: var(--ui-review); }
+.composer__attachment-remove, .composer__scope-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ui-size-24);
+  height: var(--ui-size-24);
+  border-radius: var(--ui-radius-control);
+  color: var(--ui-text-muted);
+}
+.composer__attachment-remove:hover { background: var(--ui-hover); color: var(--ui-text); }
+.composer__thumb { width: var(--ui-icon); height: var(--ui-icon); border-radius: var(--ui-space-4); flex: none; background: var(--ui-canvas) center / cover no-repeat; }
+.composer__thumb[data-state="failed"] { outline: var(--ui-line) solid var(--ui-danger); }
+.composer__status > .u-truncate { flex: 1; }
+.composer__status[data-tone="attention"] { color: var(--ui-review); }
+.composer__status[data-tone="info"] { color: var(--ui-text-muted); }
+
+/* Scope and mode share one row; the runtime trigger sits by Send. All 13/16 Interface. */
+.composer__options, .composer__bar { display: flex; align-items: center; min-width: 0; font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.composer__options { justify-content: space-between; gap: var(--ui-list-gap); }
+.composer__bar { gap: var(--ui-inline); }
+/* A-09b: a neutral trigger on the panel surface. Cyan belongs to the scope glyph alone. */
+.composer__scope {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--ui-control);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-weight: var(--ui-weight-medium);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.composer__scope :is(.composer__scope-trigger, .composer__scope-remove) { color: inherit; background: none; }
+.composer__scope:has(.composer__scope-trigger:hover, .composer__scope-trigger[data-state="open"]) { background: color-mix(in srgb, var(--ui-hover), var(--ui-panel)); }
+span.composer__scope:not(:has(button)) { gap: var(--ui-inline); padding-inline: var(--ui-inline); }
+/* Demo: nothing to choose, so the runtime slot is a quiet label, not a control. */
+.composer__runtime[data-demo] { color: var(--ui-text-muted); font-weight: var(--ui-weight-normal); cursor: default; }
+.composer__runtime[data-demo]:hover { background: none; }
+.composer__scope-trigger, .composer__mode, .composer__runtime {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-inline);
+  min-width: 0;
+  min-height: var(--ui-control);
+  padding-inline: var(--ui-inline);
+  border-radius: var(--ui-radius-control);
+  font-weight: var(--ui-weight-medium);
+}
+.composer__scope svg, .composer__mode svg, .composer__runtime svg, .composer__add svg,
+.composer__attachment-remove svg, .composer__scope-remove svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.composer__scope svg { color: var(--ui-text-muted); }
+.composer__scope > svg:first-child, .composer__scope-trigger > svg:first-child { color: var(--ui-scope); }
+.composer__mode { gap: var(--ui-list-gap); }
+.composer__mode svg, .composer__runtime svg { color: var(--ui-text-muted); }
+.composer__scope-remove:hover { background: var(--ui-hover); color: var(--ui-text); }
+.composer__scope[data-removable] .composer__scope-trigger { padding-inline-end: 0; }
+.composer__mode { flex: none; }
+.composer__mode, .composer__runtime, .composer__add { transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.composer__mode:is(:hover, [data-state="open"]), .composer__runtime:is(:hover, [data-state="open"]), .composer__add:is(:hover, [data-state="open"]) { background: var(--ui-hover); }
+.composer__mode[data-mode="apply"] { color: var(--ui-review); }
+.composer__add { display: grid; place-items: center; flex: none; width: var(--ui-control); height: var(--ui-control); border-radius: var(--ui-radius-control); }
+/* One line: the runtime truncates before Send gives way. Its text starts 8 px after Add. */
+.composer__runtime { flex: 0 1 auto; padding-inline: var(--ui-list-gap); margin-inline-start: calc(-1 * var(--ui-list-gap)); color: var(--ui-text-muted); white-space: nowrap; }
+.composer__runtime[data-paid] { color: var(--ui-review); }
+.composer__spacer { flex: 1; }
+.composer__stop { flex: none; }
+/* Primary colour only for an available Send; an empty Send is disabled ink at full opacity. */
+.composer__bar .composer__send:not(:disabled), .quick-prompt__send:not(:disabled) { background: var(--ui-accent); color: var(--ui-on-accent); }
+.composer__bar .composer__send:disabled { color: var(--ui-text-disabled); opacity: 1; }
+.composer .slash { max-height: var(--ui-size-220); overflow: auto; }
+.composer-menu.bui-menu { min-width: min(var(--ui-size-220), var(--radix-dropdown-menu-content-available-width)); }
+.composer-menu__apply .bui-menu__hint, .composer-menu__cost .bui-menu__hint { color: var(--ui-review); }
+
+/* "Next request": provider, model and effort, usage when reported (A-02b 536:3). */
+.next-request.bui-popover {
+  width: min(var(--ui-size-304), var(--radix-popover-content-available-width));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  display: grid;
+  gap: var(--ui-space-4);
+  padding: var(--ui-inline);
+  border-radius: var(--ui-radius-panel);
+}
+.next-request__head { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); padding-inline: var(--ui-space-4); }
+.next-request__head strong { flex: 1; min-width: 0; }
+.next-request__close, .next-request__back { display: grid; place-items: center; width: var(--ui-size-24); height: var(--ui-size-24); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); }
+.next-request__close:hover, .next-request__back:hover { background: var(--ui-hover); color: var(--ui-text); }
+.next-request svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.next-request__list { display: grid; padding-block: var(--ui-space-4); }
+.next-request__list + .next-request__list, .next-request__usage { border-top: var(--ui-line) solid var(--ui-border); }
+.next-request__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-inline);
+  min-height: var(--ui-size-36);
+  padding-inline: var(--ui-inline);
+  border-radius: var(--ui-radius-inner);
+  text-align: start;
+}
+.next-request__row > .u-truncate:first-child { flex: 1; }
+.next-request__row:hover { background: var(--ui-hover); }
+/* DS-07: the chosen option keeps a selection edge, distinct from hover. */
+.next-request__row[aria-pressed="true"] { background: var(--ui-accent-subtle); }
+.next-request__hint { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.next-request__row[data-tone="ready"] :is(.next-request__hint, svg) { color: var(--ui-success); }
+.next-request__row[data-tone="attention"] :is(.next-request__hint, svg) { color: var(--ui-review); }
+.next-request__usage { display: grid; padding: var(--ui-space-4) var(--ui-inline) 0; font-size: var(--ui-fs-label); }
+.next-request__usage > div { display: grid; grid-template-columns: 1fr auto; column-gap: var(--ui-inline); row-gap: var(--ui-space-4); align-items: center; padding-block: var(--ui-space-4); }
+.next-request__usage .usage-meter__bar { grid-column: 1 / -1; grid-row: 2; }
+.next-request__usage > [data-tone="warning"], .next-request__usage > [data-tone="danger"] { color: var(--ui-review); }
+.next-request__confirm { display: grid; gap: var(--ui-inline); padding: var(--ui-inline); }
+.next-request__confirm p { margin: 0; }
+.next-request__paid { color: var(--ui-review); }
+.next-request__actions { display: flex; justify-content: flex-end; gap: var(--ui-inline); }
+
+/* Keyboard-open drawer: 44 px touch targets (A-02b 534:108). */
+@media (pointer: coarse) {
+  /* A-09b narrow: 48 × 44 end controls, 44 px rows; the outer 16 px inset stays. */
+  .composer__add, .composer__bar .bui-iconbtn { width: var(--ui-size-48); height: var(--ui-touch); }
+  .composer__scope, .composer__scope-trigger, .composer__mode, .composer__runtime { min-height: var(--ui-touch); }
+  .sess-head { min-height: var(--ui-size-60); }
+  .msg__scope-layer { min-height: var(--ui-touch); }
+}
+
+/* Selection prompt anchored inside the canvas. */
+.quick-prompt {
+  position: absolute;
+  inset-inline: var(--ui-inset);
+  bottom: var(--ui-size-72);
+  margin-inline: auto;
+  z-index: var(--ui-z-overlay);
+  max-width: var(--ui-size-620);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-inline);
+  padding: var(--ui-inline) var(--ui-inset);
+  background: var(--ui-panel);
+  border: var(--ui-line) solid var(--ui-ai);
+  border-radius: var(--ui-radius-panel);
+  box-shadow: var(--ui-shadow-pop);
+}
+.quick-prompt__route, .quick-prompt__bar { display: flex; align-items: center; gap: var(--ui-inline); flex-basis: 100%; min-width: 0; }
+.quick-prompt .composer__status, .quick-prompt .composer__attachments { flex-basis: 100%; }
+.quick-prompt input { flex: 1; min-width: 0; border: none; outline: none; background: none; }
+.quick-prompt input:focus-visible { box-shadow: none; }
+.quick-prompt input::placeholder { color: var(--ui-text-muted); }
+.quick-prompt__session { max-width: var(--ui-size-132); }
+.quick-prompt__session { font-size: var(--ui-fs-label); flex: 1; }
+.quick-prompt__send, .quick-prompt__close { width: var(--ui-control); height: var(--ui-control); flex: none; display: grid; place-items: center; border-radius: var(--ui-radius-control); }
+.quick-prompt__close:hover { background: var(--ui-hover); }
+.quick-prompt svg { width: var(--ui-icon); height: var(--ui-icon); }
+@media (max-height: --editor-short) {
+  .sess-msgs { gap: var(--ui-inline); }
+  .composer__box textarea { max-height: var(--ui-size-72); }
+  .composer__box { padding: var(--ui-inline); gap: var(--ui-space-4); }
+}
+@container (max-width: --workspace-small) {
+  .quick-prompt__session { display: none; }
+  .quick-prompt .composer__runtime { max-width: var(--ui-size-132); }
+}
+
+/* Pause AI confirmation (D-04): what stops, then what stays. */
+.pause-ai { display: grid; gap: var(--ui-panel-gap); }
+.pause-ai p { margin: 0; }
+.pause-ai__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.pause-ai__list li { display: grid; grid-template-columns: var(--ui-icon) minmax(0, 1fr) minmax(0, auto); align-items: center; gap: var(--ui-inline); min-height: var(--ui-nav-row); font-weight: var(--ui-weight-semibold); }
+.pause-ai__list li > svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-ai); }
+.pause-ai__list li > .u-muted { font-weight: var(--ui-weight-medium); text-align: end; }
+/* Facts beside a dialog decision (Q-04 879:57): an icon and name on the content edge, the value on the right edge. */
+.dialog-facts { display: grid; margin: 0; }
+.dialog-facts > div { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-inline); min-height: var(--ui-control); }
+.dialog-facts dt { display: flex; align-items: center; gap: var(--ui-inline); font-weight: var(--ui-weight-semibold); min-width: 0; }
+.dialog-facts dt svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.dialog-facts dt svg[data-tone="ai"] { color: var(--ui-ai); }
+.dialog-facts dt svg[data-tone="scope"] { color: var(--ui-scope); }
+.dialog-facts dd { margin: 0; color: var(--ui-text-muted); text-align: end; min-width: 0; overflow-wrap: anywhere; }
+
+/* A-05b receipt groups: what survives Undo. */
+.native-receipt__group { margin-block-start: var(--ui-space-6); }
+.native-receipt__group :is(h4, p) { margin: 0; }
+.native-receipt__group h4 { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); }

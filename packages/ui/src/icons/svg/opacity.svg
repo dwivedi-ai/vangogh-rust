@@ -1,0 +1,5 @@
+<!-- Icon/opacity · I-01 master 791:57 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 2C10 6 4.5 11 4.5 14.5C4.5 24 19.5 24 19.5 14.5C19.5 11 14 6 12 2Z"/>
+  <path d="M12 8C6 15.333 6 18.667 12 18Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+</svg>

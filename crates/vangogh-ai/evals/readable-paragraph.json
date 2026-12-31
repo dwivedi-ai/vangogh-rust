@@ -1,0 +1,16 @@
+{
+  "name": "readable-paragraph",
+  "description": "Typography units (UF2.8): line height and letter spacing as percentages of the font size, not px.",
+  "fixture": "<Screen name=\"Article\" device=\"phone\"><Text name=\"Body\" x=24 y=120 w=345 size=16 lineHeight=17 fill=\"#3E3E3E\">Good typography is invisible: the reader never notices the spacing, only that the words are easy to follow from one line to the next.</Text></Screen>",
+  "scope": ["Body"],
+  "prompt": "The Body paragraph feels cramped. Set its line height to 150% and its letter spacing to -1%, as percentages of the font size so they keep working if the size changes.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "equals", "layer": "Body", "path": "text.lineHeight.unit", "value": "percent" },
+    { "check": "range", "layer": "Body", "path": "text.lineHeight.value", "min": 149.5, "max": 150.5 },
+    { "check": "equals", "layer": "Body", "path": "text.letterSpacing.unit", "value": "percent" },
+    { "check": "range", "layer": "Body", "path": "text.letterSpacing.value", "min": -1.01, "max": -0.99 },
+    { "check": "unchanged", "layer": "Body", "path": "text.characters" },
+    { "check": "finished" }
+  ]
+}

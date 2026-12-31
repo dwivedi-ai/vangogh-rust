@@ -1,0 +1,86 @@
+import SwiftUI
+
+struct CardView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ZStack(alignment: .topLeading) {
+                Text(verbatim: "Wi-Fi")
+                    .font(.custom("Geist", size: 16))
+                    .foregroundStyle(Color(red: 0.067, green: 0.067, blue: 0.067))
+                    .fixedSize()
+                Rectangle()
+                    .fill(Color(red: 0.204, green: 0.78, blue: 0.349))
+                    .frame(width: 32, height: 20)
+            }
+            .padding(8)
+            .background(Color.white)
+            .clipped()
+            Card()
+                .frame(width: 160, height: 40)
+            Icon()
+                .frame(width: 160, height: 40)
+            Rectangle()
+                .fill(Color(red: 0.145, green: 0.388, blue: 0.922))
+                .frame(width: 160, height: 40)
+                .background(Color(red: 0.145, green: 0.388, blue: 0.922))
+                .clipped()
+            HStack(alignment: .top, spacing: 4) {
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A switch")
+                    .accessibilityAddTraits(.isToggle)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A checkbox")
+                    .accessibilityAddTraits(.isToggle)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A radio")
+                    .accessibilityAddTraits(.isButton)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A tab")
+                    .accessibilityAddTraits(.isButton)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A menuItem")
+                    .accessibilityAddTraits(.isButton)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("A slider")
+                    .accessibilityAdjustableAction { _ in }
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityLabel("A dialog")
+                    .accessibilityAddTraits(.isModal)
+                Rectangle()
+                    .fill(Color(red: 0.898, green: 0.906, blue: 0.922))
+                    .frame(width: 40, height: 20)
+                    .accessibilityHidden(true)
+            }
+            .frame(width: 358, height: 40, alignment: .topLeading)
+            .clipped()
+        }
+        .padding(16)
+        .frame(width: 390, height: 400, alignment: .topLeading)
+        .background(Color.white)
+        .clipped()
+    }
+}
+
+#Preview {
+    CardView()
+}

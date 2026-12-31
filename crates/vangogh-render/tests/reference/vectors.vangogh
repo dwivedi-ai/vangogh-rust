@@ -1,0 +1,672 @@
+{
+  "derived": 1,
+  "format": "vangogh/0",
+  "nodes": {
+    "0:0": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:0",
+      "index": "V",
+      "kind": "document",
+      "locked": false,
+      "name": "Document",
+      "opacity": 1.0,
+      "parent": null,
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "0:1": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "0:1",
+      "index": "V",
+      "kind": "page",
+      "locked": false,
+      "name": "Page 1",
+      "opacity": 1.0,
+      "page": {
+        "background": {
+          "a": 1.0,
+          "b": 0.11764705926179886,
+          "g": 0.11764705926179886,
+          "r": 0.11764705926179886
+        }
+      },
+      "parent": "0:0",
+      "size": {
+        "h": 0.0,
+        "w": 0.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:1": {
+      "clipsContent": true,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 1.0,
+            "g": 1.0,
+            "r": 1.0
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:1",
+      "index": "V",
+      "kind": "frame",
+      "locked": false,
+      "name": "Vectors",
+      "opacity": 1.0,
+      "parent": "0:1",
+      "screen": {
+        "device": "custom"
+      },
+      "size": {
+        "h": 240.0,
+        "w": 360.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0
+      },
+      "visible": true
+    },
+    "1:2": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:2",
+      "index": "T",
+      "kind": "vector",
+      "locked": false,
+      "name": "Wave",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 23.094010767585036,
+        "w": 240.0
+      },
+      "strokeStyle": {
+        "cap": "round",
+        "dashes": [],
+        "join": "miter"
+      },
+      "strokeWeight": 4.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9019607901573181,
+            "g": 0.45098039507865906,
+            "r": 0.0784313753247261
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 44.45299461620748
+      },
+      "vector": {
+        "regions": [],
+        "segments": [
+          {
+            "end": 1,
+            "start": 0,
+            "tangentEnd": {
+              "x": -40.0,
+              "y": 40.0
+            },
+            "tangentStart": {
+              "x": 40.0,
+              "y": -40.0
+            }
+          },
+          {
+            "end": 2,
+            "start": 1,
+            "tangentEnd": {
+              "x": -40.0,
+              "y": 40.0
+            },
+            "tangentStart": {
+              "x": 40.0,
+              "y": -40.0
+            }
+          }
+        ],
+        "vertices": [
+          {
+            "x": 0.0,
+            "y": 11.54700538379252
+          },
+          {
+            "x": 120.0,
+            "y": 11.54700538379252
+          },
+          {
+            "x": 240.0,
+            "y": 11.54700538379252
+          }
+        ]
+      },
+      "visible": true
+    },
+    "1:3": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.9215686321258545,
+            "g": 0.501960813999176,
+            "r": 0.14901961386203766
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:3",
+      "index": "U",
+      "kind": "vector",
+      "locked": false,
+      "name": "Ring",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 96.0,
+        "w": 96.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 104.0
+      },
+      "vector": {
+        "regions": [
+          {
+            "loops": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "windingRule": "evenodd"
+          }
+        ],
+        "segments": [
+          {
+            "end": 1,
+            "start": 0,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 2,
+            "start": 1,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 3,
+            "start": 2,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 0,
+            "start": 3,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 5,
+            "start": 4,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 6,
+            "start": 5,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 7,
+            "start": 6,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 4,
+            "start": 7,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        "vertices": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 96.0,
+            "y": 0.0
+          },
+          {
+            "x": 96.0,
+            "y": 96.0
+          },
+          {
+            "x": 0.0,
+            "y": 96.0
+          },
+          {
+            "x": 24.0,
+            "y": 24.0
+          },
+          {
+            "x": 24.0,
+            "y": 72.0
+          },
+          {
+            "x": 72.0,
+            "y": 72.0
+          },
+          {
+            "x": 72.0,
+            "y": 24.0
+          }
+        ]
+      },
+      "visible": true
+    },
+    "1:4": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.47058823704719543,
+            "g": 0.615686297416687,
+            "r": 0.1764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:4",
+      "index": "UV",
+      "kind": "vector",
+      "locked": false,
+      "name": "Blob",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 92.6040612287404,
+        "w": 92.61257485876929
+      },
+      "strokeWeight": 2.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 139.38742514123072,
+        "f": 104.0
+      },
+      "vector": {
+        "regions": [
+          {
+            "loops": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "windingRule": "nonzero"
+          }
+        ],
+        "segments": [
+          {
+            "end": 1,
+            "start": 0,
+            "tangentEnd": {
+              "x": 0.0,
+              "y": -24.0
+            },
+            "tangentStart": {
+              "x": 32.0,
+              "y": 0.0
+            }
+          },
+          {
+            "end": 2,
+            "start": 1,
+            "tangentEnd": {
+              "x": 24.0,
+              "y": 4.0
+            },
+            "tangentStart": {
+              "x": 0.0,
+              "y": 32.0
+            }
+          },
+          {
+            "end": 3,
+            "start": 2,
+            "tangentEnd": {
+              "x": -4.0,
+              "y": 24.0
+            },
+            "tangentStart": {
+              "x": -24.0,
+              "y": -4.0
+            }
+          },
+          {
+            "end": 0,
+            "start": 3,
+            "tangentEnd": {
+              "x": -24.0,
+              "y": 0.0
+            },
+            "tangentStart": {
+              "x": 4.0,
+              "y": -24.0
+            }
+          }
+        ],
+        "vertices": [
+          {
+            "x": 44.61257485876929,
+            "y": 0.0
+          },
+          {
+            "x": 92.61257485876929,
+            "y": 48.0
+          },
+          {
+            "x": 36.61257485876929,
+            "y": 92.0
+          },
+          {
+            "x": 0.612574858769289,
+            "y": 40.0
+          }
+        ]
+      },
+      "visible": true
+    },
+    "1:5": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.13725490868091583,
+            "g": 0.6509804129600525,
+            "r": 0.9607843160629272
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:5",
+      "index": "V",
+      "kind": "polygon",
+      "locked": false,
+      "name": "Hexagon",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "polygon": {
+        "pointCount": 6
+      },
+      "size": {
+        "h": 76.0,
+        "w": 76.0
+      },
+      "strokeWeight": 0.0,
+      "strokes": [],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 264.0,
+        "f": 16.0
+      },
+      "visible": true
+    },
+    "1:6": {
+      "clipsContent": false,
+      "cornerRadius": 0.0,
+      "fills": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.24705882370471954,
+            "g": 0.21568627655506134,
+            "r": 0.843137264251709
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "id": "1:6",
+      "index": "VV",
+      "kind": "star",
+      "locked": false,
+      "name": "Star",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "polygon": {
+        "innerRadius": 0.5,
+        "pointCount": 7
+      },
+      "size": {
+        "h": 88.0,
+        "w": 88.0
+      },
+      "strokeStyle": {
+        "cap": "none",
+        "dashes": [],
+        "join": "round"
+      },
+      "strokeWeight": 2.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.1411764770746231,
+            "g": 0.12156862765550613,
+            "r": 0.47843137383461
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 256.0,
+        "f": 112.0
+      },
+      "visible": true
+    },
+    "1:7": {
+      "clipsContent": false,
+      "constraints": {
+        "horizontal": "min",
+        "vertical": "max"
+      },
+      "cornerRadius": 0.0,
+      "fills": [],
+      "id": "1:7",
+      "index": "W",
+      "kind": "line",
+      "line": {
+        "endCap": "arrow",
+        "startCap": "arrow"
+      },
+      "locked": false,
+      "name": "Arrow",
+      "opacity": 1.0,
+      "parent": "1:1",
+      "size": {
+        "h": 0.0,
+        "w": 212.0
+      },
+      "strokeWeight": 2.0,
+      "strokes": [
+        {
+          "color": {
+            "a": 1.0,
+            "b": 0.11764705926179886,
+            "g": 0.11764705926179886,
+            "r": 0.11764705926179886
+          },
+          "opacity": 1.0,
+          "type": "solid",
+          "visible": true
+        }
+      ],
+      "transform": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 20.0,
+        "f": 222.0
+      },
+      "visible": true
+    }
+  }
+}

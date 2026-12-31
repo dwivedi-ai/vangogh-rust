@@ -1,0 +1,49 @@
+{
+  "name": "@vangogh/web",
+  "author": "Ankit Dwivedi",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "theme:export": "node scripts/export-theme.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p . && node scripts/check-imports.mjs && node scripts/check-styles.mjs",
+    "test": "vitest run",
+    "e2e:smoke": "node e2e/editor-smoke.mjs",
+    "e2e:ai": "node e2e/editor-ai.mjs",
+    "e2e:move": "node e2e/editor-move.mjs",
+    "e2e:review": "node e2e/editor-review.mjs",
+    "e2e:large-review": "node e2e/editor-large-review.mjs",
+    "e2e:draft-hits": "node e2e/editor-draft-hits.mjs",
+    "e2e:versions": "node e2e/editor-versions.mjs",
+    "e2e:libraries": "node e2e/editor-libraries.mjs",
+    "e2e:skia": "node e2e/editor-skia.mjs",
+    "e2e:text": "node e2e/editor-text.mjs",
+    "e2e:journey": "node e2e/journey.mjs",
+    "e2e:perf": "node e2e/perf.mjs"
+  },
+  "dependencies": {
+    "@vangogh/engine": "workspace:*",
+    "@vangogh/ui": "workspace:*",
+    "@tanstack/react-query": "^5.104.1",
+    "polygon-clipping": "0.15.7",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^30.1.2",
+    "playwright-core": "^1.63.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.3",
+    "vitest": "^5.0.3"
+  }
+}

@@ -1,0 +1,727 @@
+/* ---------- App layout ---------- */
+.app-layout { display: grid; grid-template-columns: var(--ui-size-248) minmax(0, 1fr); height: var(--ui-viewport-100vh); min-width: 0; }
+.app-main { min-width: 0; overflow: auto; background: var(--ui-panel); }
+
+/* ---------- Sidebar ---------- */
+/* C-01 801:295 rhythm: content x16–232; the workspace row and search pair up (12 apart); navigation and the
+   projects follow one group step each (24: the search's margin and the label's margin over the 8 px gap). */
+.sidebar { background: var(--ui-canvas); border-right: var(--ui-line) solid var(--ui-border); display: flex; flex-direction: column; min-height: 0; padding: var(--ui-space-20) var(--ui-panel-gap); gap: var(--ui-inline); overflow: auto; }
+.sidebar__ws + .sidebar__search { margin-top: var(--ui-list-gap); }
+/* A 48 px row; the mark sits 4 px in and 12 px from the name (Q-01). */
+.sidebar__ws { display: flex; align-items: center; gap: var(--ui-inset); width: 100%; min-height: calc(var(--ui-control) + var(--ui-panel-gap)); padding: 0 var(--ui-space-4); text-align: start; transition: background var(--ui-dur-fast); }
+.sidebar__ws-text { flex: 1; display: flex; flex-direction: column; gap: var(--ui-space-2); min-width: 0; }
+.sidebar__ws-name { font-weight: var(--ui-weight-semibold); font-size: var(--ui-fs-body); }
+.sidebar__ws-path { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.sidebar__ws-chevron { flex: none; width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.sidebar__ws:is(:hover, [data-state="open"]) .sidebar__ws-chevron { color: var(--ui-text); }
+.vangogh-mark { flex: none; width: var(--ui-size-32); height: auto; }
+.sidebar__search {
+  display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); padding: 0 var(--ui-inset); margin: 0 0 calc(var(--ui-section-gap) - var(--ui-inline));
+  border-radius: var(--ui-radius-control); color: var(--ui-text-muted); text-align: left;
+}
+.sidebar__search span:first-of-type { flex: 1; }
+.sidebar__search > svg { width: var(--ui-icon); height: var(--ui-icon); }
+.sidebar__group { display: flex; flex-direction: column; gap: var(--ui-list-gap); }
+/* A section label, not a shouted micro-header: sentence case, the rows' type size, its text on the
+   rows' icon edge and its 32 px action target on the column's right edge (x232, like the rows). */
+.sidebar__label { display: flex; align-items: center; justify-content: space-between; height: var(--ui-control); padding: 0 0 0 var(--ui-inset); margin-top: calc(var(--ui-section-gap) - var(--ui-inline)); color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.sidebar__projects { display: flex; flex-direction: column; gap: var(--ui-list-gap); overflow: auto; min-height: var(--ui-nav-row); flex: 1; margin-top: calc(var(--ui-list-gap) - var(--ui-inline)); }
+/* Rows keep their height; a long project list scrolls instead of squeezing them. */
+.sidebar .side-item { flex: none; height: var(--ui-nav-row); padding-inline: var(--ui-inset); color: var(--ui-text); }
+.sidebar__bottom { display: flex; flex-direction: column; gap: var(--ui-list-gap); padding-top: var(--ui-space-8); border-top: var(--ui-line) solid var(--ui-border); }
+.side-item {
+  display: flex; align-items: center; gap: var(--ui-space-8); height: var(--ui-row); padding: 0 var(--ui-space-8); border-radius: var(--ui-radius-control);
+  color: var(--ui-text-muted); font-weight: var(--ui-weight-medium); text-align: left; width: 100%;
+  transition: background var(--ui-dur-fast), color var(--ui-dur-fast);
+}
+.side-item svg { width: var(--ui-size-16); height: var(--ui-size-16); flex: none; }
+.side-item > .u-truncate { min-width: 0; }
+.side-item:hover { background: var(--ui-hover); color: var(--ui-text); }
+.side-item:active:not([aria-current]) { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+/* "You are here" in navigation lists: a filled pill (pressed surface, distinct from hover) with
+ * primary text at 600 and the icon in the brand accent. Text stays on the strict 7:1 pairing. */
+.side-item[aria-current], .side-item[aria-current]:hover { background: var(--ui-pressed); color: var(--ui-text); font-weight: var(--ui-weight-semibold); }
+.side-item[aria-current] svg { color: var(--ui-accent); } /* restored: the brand accent marks where you are (creator, 2026-12-15) */
+.side-item__wrap { display: contents; }
+.side-item__status { margin-inline-start: auto; flex: none; display: inline-flex; align-items: center; gap: var(--ui-space-4); color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-normal); font-variant-numeric: tabular-nums; }
+.side-item__status[data-tone="ai"] { color: var(--ui-ai-text); }
+.side-item__status[data-tone="ai"]::before { content: ""; width: var(--ui-size-6); height: var(--ui-size-6); border-radius: var(--ui-radius-pill); background: var(--ui-ai); }
+/* Suggestions to review (C-02 889:430): the count alone in readable amber ink, the row's 13/500 type, its figures
+   ending on the row's text edge (12 in). No chip: a pill inside the 6 px row can't be concentric with it. */
+.side-item__badge { margin-inline-start: auto; flex: none; color: var(--ui-review-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); font-variant-numeric: tabular-nums; }
+.side-item--editing, .side-item--editing:hover { background: none; color: var(--ui-text); padding-right: var(--ui-space-4); }
+.side-item__rename { flex: 1; min-width: 0; height: var(--ui-row-quiet); }
+
+/* ---------- Page scaffolding ---------- */
+/* C-02 893:274 page rhythm: a 40 px top inset and gutters, a 40 px heading row, 40 px between page sections and
+   20 px from a heading to its content (sections clearly apart; a heading clearly with its content). */
+.page { --page-section: var(--ui-page-section); --page-heading-gap: var(--ui-page-heading-gap); --page-heading: var(--ui-nav-row); padding: var(--page-section) var(--ui-space-40) var(--ui-space-40); max-width: var(--ui-size-1440); margin: 0 auto; }
+/* Actions share the title's centre line: both sit in the 40 px heading row. */
+.page-header { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--ui-panel-gap); margin-bottom: var(--page-section); }
+.page-header__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ui-list-gap); align-items: flex-start; }
+.page-header__actions { display: flex; flex-wrap: wrap; gap: var(--ui-inline); align-items: center; min-height: var(--page-heading); }
+.page-title { display: flex; align-items: center; min-height: var(--page-heading); font-size: var(--ui-size-26); line-height: var(--geist-title-line-height); font-weight: var(--ui-weight-bold); letter-spacing: var(--geist-title-letter-spacing); overflow-wrap: anywhere; }
+/* A collection's count sits beside its heading in secondary 13 px text (Q-01), not on its own line. */
+.page-header__text:has(.page-count) { flex-direction: row; align-items: center; gap: var(--ui-inset); }
+.page-subtitle:has(.page-count) { font-size: var(--ui-fs-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.page-header__actions .files-toolbar__sp { display: none; }
+.page-header__actions .files-toolbar { margin: 0; }
+.page-title--editable { cursor: text; border-radius: var(--ui-radius-control); padding: 0 var(--ui-space-4); margin-left: calc(-1 * var(--ui-space-4)); }
+.page-title--editable:hover { background: var(--ui-hover); }
+.page-subtitle { color: var(--ui-text-muted); font-size: var(--ui-fs-title); }
+.page-subtitle--editable { text-align: left; border-radius: var(--ui-size-4); padding: var(--ui-space-2) var(--ui-space-4); margin-left: calc(-1 * var(--ui-space-4)); cursor: text; }
+.page-subtitle--editable:hover { background: var(--ui-hover); color: var(--ui-text); }
+/* Folder, file count and recency on one quiet line under the title (Atelier 265:408). */
+.page-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--ui-space-8); row-gap: var(--ui-space-2); color: var(--ui-text-muted); font-size: var(--ui-fs-body); min-width: 0; max-width: 100%; }
+.page-meta > :not(:first-child)::before, .page-meta__facts > * + *::before { content: "·"; margin-inline-end: var(--ui-space-8); }
+/* The facts travel as one group after the folder (C-02 §4): a wrap never starts a line with a separator.
+   The file count lives in the Files tab until the phone's section picker replaces the tabs. */
+.page-meta__facts { display: inline-flex; flex-wrap: wrap; column-gap: var(--ui-space-8); min-width: 0; }
+.page-meta > .page-meta__facts::before { margin-inline-end: 0; } /* the group's own gap spaces its separator */
+.page-meta__count { display: none; }
+.page-meta__count + *::before { content: none; }
+/* The path's text sits on the content edge; its hover fill reaches 4 px past both ends (a pseudo layer), so
+   the target itself never leaves the column. */
+.page-path { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--ui-space-4); min-width: 0; max-width: var(--ui-size-360); color: var(--ui-text); font-family: var(--ui-font); font-size: var(--ui-fs-body); border-radius: var(--ui-radius-control); padding: 0; text-align: start; }
+.page-path::before { content: ""; position: absolute; z-index: var(--ui-z-behind); inset: 0 calc(-1 * var(--ui-space-4)); border-radius: inherit; transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.page-path:hover::before { background: var(--ui-hover); }
+.page-path:active::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.page-path svg { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; color: var(--ui-text-muted); }
+.page-path svg[aria-label] { color: var(--ui-scope); }
+/* Renaming happens in place (C-01 801:1): the field takes the exact type, box and position of the text
+   it edits (no jump in size). The name arrives selected in the soft selection tint; the box is the quiet
+   hover fill, with no edge and no ring. */
+.rename-field {
+  background: var(--ui-hover); border: 0; border-radius: var(--ui-radius-control); outline: none; box-shadow: none;
+  padding: 0 var(--ui-space-4); min-width: 0; width: 100%; color: var(--ui-text); font: inherit;
+}
+.rename-field:focus-visible { box-shadow: none; outline: none; }
+.page-title-input { height: var(--page-heading); font-size: var(--ui-size-26); line-height: var(--geist-title-line-height); font-weight: var(--ui-weight-bold); letter-spacing: var(--geist-title-letter-spacing); margin-left: calc(-1 * var(--ui-space-4)); max-width: var(--ui-size-640); }
+/* File and project names rename in their own type, on their own text start (the field's 4 px inset outside it). */
+.file-card__info .rename-field { height: var(--ui-row-quiet); width: calc(100% + var(--ui-space-4)); margin-inline-start: calc(-1 * var(--ui-space-4)); }
+.file-card[data-compact] .file-card__info .rename-field { height: auto; }
+.side-item__rename { margin-inline-start: calc(-1 * var(--ui-space-4)); }
+.page-subtitle-input { font-size: var(--ui-fs-title); margin-left: calc(-1 * var(--ui-space-4)); max-width: var(--ui-size-640); }
+.tab-count { color: inherit; font-variant-numeric: tabular-nums; font-weight: inherit; } /* the label's ink and weight; the trigger's gap spaces it */
+.project-tabs { display: flex; flex-direction: column; }
+/* C-02 889:430: the heading y40–80, the 28 px location row 4 below it, then the tabs one page section lower
+   (y152): no project exception to the page rhythm. */
+.page-header:has(+ .project-tabs) .page-path { min-height: calc(var(--ui-control) - var(--ui-list-gap)); }
+/* Page tabs are filled pills, each with its section glyph 8 before the label (C-02 §4); no rule under them.
+   The toolbar follows a heading gap below (y204) and the files a heading gap after it (artwork y256). */
+.project-tabs .bui-tabs__list { margin-bottom: var(--page-heading-gap); }
+.project-tabs .bui-tabs__trigger { gap: var(--ui-inline); }
+.project-tabs .bui-tabs__trigger svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); }
+/* Below the desktop width the seven sections stay on one row with an 8 px inset, clear of the content edge. */
+@media (max-width: --toolbar-narrow) { .project-tabs .bui-tabs__list[data-variant="page"] .bui-tabs__trigger { padding-inline: var(--ui-inline); } }
+
+/* ---------- Files toolbar ---------- */
+/* One row of equal-height controls; the selected view takes a quiet surface, without a frame. */
+.files-toolbar { display: flex; align-items: center; gap: var(--ui-inline); margin-block-end: var(--ui-page-heading-gap); }
+.files-toolbar__sp { flex: 1; }
+/* 320 px on a desktop, flexible on narrower windows (Q-01): it gives way down to 200 before the
+   row wraps, so a 1024 window keeps search, filters and view on one line. */
+.files-toolbar__search { flex: 1 1 var(--ui-size-200); max-width: var(--ui-size-320); min-width: min(100%, var(--ui-size-200)); height: var(--ui-control); }
+.files-toolbar .bui-select { width: auto; flex: none; }
+.files-toolbar__view { display: inline-flex; gap: var(--ui-list-gap); }
+.files-toolbar__view .bui-iconbtn[data-active="true"] { background-color: var(--ui-accent-subtle); color: var(--ui-text); }
+.seg { display: inline-flex; gap: var(--ui-space-2); padding: var(--ui-space-2); background: var(--ui-panel); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-control); }
+
+/* ---------- Tiles ---------- */
+/*
+ * Everything that opens something on a workspace page (file cards, compact file rows, list rows,
+ * recent screens) is one click target with one hover and one press. Cards use a stretched link: the
+ * name link's ::after covers the tile, and the tile's own controls sit above it. Retune here.
+ */
+.tile {
+  --tile-fill: transparent; --tile-hover: var(--ui-hover); --tile-press: var(--ui-pressed); --tile-radius: var(--ui-radius-control);
+  position: relative; cursor: pointer; border-radius: var(--tile-radius); background: var(--tile-fill);
+  transition: background var(--ui-dur-fast), box-shadow var(--ui-dur-fast), transform var(--ui-dur-press) var(--ui-ease);
+}
+.tile:hover { background: var(--tile-hover); }
+.tile:active:not(:has(button:active, input)) { background: var(--tile-press); transform: scale(0.99); transition-duration: var(--ui-dur-press); }
+.tile:focus-visible, .tile:has(.file-card__link:focus-visible) { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); box-shadow: none; }
+/* Later in the DOM than the name link, so positioned controls paint above its stretched ::after. */
+.tile button, .tile input { position: relative; }
+.tile[data-renaming] { cursor: default; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tile:active { transform: none; } }
+
+/* ---------- File grid ---------- */
+/* 266 px columns at the desktop width, 24 px between rows (Q-01). Neighbouring files without a
+   preview run as compact rows two columns wide (FileCollection gridRuns). */
+.file-runs { display: flex; flex-direction: column; gap: var(--ui-space-24); }
+.file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-size-232)), 1fr)); gap: var(--ui-space-24) var(--ui-panel-gap); }
+.file-grid[data-compact] { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--ui-size-232) * 2 + var(--ui-panel-gap))), 1fr)); gap: var(--ui-panel-gap); }
+/* A file card is one target (C-01 801:1): its hover and press surface reaches 8 px past the preview and
+   text on every side, with 18 px corners concentric with the 10 px preview; neighbours' surfaces meet in
+   the 16 px gutter. The stretched name link covers the same area. */
+.file-card { display: flex; flex-direction: column; isolation: isolate; --tile-hover: transparent; --tile-press: transparent; --tile-radius: var(--ui-radius-preview); }
+.file-card:not([data-compact])::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--ui-inline)); z-index: var(--ui-z-behind); border-radius: var(--ui-radius-tile); pointer-events: none;
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.file-card:not([data-compact]):hover::before { background: var(--ui-hover); }
+.file-card:not([data-compact]):active:not(:has(button:active, input))::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.file-card:not([data-compact]):has(.file-card__link:focus-visible) { outline: none; }
+.file-card:not([data-compact]):has(.file-card__link:focus-visible)::before { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: var(--ui-focus-offset); }
+.file-card__link { color: inherit; text-decoration: none; outline: none; }
+.file-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.file-card:not([data-compact]) .file-card__link::after { inset: calc(-1 * var(--ui-inline)); border-radius: var(--ui-radius-tile); }
+.file-card__link:focus-visible { box-shadow: none; }
+/* Keyboard focus shows the whole name; the pointer gets it as a tooltip. */
+.file-card__link:focus-visible { white-space: normal; overflow-wrap: anywhere; }
+
+/* 266 × 164 at the desktop column width, with 10 px corners (C-01 795:1). No resting perimeter (P-01). */
+.file-card__thumb { position: relative; aspect-ratio: 266 / 164; border-radius: var(--ui-radius-preview); overflow: hidden; }
+/* Real previews sit on the brand Sky mat (P-01); a file without one is a neutral raised well with a Sky glyph. */
+.thumb { position: relative; width: 100%; height: 100%; background: var(--ui-preview-mat); }
+.thumb__fallback { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ui-header); color: var(--ui-file-glyph); }
+.thumb__fallback:empty { background: none; } /* still loading: the mat holds the box */
+.thumb__fallback svg { width: var(--ui-icon); height: var(--ui-icon); }
+.thumb__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; box-sizing: border-box;
+  object-fit: contain; opacity: 0; transition: opacity var(--ui-duration-160) var(--ui-ease-out); user-select: none;
+}
+.thumb[data-loaded] .thumb__img { opacity: 1; }
+.file-row__thumb .thumb__img { padding: var(--ui-space-3); }
+@media (prefers-reduced-motion: reduce) { .thumb__img { transition: none; } }
+/* The name shares its row with Star and More; the meta below runs the card's full width. */
+.file-card__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: var(--ui-row-quiet) auto; grid-template-areas: "name actions" "meta meta"; align-items: center; column-gap: var(--ui-list-gap); row-gap: var(--ui-list-gap); padding-block: var(--ui-inline) 0; }
+.file-card__text { display: contents; }
+.file-card__text > :first-child { grid-area: name; }
+.file-card__meta { grid-area: meta; }
+.file-card__actions { grid-area: actions; }
+.file-card__name { font-weight: var(--ui-weight-semibold); font-size: var(--ui-fs-title); }
+.file-card__meta { color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); } /* Interface 13/16 (C-01 §3) */
+/* Star and More beside the filename (Q-01): shown on hover and focus, the star kept while starred. */
+.file-card__actions { display: flex; flex: none; gap: var(--ui-space-2); }
+.file-card:not([data-compact]) .file-card__actions .bui-iconbtn { --s: var(--ui-row-quiet); }
+.file-card__star, .file-card__more { opacity: 0; transition: opacity var(--ui-dur-fast), background var(--ui-dur-fast), color var(--ui-dur-fast); }
+.file-card:is(:hover, :focus-within) :is(.file-card__star, .file-card__more), .file-card__star[data-on], .file-card__more[data-state="open"] { opacity: 1; }
+.file-card__star[data-on] { color: var(--ui-warning); }
+.file-card__star[data-on] svg { fill: var(--ui-warning); }
+/* Work on a file: plain text in its semantic colour, ahead of the meta (Q-01). */
+.file-status { display: inline; }
+.file-status > span::after { content: " · "; color: var(--ui-text-muted); }
+.file-status > [data-tone="review"] { color: var(--ui-review-text); font-weight: var(--ui-weight-semibold); }
+.file-status > [data-tone="ai"] { color: var(--ui-ai-text); font-weight: var(--ui-weight-medium); }
+.file-row__name .file-status { color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-normal); white-space: nowrap; }
+.file-row__name .file-status > span:last-child::after { content: none; }
+
+/* Files without a preview: 60 px rows two columns wide after the grid (C-01 801:1), the row itself
+   raised and the miniature a canvas well with the Sky glyph. */
+.file-card[data-compact] { --tile-fill: var(--ui-header); --tile-hover: var(--ui-button-hover); --tile-press: linear-gradient(var(--ui-pressed), var(--ui-pressed)) var(--ui-header); --tile-radius: var(--ui-radius-toolbar); flex-direction: row; align-items: center; gap: var(--ui-inset); height: var(--ui-size-60); padding-inline: var(--ui-inline); }
+.file-card[data-compact] .file-card__thumb { flex: none; aspect-ratio: auto; width: var(--ui-size-56); height: var(--ui-size-36); border-radius: var(--ui-space-4); }
+.file-card[data-compact] .thumb__fallback { background: var(--ui-canvas); }
+.file-card[data-compact] .file-card__info { flex: 1; min-width: 0; grid-template-rows: auto auto; grid-template-areas: "name actions" "meta actions"; row-gap: var(--ui-list-gap); padding: 0; }
+.file-card[data-compact] .file-card__name { font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.file-card[data-compact] .file-card__meta { font-size: var(--ui-fs-label); }
+
+.file-card--skeleton { pointer-events: none; }
+.file-card--skeleton .file-card__thumb { display: block; }
+
+/* ---------- File list ---------- */
+/* File rows (S-02b § 5): an unframed list, rows separated by hairlines; the whole row is one target. */
+.file-list { display: flex; flex-direction: column; }
+.file-row { display: grid; grid-template-columns: var(--ui-size-64) minmax(var(--ui-size-160), 2fr) minmax(var(--ui-size-100), 1fr) var(--ui-size-80) var(--ui-size-110) var(--ui-size-110) var(--ui-size-36); align-items: center; gap: var(--ui-space-12); height: var(--ui-size-64); padding-inline: var(--ui-space-8); border-bottom: var(--ui-line) solid var(--ui-border); --tile-radius: 0; }
+.file-list[data-project="false"] .file-row { grid-template-columns: var(--ui-size-64) minmax(var(--ui-size-160), 2fr) var(--ui-size-80) var(--ui-size-110) var(--ui-size-110) var(--ui-size-36); }
+.file-row:last-child { border-bottom: 0; }
+.file-row--head { height: var(--ui-size-32); border-radius: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); }
+.file-row__thumb { width: var(--ui-size-56); height: var(--ui-size-36); border-radius: var(--ui-space-4); overflow: hidden; }
+.file-row__name { display: flex; align-items: center; gap: var(--ui-space-6); font-weight: var(--ui-weight-medium); min-width: 0; }
+.file-row__staricon { width: var(--ui-size-12); height: var(--ui-size-12); color: var(--ui-warning); fill: var(--ui-warning); flex: none; }
+.file-row__cell { min-width: 0; }
+
+/* ---------- Recent screens (Home) ---------- */
+/* 266 × 64 tiles: an 8 px inset, 12 px corners, a 48 × 32 thumbnail and no nested outlines (Q-01). */
+.recent-screens { display: flex; flex-direction: column; gap: var(--page-heading-gap); margin-block-end: var(--page-section); }
+.recent-screen { --tile-fill: var(--ui-header); --tile-hover: var(--ui-button-hover); --tile-press: linear-gradient(var(--ui-pressed), var(--ui-pressed)) var(--ui-header); --tile-radius: var(--ui-radius-toolbar); display: grid; grid-template-columns: var(--ui-size-48) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--ui-inset); row-gap: var(--ui-list-gap); align-content: center; align-items: center; flex: none; min-width: 0; height: var(--ui-size-64); padding: var(--ui-inline); text-align: left; }
+.recent-screen__thumb { grid-row: span 2; position: relative; width: var(--ui-size-48); height: var(--ui-size-32); border-radius: var(--ui-space-4); overflow: hidden; display: grid; place-items: center; background: var(--ui-preview-mat); }
+.recent-screen__thumb svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-file-glyph); }
+.recent-screen__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity var(--ui-dur); }
+.recent-screen__thumb[data-state="ready"] img { opacity: 1; }
+.recent-screen__name { font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); }
+.recent-screen__meta { grid-column: 2; color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+
+
+.sidebar__ws { text-decoration: none; color: inherit; }
+.sidebar__ws { border-radius: var(--ui-radius-control); }
+.sidebar__ws:is(:hover, [data-state="open"]) { background: var(--ui-hover); }
+.sidebar__ws .vangogh-mark { background: var(--ui-app-tile); border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-inner); width: var(--ui-size-36); height: var(--ui-size-36); padding: var(--ui-space-4); }
+.workspace-menu { display: none; }
+.workspace-drawer { position: fixed; inset-block: 0; inset-inline-start: 0; width: min(100%, var(--ui-size-312)); z-index: var(--ui-z-dialog); }
+.workspace-drawer .sidebar { height: 100%; }
+.create-file { display: flex; }
+.create-file > button:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.create-file > button:last-child { border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: var(--ui-line) solid var(--ui-pressed); padding-inline: var(--ui-inline); }
+.create-file > .bui-btn[data-variant="secondary"]:first-child > svg { color: var(--ui-accent); } /* P-01: secondary while a review waits, the plus keeps the brand */
+.recent-screens__title, .file-heading h2 { display: flex; align-items: center; min-height: var(--ui-control); font-size: var(--ui-fs-heading); font-weight: var(--ui-weight-bold); line-height: var(--geist-title-line-height); letter-spacing: var(--geist-title-letter-spacing); }
+.file-heading { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); margin-block-end: var(--page-heading-gap); flex-wrap: wrap; }
+.file-heading h2 { margin-inline-end: auto; }
+.file-heading .files-toolbar { margin: 0; }
+.file-heading .files-toolbar:only-child { flex: 1; }
+.files-toolbar { flex-wrap: wrap; }
+.file-list, .project-tabs .bui-tabs__list { overflow-x: auto; }
+.file-row { min-width: min-content; }
+.recent-screens__list { display: flex; gap: var(--ui-panel-gap); overflow-x: auto; }
+/* Fit complete tiles in the row, including the gaps between them. */
+.recent-screens { container-type: inline-size; }
+/* The row scrolls sideways: give the (overlay) scrollbar its own lane under the tiles so it never sits on them,
+   and take that lane back from the section gap so the 40 px rhythm to the next heading holds. */
+.recent-screens__list { --columns: 4; scroll-snap-type: inline proximity; padding-block-end: var(--ui-panel-gap); margin-block-end: calc(-1 * var(--ui-panel-gap)); }
+/* Tiles keep their column width when there are fewer of them (no stretching to fill the row). */
+.recent-screens__list .recent-screen {
+  flex: 0 0 calc((100% + var(--ui-panel-gap)) / var(--columns) - var(--ui-panel-gap));
+  scroll-snap-align: start;
+}
+@container (max-width: --workspace-narrow) { .recent-screens__list { --columns: 3; } }
+@container (max-width: --workspace-small) { .recent-screens__list { --columns: 2; } }
+/* One tile and a sliver of the next, so the row reads as scrollable. */
+@container (max-width: --screen-tile) { .recent-screens__list { --columns: 1.2; } }
+/* Home · Ready for review (vanGogh redesign 7:91, 10:101): a 24/32 heading with its count as quiet text, the
+   pager and All sessions on the right, 16 above one row of equal 112 px cards, 16 apart, 12 px corners. */
+.review-queue { display: flex; flex-direction: column; gap: var(--ui-panel-gap); margin-block-end: var(--page-section); }
+.review-queue__head { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-control); }
+.review-queue__title { display: flex; align-items: baseline; gap: var(--ui-inset); margin-inline-end: auto; min-width: 0; font-size: var(--ui-fs-heading); font-weight: var(--ui-weight-bold); line-height: var(--geist-title-line-height); letter-spacing: var(--geist-title-letter-spacing); }
+.review-queue__count { color: var(--ui-text-muted); font-weight: var(--ui-weight-medium); }
+.review-queue__pager { display: flex; gap: var(--ui-inline); }
+.review-queue__all.bui-btn, .review-card__key.bui-btn, .session-detail__actions .bui-btn { text-decoration: none; gap: var(--ui-inline); }
+.review-queue__all.bui-btn { padding-inline: var(--ui-space-4); font-weight: var(--ui-weight-semibold); }
+.review-queue__all svg, .review-card__key svg, .session-detail__review svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+/* Paging keys are 32 px squares on the button fill (10:107). */
+:is(.review-queue__pager, .sessions-page__pager) .bui-btn { width: var(--ui-control); min-width: 0; padding: 0; justify-content: center; }
+.review-queue__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-panel-gap); }
+.review-queue__cards[data-per-page="1"] { grid-template-columns: minmax(0, 1fr); }
+.review-card { display: flex; align-items: center; gap: var(--ui-space-20); height: var(--ui-size-112); padding-inline-end: var(--ui-space-20); overflow: hidden; border-radius: var(--ui-radius-toolbar); background: var(--ui-header); }
+.review-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-4); }
+.review-card__title { max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-20); }
+.review-card__where { max-width: 100%; white-space: pre; color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); }
+/* 10:121: title, 4, "project / file", 8, the 32 px key (6 above and below in the 112 card with a two-line title). */
+.review-card__key.bui-btn { margin-block-start: var(--ui-space-4); max-width: 100%; }
+
+/* The night sky behind a session's screen (7:94 portrait 132, 10:116 landscape 184; 112 high): the screen sits
+   right of the foothills, 8 from the top (portrait) or 20 (landscape). Decorative. */
+.session-art { position: relative; flex: none; align-self: stretch; width: var(--ui-size-132); overflow: hidden; background: var(--ui-invitation-surface); }
+.session-art[data-shape="landscape"] { width: var(--ui-size-184); }
+.session-art__sky { position: absolute; inset: 0; display: block; }
+.session-art__stars { fill: var(--ui-brand-sky); }
+.session-art__light { fill: var(--ui-brand-sunflower); }
+.review-card__shot { position: absolute; top: var(--ui-inline); left: var(--ui-size-72); height: var(--ui-size-96); max-width: var(--ui-size-48); object-fit: contain; object-position: top left; border-radius: var(--ui-size-3); animation: bui-fade-in var(--ui-dur) var(--ui-ease); }
+.session-art[data-shape="landscape"] .review-card__shot { top: var(--ui-space-20); left: var(--ui-size-60); width: var(--ui-size-112); height: auto; max-width: none; max-height: var(--ui-size-72); }
+.foothills__sky { fill: var(--ui-brand-sky); }
+.foothills__starry { fill: var(--ui-brand-starry); }
+.foothills__ink { fill: var(--ui-brand-ink); }
+.foothills__companion { fill: var(--ui-ai); }
+.foothills__ready { fill: var(--ui-accent); }
+
+/* All sessions (vanGogh redesign 22:55): a list column and the selected session 32 apart; 36 px controls. */
+.sessions-page__tools { display: flex; align-items: center; gap: var(--ui-inset); }
+.sessions-page__search { width: calc(var(--ui-size-300) + var(--ui-inline)); }
+.sessions-page__project, .sessions-page__sort { flex: none; width: auto; }
+.sessions-page__tools .bui-select, .sessions-page__filters .bui-select { flex: none; width: auto; }
+.sessions-page__browser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(var(--ui-size-360), var(--ui-size-496)); gap: var(--ui-space-32); align-items: start; }
+.sessions-page__list { display: flex; flex-direction: column; gap: var(--ui-panel-gap); min-width: 0; }
+.sessions-page__filters { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-inline); }
+.sessions-page__status { display: flex; gap: var(--ui-space-4); }
+.sessions-page__tab { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--ui-inline); height: var(--ui-size-36); padding-inline: var(--ui-inset); border-radius: var(--ui-radius-control); color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.sessions-page__tab:hover { background: var(--ui-hover); color: var(--ui-text); }
+.sessions-page__tab[aria-pressed="true"] { background: var(--ui-hover); color: var(--ui-text); font-weight: var(--ui-weight-semibold); }
+.sessions-page__tab-count { color: var(--ui-text-muted); font-weight: var(--ui-weight-medium); }
+.sessions-page__groups { display: flex; flex-direction: column; gap: var(--ui-space-20); }
+.sessions-page__none { color: var(--ui-text-muted); padding: var(--ui-panel-gap); }
+.session-group { display: flex; flex-direction: column; gap: var(--ui-space-4); }
+.session-group__head { display: flex; align-items: center; gap: var(--ui-inset); height: var(--ui-size-36); padding-inline: var(--ui-inset); border-radius: var(--ui-radius-control); color: var(--ui-text); }
+.session-group__head:hover { background: var(--ui-hover); }
+.session-group__head > svg:first-child { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+.session-group__name { flex: none; max-width: 60%; font-size: var(--ui-fs-title); font-weight: var(--ui-weight-bold); line-height: var(--ui-size-24); }
+.session-group__rule { flex: 1; height: var(--ui-line); background: var(--ui-border); }
+.session-group__chevron { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); transition: transform var(--ui-duration-120) var(--ui-ease); }
+.session-group__head[aria-expanded="false"] .session-group__chevron { transform: rotate(-90deg); }
+.session-row { display: flex; align-items: center; gap: var(--ui-panel-gap); min-height: var(--ui-size-88); padding-inline: var(--ui-panel-gap); border-radius: var(--ui-radius-toolbar); text-align: start; color: var(--ui-text); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.session-row:hover { background: var(--ui-hover); }
+.session-row[data-selected] { background: color-mix(in srgb, var(--ui-accent) 7%, transparent); box-shadow: inset 0 0 0 var(--ui-size-1-5) var(--ui-accent); }
+.session-row__shot { flex: none; display: grid; place-items: center; width: var(--ui-size-76); height: var(--ui-size-64); overflow: hidden; border-radius: var(--ui-radius-control); background: var(--ui-header); color: var(--ui-text-muted); }
+.session-row__shot[data-shape="portrait"]:has(img) { background: var(--ui-invitation-surface); }
+.session-row__shot > img { max-width: calc(100% - var(--ui-inline)); max-height: calc(100% - var(--ui-space-4)); object-fit: contain; border-radius: var(--ui-size-2); animation: bui-fade-in var(--ui-dur) var(--ui-ease); }
+.session-row__shot > svg { width: var(--ui-icon); height: var(--ui-icon); }
+.session-row__text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--ui-inline) var(--ui-panel-gap); }
+.session-row__title { font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-20); }
+.session-row__meta { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--ui-inline); min-width: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.session-row__state { flex: none; display: inline-flex; align-items: center; gap: var(--ui-inline); font-weight: var(--ui-weight-medium); }
+.session-row__state svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.session-row__state[data-tone="review"] { color: var(--ui-accent); font-weight: var(--ui-weight-semibold); }
+.session-row__state[data-tone="ai"] { color: var(--ui-ai-text); }
+.session-row__dot { width: var(--ui-inline); height: var(--ui-inline); border-radius: 50%; background: currentColor; }
+.session-row__time { white-space: nowrap; color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); }
+.sessions-page__pager { display: flex; align-items: center; gap: var(--ui-inline); padding-inline-start: var(--ui-panel-gap); color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); }
+.sessions-page__pager > span { margin-inline-end: auto; }
+.session-detail { position: sticky; top: var(--ui-panel-gap); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--ui-radius-toolbar); background: var(--ui-header); }
+.session-detail__preview { position: relative; height: var(--ui-size-408); overflow: hidden; background: var(--ui-invitation-surface); }
+.session-detail__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.session-art__far { fill: color-mix(in srgb, var(--ui-brand-starry) 70%, var(--ui-brand-sky)); }
+.session-detail__hills { position: absolute; left: 0; bottom: 0; display: block; }
+.session-detail__shot { position: absolute; top: var(--ui-space-24); left: 50%; translate: -50% 0; max-width: calc(100% - var(--ui-space-48)); max-height: var(--ui-size-360); object-fit: contain; border-radius: var(--ui-radius-control); box-shadow: var(--ui-shadow-float); animation: bui-fade-in var(--ui-dur) var(--ui-ease); }
+.session-detail__body { display: flex; flex-direction: column; gap: var(--ui-space-24); padding: var(--ui-space-24); }
+.session-detail__head { display: flex; flex-direction: column; gap: var(--ui-inline); }
+.session-detail__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: var(--ui-fs-heading); font-weight: var(--ui-weight-bold); line-height: var(--geist-title-line-height); letter-spacing: var(--geist-title-letter-spacing); }
+.session-detail__where { display: flex; align-items: center; gap: var(--ui-inline); min-width: 0; color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); }
+.session-detail__where svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); }
+.session-detail__where svg + span + svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.session-detail__changes { display: flex; flex-direction: column; gap: var(--ui-inset); }
+.session-detail__changes h3 { color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); line-height: var(--ui-size-16); }
+.session-detail__changes ul { display: flex; flex-direction: column; gap: var(--ui-inline); margin: 0; padding: 0; list-style: none; }
+.session-detail__changes li { display: flex; align-items: flex-start; gap: var(--ui-inset); font-size: var(--ui-fs-title); line-height: var(--ui-size-24); }
+.session-detail__changes li > svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); margin-block-start: var(--ui-space-4); color: var(--ui-text-muted); }
+.session-detail__actions { display: flex; gap: var(--ui-inset); }
+.session-detail__actions .bui-btn { --h: var(--ui-size-40); }
+.session-detail__review.bui-btn { flex: 1; justify-content: center; }
+.sessions-page[data-narrow] .sessions-page__browser { grid-template-columns: minmax(0, 1fr); }
+/* Project resources (Components, Skills): a heading and search row, then the collection. */
+.resources { display: flex; flex-direction: column; gap: var(--ui-panel-gap); }
+.resource-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-inline) var(--ui-panel-gap); }
+.resource-head h2 { margin-inline-end: auto; font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); }
+.resource-head { min-height: var(--ui-control); }
+.resource-head__search { flex: 0 1 var(--ui-size-320); min-width: min(100%, var(--ui-size-200)); }
+.resource-head__count { color: var(--ui-text-muted); font-weight: var(--ui-weight-medium); font-size: var(--ui-fs-body); font-variant-numeric: tabular-nums; margin-inline-start: var(--ui-inline); }
+.resource-head__hint { display: inline-flex; align-items: center; gap: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+.resource-head__hint svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-ai); }
+.resource-note { color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+/* Skills (Q-04 845:1): two 536 px columns 40 apart; a group is a 32 px sentence-case heading with its 20 px
+   mark, 8 above its 44 px rows (the action label, the command secondary on the right, a chevron that opens the
+   description in place). Groups stack 40 apart. One column on a phone, rows 64 with the command below. */
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-size-360)), 1fr)); gap: var(--ui-space-40); align-items: start; }
+.skill-group { display: flex; flex-direction: column; gap: var(--ui-inline); min-width: 0; }
+.skill-group__title { display: flex; align-items: center; gap: var(--ui-inset); min-height: var(--ui-control); font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); }
+.skill-group__title svg { flex: none; width: var(--ui-size-20); height: var(--ui-size-20); --ui-icon-weight: var(--ui-icon-stroke-tool); color: var(--ui-ai); }
+.skill-group__title[data-tone="component"] svg { color: var(--ui-component); }
+.skill-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ui-list-gap); }
+.skill-task { border-bottom: var(--ui-line) solid var(--ui-border); overflow-wrap: anywhere; }
+.skill-task__head {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ui-inset); width: 100%; min-height: var(--ui-size-44);
+  text-align: start; color: var(--ui-text); outline: none;
+}
+.skill-task__head::before {
+  content: ""; position: absolute; z-index: var(--ui-z-behind); inset: var(--ui-space-4) calc(-1 * var(--ui-space-4)); border-radius: var(--ui-radius-control);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.skill-task__head:enabled:hover::before { background: var(--ui-hover); }
+.skill-task__head:enabled:active::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.skill-task__head:focus-visible { box-shadow: none; }
+.skill-task__head:focus-visible::before { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.skill-task__head:disabled { cursor: default; }
+.skill-task__label { flex: 1; min-width: 0; font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); }
+.skill-task__command { flex: none; max-width: 50%; color: var(--ui-text-muted); font-size: var(--ui-fs-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-task__head > svg, .skill-task__slot { flex: none; width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.skill-task__head:enabled:hover > svg { color: var(--ui-text); }
+.skill-task__desc { display: flex; flex-direction: column; gap: var(--ui-space-4); padding-block: 0 var(--ui-inset); color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); }
+.skill-task__problem { padding-block: 0 var(--ui-inset); color: var(--ui-danger-text); font-size: var(--ui-fs-body); }
+@media (max-width: --workspace-small) {
+  .skill-task__head { display: grid; grid-template-columns: minmax(0, 1fr) var(--ui-icon); row-gap: var(--ui-space-4); min-height: var(--ui-size-64); padding-block: var(--ui-inset); }
+  .skill-task__command { grid-row: 2; max-width: none; }
+  .skill-task__head > svg, .skill-task__slot { grid-column: 2; grid-row: 1 / span 2; }
+  .resource-head__hint { display: none; }
+}
+/* Components (Q-04 843:1): the specimen is the object. Three 360 px columns 16 apart and 24 between rows; a
+   184 px preview on the neutral canvas with 10 px corners, then a 44 px caption 8 below it (the component mark,
+   name and an arrow; page · library). The whole specimen is one link whose hover reaches 8 past it. */
+.component-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-size-300)), 1fr)); gap: var(--ui-space-24) var(--ui-panel-gap); list-style: none; margin: 0; padding: 0; }
+.component-card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--ui-inline); min-width: 0; color: var(--ui-text); text-decoration: none; outline: none; }
+.component-card::before {
+  content: ""; position: absolute; z-index: var(--ui-z-behind); inset: calc(-1 * var(--ui-inline)); border-radius: var(--ui-radius-tile);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.component-card:hover::before { background: var(--ui-hover); }
+.component-card:active::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.component-card:focus-visible { box-shadow: none; }
+.component-card:focus-visible::before { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.component-card__preview { position: relative; display: grid; place-items: center; height: calc(var(--ui-size-180) + var(--ui-space-4)); overflow: hidden; border-radius: var(--ui-radius-preview); background: var(--ui-canvas); color: var(--ui-text-muted); }
+.component-card__preview svg { width: var(--ui-size-24); height: var(--ui-size-24); --ui-icon-weight: var(--ui-icon-stroke-large); color: var(--ui-component); }
+.component-card__preview img { position: absolute; inset: var(--ui-panel-gap); width: calc(100% - var(--ui-panel-gap) * 2); height: calc(100% - var(--ui-panel-gap) * 2); object-fit: contain; opacity: 0; transition: opacity var(--ui-dur); }
+.component-card__preview[data-state="ready"] img { opacity: 1; }
+.component-card__caption { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: var(--ui-size-24) var(--ui-size-20); align-items: center; column-gap: var(--ui-inline); min-height: var(--ui-size-44); }
+.component-card__icon { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-component); }
+.component-card__name { font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); }
+.component-card__go { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.component-card:hover .component-card__go { color: var(--ui-text); }
+.component-card__meta { grid-column: 1 / -1; display: flex; min-width: 0; column-gap: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-body); }
+.component-card__meta > :not(:first-child)::before { content: "·"; margin-inline-end: var(--ui-inline); }
+@media (max-width: --workspace-small) { .component-card__preview { height: var(--ui-size-160); } }
+.settings__content, .project-tabs, .project-tabs > * { min-width: 0; }
+/* S-02b responsive shell: 24 px gutters on laptop and tablet, 16 px on a phone. */
+@media (max-width: --toolbar-narrow) {
+  .page { padding-inline: var(--ui-space-24); }
+  .settings { column-gap: var(--ui-space-24); }
+}
+@media (max-width: --workspace-narrow) {
+  .app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app-layout > .sidebar { display: none; }
+  /* C-01 823:434 / 809:291: a 56 px band on the canvas colour, 8 in: the sidebar toggle, the workspace name
+     (13/600) and Search, 44 px targets 8 apart. */
+  .workspace-menu { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--ui-tool); padding-inline: var(--ui-inline); background: var(--ui-canvas); }
+  .workspace-menu .bui-iconbtn { --s: var(--ui-touch); flex: none; }
+  .workspace-menu__name { flex: 1; min-width: 0; font-weight: var(--ui-weight-semibold); }
+  .page { padding-block: var(--ui-space-24); }
+  .page-title, .page-title-input { font-size: var(--ui-fs-heading); }
+}
+@media (max-width: --workspace-small) {
+  .page { padding: var(--ui-space-16); }
+  .set-row { flex-direction: column; align-items: start; gap: var(--ui-inline); overflow-wrap: anywhere; }
+  .set-row__control { justify-content: start; max-width: 100%; flex-wrap: wrap; min-width: 0; }
+  .set-row__control .bui-select { width: 100%; }
+  .page-header__text { flex-basis: min-content; }
+  .page-path { max-width: 100%; }
+  /* Settings: a fixed heading and the current section as a 44 px menu trigger (578:1). */
+  /* C-01 809:291: title (Geist Title 24), the section picker, then the groups 24 apart. The title sits 16 over the
+     picker (24 in the frame) so the heading stays closer to its content than sections are to each other. */
+  .settings { grid-template-columns: minmax(0, 1fr); row-gap: var(--ui-page-heading-gap); }
+  .settings__aside { position: static; display: flex; flex-direction: column; gap: var(--ui-panel-gap); }
+  .settings__title { padding: 0; min-height: 0; font-size: var(--ui-fs-heading); line-height: var(--geist-title-line-height); font-weight: var(--ui-weight-bold); }
+  .settings__content .set-row, .settings__content .set-row:has(.set-row__desc) { min-height: 0; }
+  .set-row__control .bui-select, .set-row__control .bui-btn { --h: var(--ui-touch); height: var(--ui-touch); }
+  .status-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ui-stack); row-gap: var(--ui-inline); }
+  .status-card > .bui-btn { grid-column: 2; justify-self: start; --h: var(--ui-touch); }
+  /* C-01 823:434: the project column is one 12 px stack: header (title 24 + 4 + path 24), the page actions
+     (two equal 44 px keys and the 44 px More), the section picker, search, sort and view, the files. */
+  .page { --page-heading: calc(var(--ui-fs-heading) * var(--geist-title-line-height)); }
+  .page-header { flex-direction: column; flex-wrap: nowrap; align-items: stretch; row-gap: var(--ui-stack); }
+  .page-header__text { flex-basis: auto; }
+  .set-row__control:has(> .bui-select) { align-self: stretch; }
+  .set-inline { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .workspace-path { overflow: hidden; overflow-wrap: normal; white-space: nowrap; text-overflow: ellipsis; }
+  /* Home: the create split key spans the column like the project's page actions; a waiting session puts its
+     answer under its text (one grid, no wrapping). */
+  .app-main .page-header__actions > .create-file { flex: 1; min-width: 0; }
+  .app-main .create-file > .bui-btn { --h: var(--ui-touch); }
+  .create-file > .bui-btn:first-child { flex: 1; min-width: 0; justify-content: center; }
+  /* Until the phone review card is drawn: the key takes the text column's width. */
+  .review-card__key.bui-btn { align-self: stretch; justify-content: center; }
+  .file-heading { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--page-heading-gap); }
+  /* C-02 893:154: the folder on its own 24 px line, the count and recency together under it (no separator
+     opens a line); the picker one page section below the actions. */
+  .page-header:has(+ .project-tabs) .page-path { min-height: var(--ui-row-quiet); }
+  .page-meta { flex-direction: column; align-items: flex-start; row-gap: var(--ui-list-gap); }
+  .page-meta > .page-meta__facts::before { content: none; }
+  .page-meta__count { display: inline; }
+  .page-meta__count + *::before { content: "·"; }
+  .page-header__actions { flex-basis: 100%; flex-wrap: nowrap; }
+  .app-main .page-header__actions > .bui-btn { --h: var(--ui-touch); flex: 1 1 0; min-width: 0; justify-content: center; }
+  .app-main .page-header__actions > .bui-iconbtn { --s: var(--ui-touch); flex: none; }
+  .settings__nav { display: none; }
+  .section-menu.settings__menu { display: flex; }
+  .settings__heading { position: absolute; width: var(--ui-line); height: var(--ui-line); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .choice-samples--density { grid-template-columns: minmax(0, 1fr); }
+  .workspace-active__head { flex-wrap: wrap; }
+}
+@media (max-height: --workspace-short) {
+  .page { padding-block: var(--ui-panel-gap); }
+  .sidebar { padding-block: var(--ui-inset); gap: var(--ui-inline); }
+}
+
+/* First run and Not found (Q-04 859:1, 859:155): one 512 px reading column centred in the main area, blocks
+   24 apart: the 64 px mark (or a 32 px compass in the accent), the 32/38 heading 8 over its sentence, the one
+   action, then two 80 px rows for existing work (the pixel artwork, the purpose 16/19 600 over 13, a chevron). */
+.page--center { min-height: 100%; display: grid; place-items: center; }
+.first-run { width: min(calc(var(--ui-size-480) + var(--ui-size-32)), 100%); display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-24); }
+/* The app icon as the sidebar draws it (a dark tile, a quiet edge), scaled: 64 here, 36 on the gates. */
+:is(.first-run, .gate__column) > .vangogh-mark { background: var(--ui-app-tile); border: var(--ui-line) solid var(--ui-border); object-fit: contain; }
+.first-run > .vangogh-mark { width: var(--ui-size-64); height: var(--ui-size-64); padding: var(--ui-space-8); border-radius: var(--ui-radius-panel); }
+.first-run__text { display: flex; flex-direction: column; gap: var(--ui-inline); }
+.first-run__title { font-size: var(--ui-size-26); line-height: var(--geist-title-line-height); font-weight: var(--ui-weight-bold); letter-spacing: var(--geist-title-letter-spacing); }
+.first-run__text > p { color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); }
+.first-run > .bui-btn { text-decoration: none; }
+.first-run__open { align-self: stretch; list-style: none; margin: 0; padding: 0; }
+.first-run__open > li { border-bottom: var(--ui-line) solid var(--ui-border); }
+.first-run__row {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ui-panel-gap); width: 100%; min-height: var(--ui-size-80);
+  text-align: start; color: var(--ui-text); outline: none;
+}
+.first-run__row::before {
+  content: ""; position: absolute; z-index: var(--ui-z-behind); inset: var(--ui-space-4) calc(-1 * var(--ui-space-4)); border-radius: var(--ui-radius-control);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.first-run__row:hover::before { background: var(--ui-hover); }
+.first-run__row:active::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.first-run__row:focus-visible { box-shadow: none; }
+.first-run__row:focus-visible::before { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.first-run__row > img { flex: none; width: var(--ui-size-40); height: var(--ui-size-44); image-rendering: pixelated; }
+.first-run__row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ui-space-4); }
+.first-run__row-text strong { font-size: var(--ui-fs-title); line-height: var(--ui-size-20); font-weight: var(--ui-weight-semibold); }
+.first-run__row-text span { color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.first-run__row > svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.not-found__icon { width: var(--ui-size-32); height: var(--ui-size-32); color: var(--ui-accent); }
+
+.file-pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--ui-panel-gap); padding-block: var(--ui-space-20); }
+.file-pages a { text-decoration: none; }
+
+/* ---------- S-02b: drawer, section trigger, empty collections ---------- */
+.workspace-drawer .sidebar { padding-block: var(--ui-space-16); }
+.workspace-drawer .sidebar .side-item, .workspace-drawer .sidebar__search { min-height: var(--ui-size-44); height: var(--ui-size-44); }
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-drawer[data-state="open"] { animation: drawer-in var(--ui-duration-160) var(--ui-ease-out); }
+}
+@keyframes drawer-in { from { transform: translateX(-100%); } }
+
+/* The current section, and a complete list of them (576:296, 578:1). */
+/* C-01 823:434 / 809:291: the current location, so the filled pill (--ui-pressed), 13/600, 44 high, 8 in like the
+   fields under it. */
+/* C-02 891:265 / 903:485: the trigger is a 44 px filled key, 16 in, the destination's glyph 8 before its
+   600 label and the chevron on the right edge. The list opens 4 below at the trigger's width: 8 in, 44 px
+   rows 4 apart with an 8 px inset, the interface type at 500; the current row is the filled pill at 600
+   with its trailing check (no coloured text). */
+.section-menu {
+  display: flex; align-items: center; gap: var(--ui-inline); width: 100%; min-height: var(--ui-touch); padding-inline: var(--ui-panel-gap);
+  border-radius: var(--ui-radius-control); background: var(--ui-pressed); color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); text-align: start;
+  transition: background var(--ui-dur-fast);
+}
+.section-menu:hover, .section-menu[data-state="open"] { background: var(--ui-key-hover); }
+.section-menu svg { flex: none; width: var(--ui-icon); height: var(--ui-icon); }
+.section-menu > svg:last-child { color: var(--ui-text-muted); }
+.section-menu__icon { display: grid; place-items: center; flex: none; width: var(--ui-icon); height: var(--ui-icon); }
+.section-menu__label { flex: 1; min-width: 0; }
+.section-menu__list { width: var(--radix-dropdown-menu-trigger-width); max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; padding: var(--ui-list-gap); border-radius: var(--ui-radius-panel); } /* + the list's own 4 px: rows 8 in, concentric 14 */
+.section-menu__list [role="group"] { display: flex; flex-direction: column; gap: var(--ui-list-gap); }
+.section-menu__list .bui-menu__item { height: var(--ui-touch); padding-inline: var(--ui-inline); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); }
+.section-menu__list .bui-menu__item[data-kind="option"][data-state="checked"] { background-color: var(--ui-pressed); color: var(--ui-text); } /* navigation: the current pill, also under focus */
+.section-menu__list .bui-menu__item[data-state="checked"] { font-weight: var(--ui-weight-semibold); }
+
+/* One sentence and the first action (S-02b § 6). */
+/* Left on the content edge, 40 px under the heading row: the sentence, then the action (Q-01). */
+.collection-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-16); padding-block: var(--ui-space-40); }
+.collection-empty > p { color: var(--ui-text-muted); font-size: var(--ui-fs-title); font-weight: var(--ui-weight-normal); line-height: var(--ui-size-24); max-width: var(--ui-size-460); }
+.collection-empty .bui-btn { min-height: var(--ui-size-36); text-decoration: none; }
+
+/* A narrowed collection with nothing left keeps its controls above (S-02b § 6). */
+.no-matches { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-16); padding-block: var(--ui-space-16) var(--ui-space-40); }
+.no-matches > p { color: var(--ui-text-muted); font-size: var(--ui-fs-title); }
+.project-tabs__menu { display: none; }
+/* Phone toolbars in every project section: the search spans the column, every control is a 44 px target (Q-04 §9). */
+@media (max-width: --workspace-small) {
+  :is(.project-tabs .act__bar, .resource-head, .screens-toolbar) { flex-wrap: wrap; row-gap: var(--ui-stack); }
+  :is(.psess__search, .asset-search, .resource-head__search, .screens-toolbar__search) { flex: 1 1 100%; max-width: none; }
+  :is(.project-tabs .act__bar, .resource-head, .screens-toolbar) .bui-input { height: var(--ui-touch); }
+  :is(.project-tabs .act__bar, .screens-toolbar) :is(.bui-btn, .bui-select) { --h: var(--ui-touch); height: var(--ui-touch); }
+  :is(.project-tabs .act__bar, .screens-toolbar) :is(.bui-iconbtn, .bui-iconbtn[data-size]) { --s: var(--ui-touch); }
+  .asset-search { flex-basis: 0; }
+  .project-tabs .act__bar .act__sp { display: none; }
+  /* The section title above its full-width search, and row actions stacked: explicit lines, no wrapping. */
+  .resource-head { flex-direction: column; align-items: stretch; }
+  .resource-head .resource-head__search { flex: none; }
+  .screens-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); }
+  :is(.asset-row__actions, .act--log .act-row__actions) { flex-direction: column; align-items: flex-start; }
+  :is(.asset-row__actions, .act--log .act-row__actions) .bui-btn { --h: var(--ui-touch); }
+}
+
+/* Phone (S-02b 576:296): the current section as a menu, 44 px controls and 64 px file rows. */
+@media (max-width: --workspace-small) {
+  .project-tabs__menu { display: flex; margin-block-end: var(--page-heading-gap); }
+  .project-tabs .bui-tabs__list { display: none; }
+  /* C-01 823:434: search on its own row, then the two sorts sharing the width and the 44 px view keys; a grid,
+     so nothing wraps. */
+  .files-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; row-gap: var(--ui-inline); column-gap: var(--ui-inline); margin-block-end: var(--page-heading-gap); }
+  .files-toolbar__search { grid-column: 1 / -1; max-width: none; }
+  .file-card:not([data-compact]) .file-card__thumb { aspect-ratio: auto; height: var(--ui-file-preview); }
+  .files-toolbar .bui-select { width: auto; min-width: 0; }
+  .files-toolbar .bui-select { background: var(--ui-field-fill); }
+  .files-toolbar .bui-select:hover { background: var(--ui-field-hover); }
+  .files-toolbar__view { gap: var(--ui-inline); }
+  .files-toolbar__search { flex-basis: 100%; }
+  .files-toolbar .bui-input { height: var(--ui-size-44); font-size: var(--ui-fs-title); }
+  .files-toolbar .bui-select { height: var(--ui-touch); flex: 1 1 auto; }
+  .file-heading .files-toolbar { flex-basis: 100%; }
+  .files-toolbar__sp { display: none; }
+  .files-toolbar__view .bui-iconbtn { width: var(--ui-touch); height: var(--ui-touch); }
+  .file-list { overflow-x: visible; }
+  .file-row { min-width: 0; }
+  .file-row, .file-list[data-project="false"] .file-row { grid-template-columns: var(--ui-size-64) minmax(0, 1fr) var(--ui-size-44); height: var(--ui-size-64); }
+  .file-row > .file-row__cell, .file-row--head { display: none; }
+}
+
+/*
+ * Control size ladder on workspace pages (the editor keeps its denser ladder). Built on the density
+ * token, so Compact shrinks it too:
+ *   --ui-control (32 · compact 24): inline actions (size sm) and fields, so a row's button and field match
+ *   control + 4 (36 · 28): page actions (size md) · 40 navigation rows · 44 touch and phone.
+ * No 24 px buttons in the default density: they sat next to 40 px rows and read as an afterthought.
+ */
+.app-main .bui-btn { --h: calc(var(--ui-control) + var(--ui-space-4)); padding-inline: var(--ui-space-14); }
+.app-main .bui-btn[data-size="sm"] { --h: var(--ui-control); padding-inline: var(--ui-inset); font-size: var(--ui-fs-body); }
+.app-main .bui-btn[data-size="sm"] svg { width: var(--ui-icon); height: var(--ui-icon); }
+.app-main .bui-iconbtn[data-size="sm"] { --s: var(--ui-control); }
+.app-layout > .sidebar .bui-iconbtn[data-size="sm"] { --s: var(--ui-size-32); }
+/* DS-05: small targets on workspace pages meet the inline-control height. */
+.page-path { min-height: var(--ui-control); border-radius: var(--ui-radius-control); }
+.page-header__actions > .bui-iconbtn { --s: calc(var(--ui-control) + var(--ui-space-4)); }
+/* Settings rows: numbers 48, rows with a description 64. */
+.settings__content .set-row { min-height: var(--ui-size-48); }
+.settings__content .set-row:has(.set-row__desc) { min-height: var(--ui-size-64); }
+
+/* ---------- Activity log (Q-01 711:1) ---------- */
+/* Overrides app.css's shared .act rules for the Activity page and the project Activity tab only
+   (Project sessions reuse .act). Full content width; flat day lists with structural separators;
+   72 px rows: what was asked and its outcome, then where and when. The rest opens inline. */
+/* Q-04 847:1: a 160 px filter and the Export menu on the toolbar row; each day a 32 px heading 20 under the
+   toolbar, days 40 apart. An event is one 72 px target: the 20 px mark, its text on x+36, the outcome in a
+   144 px track and a 32 px chevron, 16 apart, divided below. Opened, its details align on the text. */
+.act--log { max-width: none; gap: 0; }
+.act--log .act__bar { margin-bottom: var(--page-section); }
+.project-tabs .act--log .act__bar { margin-bottom: var(--ui-space-20); }
+.act__filter.bui-select { width: var(--ui-size-160); flex: none; }
+/* The filters belong to the page header (P-01 815:241): 24 under it, the first day 40 under them. */
+.page-header:has(+ .act--log) { margin-bottom: var(--ui-size-24); }
+.act--log .act-day { margin-bottom: var(--page-section); }
+.act--log .act-day__label { display: flex; align-items: center; min-height: var(--ui-control); margin: 0; font-size: var(--ui-fs-title); font-weight: var(--ui-weight-semibold); text-transform: none; letter-spacing: normal; color: var(--ui-text); }
+.act--log .act-list { border: 0; border-radius: 0; background: none; overflow: visible; }
+.act--log .act-row { display: block; padding: 0; border-bottom: var(--ui-line) solid var(--ui-border); }
+.act--log .act-row:last-child { border-bottom: var(--ui-line) solid var(--ui-border); }
+.act--log .act-row__head {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ui-panel-gap); width: 100%; min-height: var(--ui-size-72);
+  padding-block: var(--ui-panel-gap); border-radius: 0; color: var(--ui-text); text-decoration: none; outline: none;
+}
+.act--log .act-row__head::before {
+  content: ""; position: absolute; z-index: var(--ui-z-behind); inset: var(--ui-space-4) calc(-1 * var(--ui-space-4)); border-radius: var(--ui-radius-control);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+.act--log :is(a, button).act-row__head:hover::before { background: var(--ui-hover); }
+.act--log :is(a, button).act-row__head:active::before { background: var(--ui-pressed); transition-duration: var(--ui-dur-press); }
+.act--log .act-row__head:focus-visible { box-shadow: none; }
+.act--log .act-row__head:focus-visible::before { outline: var(--ui-focus-width) solid var(--ui-focus-color); outline-offset: calc(-1 * var(--ui-focus-width)); }
+.act--log .act-row__head:hover .act-row__title { text-decoration: none; }
+.act-row__mark { flex: none; width: var(--ui-size-20); height: var(--ui-size-20); --ui-icon-weight: var(--ui-icon-stroke-tool); color: var(--ui-text-muted); }
+.act-row__mark[data-tone="ai"] { color: var(--ui-ai); }
+.act-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ui-space-4); }
+.act--log .act-row__title { font-size: var(--ui-fs-title); line-height: var(--ui-size-20); font-weight: var(--ui-weight-semibold); }
+.act--log .act-row__quote { font-weight: var(--ui-weight-semibold); }
+.act--log .act-row__meta, .act-row__parts { display: flex; flex-wrap: wrap; column-gap: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-body); line-height: var(--ui-size-16); }
+.act--log .act-row__meta > :not(:first-child)::before, .act-row__parts > :not(:first-child)::before { content: "·"; margin-inline-end: var(--ui-inline); }
+.act-row__outcome { width: var(--ui-size-144); font-weight: var(--ui-weight-semibold); }
+.act-row__chevron { flex: none; display: grid; place-items: center; width: var(--ui-control); height: var(--ui-control); color: var(--ui-text-muted); }
+.act-row__chevron svg { width: var(--ui-icon); height: var(--ui-icon); }
+.act--log .act-row__head:hover .act-row__chevron { color: var(--ui-text); }
+.act-row__indent { margin-inline-start: calc(var(--ui-size-20) + var(--ui-panel-gap)); }
+.act--log .act-row > .act-row__sum { margin-block: calc(-1 * var(--ui-inline)) var(--ui-panel-gap); }
+.act-row__more { display: flex; flex-direction: column; gap: var(--ui-inset); padding-block: 0 var(--ui-panel-gap); }
+.act--log .act-detail { margin: 0; padding: 0; border: 0; background: none; gap: var(--ui-inline); }
+.act--log .act-row__sum { color: var(--ui-text); font-size: var(--ui-fs-body); line-height: var(--ui-size-20); }
+.act--log .act-steps li { font-size: var(--ui-fs-body); gap: var(--ui-inline); }
+.act--log .act-steps li svg { width: var(--ui-icon); height: var(--ui-icon); }
+.act--log .act-steps__tool { color: var(--ui-text); font-weight: var(--ui-weight-semibold); }
+.act--log .act-steps__sum { color: var(--ui-text-muted); }
+.act--log .act-saw__toggle { color: var(--ui-text); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); gap: var(--ui-inline); min-height: var(--ui-control); }
+.act--log .act-saw__toggle svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.act--log .act-row__actions { margin: 0; gap: var(--ui-inline); flex-wrap: wrap; }
+@media (max-width: --workspace-small) {
+  .act--log .act-row__head { flex-wrap: wrap; column-gap: var(--ui-inset); }
+  .act-row__outcome { order: 3; width: auto; margin-inline-start: calc(var(--ui-size-20) + var(--ui-inset)); }
+  .act--log .act-row__text { flex-basis: calc(100% - var(--ui-size-20) - var(--ui-control) - var(--ui-inset) * 2); }
+  .act-row__indent { margin-inline-start: 0; }
+}
+.act-status { flex: none; display: inline-flex; align-items: center; gap: var(--ui-inline); color: var(--ui-text-muted); font-size: var(--ui-fs-body); font-weight: var(--ui-weight-medium); }
+.act-status svg { width: var(--ui-icon); height: var(--ui-icon); }
+.act-status[data-tone="success"] svg { color: var(--ui-success); }
+.act-status[data-tone="review"] svg { color: var(--ui-review); }
+.act-status[data-tone="ai"] svg { color: var(--ui-ai); }
+.act-status[data-tone="danger"] svg { color: var(--ui-danger); }
+.act-status[data-tone="success"] { color: var(--ui-success-text); }
+.act-status[data-tone="review"] { color: var(--ui-review-text); }
+.act-status[data-tone="ai"] { color: var(--ui-ai-text); }
+.act-status[data-tone="danger"] { color: var(--ui-danger-text); }

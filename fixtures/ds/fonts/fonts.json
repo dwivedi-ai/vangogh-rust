@@ -1,0 +1,13 @@
+[
+  { "file": "GeistMono.ttf", "family": "Geist Mono" },
+  { "file": "InstrumentSerif-Regular.ttf", "family": "Instrument Serif" },
+  { "file": "InstrumentSerif-Italic.ttf", "family": "Instrument Serif" },
+  { "file": "InstrumentSans.ttf", "family": "Instrument Sans" },
+  { "file": "Merriweather-Regular.ttf", "family": "Merriweather" },
+  { "file": "Merriweather-Bold.ttf", "family": "Merriweather" },
+  { "file": "JetBrainsMono.ttf", "family": "JetBrains Mono" },
+  { "file": "TiroDevanagariHindi.ttf", "family": "Tiro Devanagari Hindi", "fallback": "hi" },
+  { "file": "NotoSans-Fallback.ttf", "family": "Noto Sans", "fallback": "und" },
+  { "file": "NotoSansSymbols2-Fallback.ttf", "family": "Noto Sans Symbols 2", "fallback": "und" },
+  { "file": "NotoSansSymbols2-Fallback.ttf", "family": "Noto Sans Symbols 2", "fallback": "und-Zsye" }
+]

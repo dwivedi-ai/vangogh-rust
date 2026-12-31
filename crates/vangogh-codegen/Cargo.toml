@@ -1,0 +1,23 @@
+[package]
+name = "vangogh-codegen"
+description = "vanGogh's code generator: design → stable UI IR → HTML/CSS, Tailwind, React, SwiftUI and Jetpack Compose."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+vangogh-layout = { path = "../vangogh-layout" }
+vangogh-tokens.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+vangogh-commands.workspace = true
+proptest.workspace = true

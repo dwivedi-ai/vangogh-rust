@@ -1,0 +1,178 @@
+:where(.shapes, .shapes *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.shapes) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.shapes) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.shapes) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.shapes) :where(img, svg) {
+  display: block;
+}
+
+.shapes {
+  /* Absolute layout: add auto layout to this frame in vanGogh for responsive code. */
+  position: relative;
+  width: 400px;
+  height: 300px;
+  background-color: #FFFFFF;
+}
+
+.star {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+}
+
+.triangle {
+  position: absolute;
+  left: 80px;
+  top: 16px;
+  width: 48px;
+  height: 40px;
+  overflow: visible;
+}
+
+.divider {
+  position: absolute;
+  left: 16px;
+  top: 90px;
+  width: 368px;
+  height: 2px;
+  margin-top: -1px;
+  margin-bottom: -1px;
+  overflow: visible;
+}
+
+.icon {
+  position: absolute;
+  left: 150px;
+  top: 16px;
+  width: 32px;
+  height: 20px;
+  overflow: visible;
+}
+
+.rotated {
+  position: absolute;
+  left: 220px;
+  top: 20px;
+  width: 60px;
+  height: 30px;
+  background-color: #D7373F;
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+  transform: rotate(15deg);
+  transform-origin: top left;
+}
+
+.flipped {
+  position: absolute;
+  left: 390px;
+  top: 16px;
+  width: 30px;
+  height: 40px;
+  background: conic-gradient(from 90deg at 50% 50%, #2680EB 0%, #F5A623 50%, #2680EB 100%);
+  transform: scaleX(-1);
+  transform-origin: top left;
+}
+
+.glow {
+  position: absolute;
+  left: 16px;
+  top: 120px;
+  width: 80px;
+  height: 50px;
+  background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), #5298ED;
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+.glass {
+  position: absolute;
+  left: 110px;
+  top: 110px;
+  width: 120px;
+  height: 70px;
+  background-color: rgba(255, 255, 255, 0.502);
+  border-radius: 20px;
+  outline: 2px solid #FFFFFF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.union {
+  position: absolute;
+  left: 250px;
+  top: 110px;
+  width: 70px;
+  height: 50px;
+  overflow: visible;
+}
+
+.ring {
+  /* Boolean subtract exported with the even-odd rule: exact when the subtracted shapes lie inside the first one and do not overlap each other. */
+  position: absolute;
+  left: 330px;
+  top: 110px;
+  width: 50px;
+  height: 50px;
+  overflow: visible;
+}
+
+.photo {
+  position: absolute;
+  left: 16px;
+  top: 230px;
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dots {
+  position: absolute;
+  left: 16px;
+  top: 200px;
+  width: 50px;
+  height: 10px;
+}
+
+.dot1 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #111111;
+}
+
+.dot2 {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #111111;
+}

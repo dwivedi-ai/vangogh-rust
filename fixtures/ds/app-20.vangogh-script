@@ -1,0 +1,718 @@
+# The 20 screens of the reference design system (fixtures/ds/SPEC.md § 3), built through commands
+# on the design system as a library:
+#
+#   vangogh script fixtures/ds/app-20.vangogh-script fixtures/ds/app-20.vangogh
+#
+# Eleven are the user's site (ankit-site) as it is: its pages, their content and states. Nine are
+# vanGogh's own screens. A screen is made of the library's components and of text in its text styles,
+# every colour bound to its tokens; it chooses its Brand and Theme (node.setMode), and its slots and
+# nested instances are filled by id once they exist.
+
+@fonts "fonts"
+@library "reference-ds.vangogh"
+$brand = $1(*[kind=variableCollection][name="Brand"])
+$theme = $1(*[kind=variableCollection][name="Theme"])
+$site = $1(Page)
+node.rename {"id": $site, "name": "Site"}
+
+# S01 · Home — Site · Light · Desktop: / with its rail, hero, the companies band and six sections.
+$s01 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S01 · Home" device="desktop" x=0 y=0 h="hug" layout="horizontal" fill="{color/bg/canvas}" mainAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Rail column" layout="vertical" padding="{space/stack/xl} 0" sizingH="hug" sizingV="hug" fill="none"><Instance name="Rail" component="RailNav" Kind="sections" EmailText="designer@example.com"/></Frame>
+  <Frame name="Column" layout="vertical" gap="{space/stack/xl}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" component="PageHeader" w="fill" Kind="hero" BackLinkShown=false Title="अंकित द्विवेदी" LeadText="AI researcher, Engineer, Writer and Filmmaker." Intro=true IntroText="Member of Technical Staff at quirq AI.
+Creator of Point of Uncertainty YouTube channel.
+I love working on the hardest of problems because I know sooner or later I will find the answer."/><Instance name="Companies" component="Marquee" w="fill" Paused=false PauseButton=false/><Frame name="About" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="About heading" component="SectionHeading" w="fill" Kind="numbered" Number="01" Title="About"/><Frame name="About text" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="About text 1" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">People often confuse <b>"Who am I?"</b> with <b>"What have I achieved?"</b> and they often mix it all up.</Text><Text name="About text 2" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">I am an engineer and researcher working on Agentic Infrastructure and environments for AI Alignment. At quirq AI, I have worked on improving sandboxing and observation of AI agents.</Text><Text name="About text 3" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">My professional work is only a small part of who I am. I am a highly curious human being who REALLY loves chasing hard problems. I always try think about things at a much deeper level than what is visible and I question almost everything, no matter how silly they sound.</Text><Text name="About text 4" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">I am trying to optimize my actions towards <i>my purpose</i>. And outside of engineering, I try to write and make films. My love for films has helped me grow my YouTube channel to 5M+ views and over 69k subs.</Text><Text name="About text 5" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">So, yes I love ideas, stories and technology, and I really don't see any reason to keep them in separate boxes.</Text><Text name="About text 6" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">You may think that I am unreasonably delusional about my purpose, but I have a fairly good idea of the scale I want to play at.</Text></Frame></Frame><Frame name="Current focus" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Current focus heading" component="SectionHeading" w="fill" Kind="numbered" Number="02" Title="Current focus"/><Text name="Focus intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Some things I've been thinking about lately:</Text><Frame name="Focus rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Focus 1" component="EntryRow" w="fill" Kind="focus" Title="AI alignment" DescriptionText="Scaling intelligence through data has now plateaued. Truly aligning AI models is going to be the next path to significantly improving their intelligence. This is an interesting and challenging problem to solve." Linked=false/><Instance name="Focus 2" component="EntryRow" w="fill" Kind="focus" Title="Agentic Environments" DescriptionText="Almost everyone in the Agentic Infra industry are working on optimizing the runtime of agents. What make my agent truly mine is the environment it is operating in. And that is why I am interested in building secure and transparent environments for agents." Linked=false/><Instance name="Focus 3" component="EntryRow" w="fill" Kind="focus" Title="Thinking" DescriptionText="I spend a sufficient amount of time thinking about my own thinking. This has been a habit of mine since childhood. Thinking about myself from a higher level perspective has helped me articulate my thoughts and ideas better." Linked=false/><Instance name="Focus 4" component="EntryRow" w="fill" Kind="focus" Title="Art and Engineering" DescriptionText="Having the artistic eye with an engineering mind can lead to some truly beautiful and functional products. And I have a taste for that, which I keep on improving." Linked=false/></Frame></Frame><Frame name="Writing" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Writing heading" component="SectionHeading" w="fill" Kind="numbered" Number="03" Title="Writing"/><Text name="Writing intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight"><i>"Writing is perhaps the greatest of human inventions"</i> - Carl Sagan.<br/>I write about things that I find really interesting and confusing and beautiful. And I hope you find something worth carrying with you.<br/><u>Read all the writings</u>.</Text><Frame name="Writing rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Post 1" component="EntryRow" w="fill" Kind="post" Density="default" Title="How Transformers Work" DescriptionText="A visual walk through the architecture behind modern language models — attention, multi-head attention, and positional encoding, with diagrams, math, and code."/><Instance name="Post 2" component="EntryRow" w="fill" Kind="post" Density="default" Title="What Agents Forget" DescriptionText="Memory in long-horizon agents, and why retrieval is a design problem before it is a model problem."/><Instance name="Post 3" component="EntryRow" w="fill" Kind="post" Density="default" Title="The Shape of a Good Abstraction" DescriptionText="Why some interfaces make a system easier to reason about while others quietly accrue debt."/><Instance name="Post 4" component="EntryRow" w="fill" Kind="post" Density="default" Title="Notes Toward Legible Infrastructure" DescriptionText="Building large systems that stay understandable to the people who operate them."/></Frame><Instance name="All writing" component="Link" Kind="nav" Label="All writing" Arrow=true/></Frame><Frame name="Projects" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Projects heading" component="SectionHeading" w="fill" Kind="numbered" Number="04" Title="Projects"/><Text name="Projects intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">A few things I have built.</Text><Frame name="Project rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Project 1" component="EntryRow" w="fill" Kind="project" Density="default" Title="Atlas" DescriptionText="A harness that asks whether giving a coding agent more project context actually helps, and what it costs." Stack=true StackText="Python · Codex · Claude Code · Gemini CLI · Antigravity"/><Instance name="Project 2" component="EntryRow" w="fill" Kind="project" Density="default" Title="xbook" DescriptionText="A command-line tool that exports your X bookmarks to clean JSON, read-only by design." Stack=true StackText="Python · Playwright · uv"/><Instance name="Project 3" component="EntryRow" w="fill" Kind="project" Density="default" Title="marsnav" DescriptionText="LiDAR terrain analysis and autonomous path planning for drones flying over Mars-analogue terrain." Stack=true StackText="Python · NumPy · scikit-learn · LiDAR · A* · RRT*"/></Frame><Instance name="All projects" component="Link" Kind="nav" Label="All projects" Arrow=true/></Frame><Frame name="Notes" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Notes heading" component="SectionHeading" w="fill" Kind="numbered" Number="05" Title="Notes"/><Text name="Notes intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Shorter fragments: observations, half-formed ideas, things I am still turning over.</Text><Frame name="Note rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Note 1" component="EntryRow" w="fill" Kind="note" Title="A compiler is a theory of a language, written down precisely enough to run." Linked=false/><Instance name="Note 2" component="EntryRow" w="fill" Kind="note" Title="Most “agent” failures are really memory failures wearing a costume." Linked=false/><Instance name="Note 3" component="EntryRow" w="fill" Kind="note" Title="The best datasets are edited, not collected." Linked=false/><Instance name="Note 4" component="EntryRow" w="fill" Kind="note" Title="Latency is a property of thought, not only of systems." Linked=false/><Instance name="Note 5" component="EntryRow" w="fill" Kind="note" Title="Clarity is a form of respect for the reader’s attention." Linked=false/></Frame></Frame><Frame name="Contact" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Contact heading" component="SectionHeading" w="fill" Kind="numbered" Number="06" Title="Contact"/><Text name="Contact intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The best way to reach me is email. I read everything. Send me your work, disagree with something here, or just say hello.</Text><Frame name="Contact rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Contact 1" component="EntryRow" w="fill" Kind="contact" Title="Email" DescriptionText="designer@example.com" Linked=false/><Instance name="Contact 2" component="EntryRow" w="fill" Kind="contact" Title="GitHub" DescriptionText="github.com/dwivedi-ai" Linked=false/><Instance name="Contact 3" component="EntryRow" w="fill" Kind="contact" Title="LinkedIn" DescriptionText="in/ankit-dwivedi-kiit" Linked=false/><Instance name="Contact 4" component="EntryRow" w="fill" Kind="contact" Title="X" DescriptionText="x.com/AnkitDwivedi25" Linked=false/></Frame></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s01], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s01], "collection": $theme, "mode": $mode(Theme/Light)}
+$s01-1 = $1(#${s01} *[name="Rail"] > *[name="Items"])
+$s01-2 = $1(#${s01} *[name="Header"] *[name="Links"])
+$s01-3 = $1(#${s01} *[name="Companies"] *[name="Items"])
+$s01-4 = $1(#${s01} *[name="Post 1"] *[name="Meta"])
+$s01-5 = $1(#${s01} *[name="Post 1"] *[name="Meta"] *[name="Tags"])
+$s01-6 = $1(#${s01} *[name="Post 2"] *[name="Meta"])
+$s01-7 = $1(#${s01} *[name="Post 2"] *[name="Meta"] *[name="Tags"])
+$s01-8 = $1(#${s01} *[name="Post 3"] *[name="Meta"])
+$s01-9 = $1(#${s01} *[name="Post 3"] *[name="Meta"] *[name="Tags"])
+$s01-10 = $1(#${s01} *[name="Post 4"] *[name="Meta"])
+$s01-11 = $1(#${s01} *[name="Post 4"] *[name="Meta"] *[name="Tags"])
+$s01-12 = $1(#${s01} *[name="Project 1"] *[name="Meta"])
+$s01-13 = $1(#${s01} *[name="Project 1"] *[name="Meta"] *[name="Tags"])
+$s01-14 = $1(#${s01} *[name="Project 1"] *[name="Meta"] Instance[name="Link"])
+$s01-15 = $1(#${s01} *[name="Project 2"] *[name="Meta"])
+$s01-16 = $1(#${s01} *[name="Project 2"] *[name="Meta"] *[name="Tags"])
+$s01-17 = $1(#${s01} *[name="Project 2"] *[name="Meta"] Instance[name="Link"])
+$s01-18 = $1(#${s01} *[name="Project 3"] *[name="Meta"])
+$s01-19 = $1(#${s01} *[name="Project 3"] *[name="Meta"] *[name="Tags"])
+$s01-20 = $1(#${s01} *[name="Project 3"] *[name="Meta"] Instance[name="Link"])
+$s01-21 = $1(#${s01} *[name="Note 1"] *[name="Meta"])
+$s01-22 = $1(#${s01} *[name="Note 2"] *[name="Meta"])
+$s01-23 = $1(#${s01} *[name="Note 3"] *[name="Meta"])
+$s01-24 = $1(#${s01} *[name="Note 4"] *[name="Meta"])
+$s01-25 = $1(#${s01} *[name="Note 5"] *[name="Meta"])
+$s01-26 = $1(#${s01} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s01-1}"><Instance component="Rail item" State="rest" Number="01" Label="About"/><Instance component="Rail item" State="rest" Number="02" Label="Current focus"/><Instance component="Rail item" State="rest" Number="03" Label="Writing"/><Instance component="Rail item" State="rest" Number="04" Label="Projects"/><Instance component="Rail item" State="rest" Number="05" Label="Notes"/><Instance component="Rail item" State="rest" Number="06" Label="Contact"/></Frame>
+<Frame id="${s01-2}"><Instance name="Read the writing" component="Link" Kind="nav" Label="Read the writing" Arrow=true/></Frame>
+<Frame id="${s01-3}"><Instance component="Marquee item" Name="BetterHelp"/><Instance component="Marquee item" Name="MoonshotAI"/><Instance component="Marquee item" Name="xo.builders"/><Instance component="Marquee item" Name="quirq AI"/><Instance component="Marquee item" Name="OpenAI"/></Frame>
+<Instance id="${s01-4}" Date="July 2026" Duration=true DurationText="7 min"/>
+<Frame id="${s01-5}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s01-6}" Date="March 2026" Duration=true DurationText="2 min"/>
+<Frame id="${s01-7}"><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Instance id="${s01-8}" Date="January 2026" Duration=true DurationText="1 min"/>
+<Frame id="${s01-9}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s01-10}" Date="November 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s01-11}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s01-12}" Date="July 2026" Duration=false LinkShown=true/>
+<Frame id="${s01-13}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Evaluation"/></Frame>
+<Instance id="${s01-14}" Label="GitHub"/>
+<Instance id="${s01-15}" Date="May 2026" Duration=false LinkShown=true/>
+<Frame id="${s01-16}"><Instance component="Tag" Kind="category" Label="Tools"/></Frame>
+<Instance id="${s01-17}" Label="GitHub"/>
+<Instance id="${s01-18}" Date="January 2025" Duration=false LinkShown=true/>
+<Frame id="${s01-19}"><Instance component="Tag" Kind="category" Label="Robotics"/><Instance component="Tag" Kind="category" Label="Planning"/><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s01-20}" Label="GitHub"/>
+<Instance id="${s01-21}" Date="Jul 2026" Duration=false ShowTags=false/>
+<Instance id="${s01-22}" Date="Jun 2026" Duration=false ShowTags=false/>
+<Instance id="${s01-23}" Date="Apr 2026" Duration=false ShowTags=false/>
+<Instance id="${s01-24}" Date="Feb 2026" Duration=false ShowTags=false/>
+<Instance id="${s01-25}" Date="Dec 2025" Duration=false ShowTags=false/>
+<Frame id="${s01-26}"><Instance name="Back to top" component="Link" Kind="nav" Label="Back to top ↑" Arrow=false/></Frame>
+>>>
+
+# S02 · Home — Site · Dark · Phone: no rail; the section links wrap under the intro, rows stack.
+# The static companies band wraps so every employer remains visible without motion.
+$s02 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S02 · Home (phone, dark)" device="phone" x=1600 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" layout="vertical" gap="{space/stack/xl}" w="fill" sizingV="hug" fill="none"><Instance name="Header" component="PageHeader" w="fill" Kind="hero" BackLinkShown=false Title="अंकित द्विवेदी" LeadText="AI researcher, Engineer, Writer and Filmmaker." Intro=true IntroText="Member of Technical Staff at quirq AI.
+Creator of Point of Uncertainty YouTube channel.
+I love working on the hardest of problems because I know sooner or later I will find the answer."/><Instance name="Companies" component="Marquee" w="fill" Paused=false PauseButton=false/><Frame name="About" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="About heading" component="SectionHeading" w="fill" Kind="numbered" Number="01" Title="About"/><Frame name="About text" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="About text 1" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">People often confuse <b>"Who am I?"</b> with <b>"What have I achieved?"</b> and they often mix it all up.</Text><Text name="About text 2" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">I am an engineer and researcher working on Agentic Infrastructure and environments for AI Alignment. At quirq AI, I have worked on improving sandboxing and observation of AI agents.</Text><Text name="About text 3" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">My professional work is only a small part of who I am. I am a highly curious human being who REALLY loves chasing hard problems. I always try think about things at a much deeper level than what is visible and I question almost everything, no matter how silly they sound.</Text><Text name="About text 4" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">I am trying to optimize my actions towards <i>my purpose</i>. And outside of engineering, I try to write and make films. My love for films has helped me grow my YouTube channel to 5M+ views and over 69k subs.</Text><Text name="About text 5" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">So, yes I love ideas, stories and technology, and I really don't see any reason to keep them in separate boxes.</Text><Text name="About text 6" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">You may think that I am unreasonably delusional about my purpose, but I have a fairly good idea of the scale I want to play at.</Text></Frame></Frame><Frame name="Current focus" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Current focus heading" component="SectionHeading" w="fill" Kind="numbered" Number="02" Title="Current focus"/><Text name="Focus intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Some things I've been thinking about lately:</Text><Frame name="Focus rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Focus 1" component="EntryRow" w="fill" Kind="post" Title="AI alignment" DescriptionText="Scaling intelligence through data has now plateaued. Truly aligning AI models is going to be the next path to significantly improving their intelligence. This is an interesting and challenging problem to solve." Linked=false MetaShown=false/><Instance name="Focus 2" component="EntryRow" w="fill" Kind="post" Title="Agentic Environments" DescriptionText="Almost everyone in the Agentic Infra industry are working on optimizing the runtime of agents. What make my agent truly mine is the environment it is operating in. And that is why I am interested in building secure and transparent environments for agents." Linked=false MetaShown=false/><Instance name="Focus 3" component="EntryRow" w="fill" Kind="post" Title="Thinking" DescriptionText="I spend a sufficient amount of time thinking about my own thinking. This has been a habit of mine since childhood. Thinking about myself from a higher level perspective has helped me articulate my thoughts and ideas better." Linked=false MetaShown=false/><Instance name="Focus 4" component="EntryRow" w="fill" Kind="post" Title="Art and Engineering" DescriptionText="Having the artistic eye with an engineering mind can lead to some truly beautiful and functional products. And I have a taste for that, which I keep on improving." Linked=false MetaShown=false/></Frame></Frame><Frame name="Writing" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Writing heading" component="SectionHeading" w="fill" Kind="numbered" Number="03" Title="Writing"/><Text name="Writing intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight"><i>"Writing is perhaps the greatest of human inventions"</i> - Carl Sagan.<br/>I write about things that I find really interesting and confusing and beautiful. And I hope you find something worth carrying with you.<br/><u>Read all the writings</u>.</Text><Frame name="Writing rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Post 1" component="EntryRow" w="fill" Kind="post" Density="default" Title="How Transformers Work" DescriptionText="A visual walk through the architecture behind modern language models — attention, multi-head attention, and positional encoding, with diagrams, math, and code."/><Instance name="Post 2" component="EntryRow" w="fill" Kind="post" Density="default" Title="What Agents Forget" DescriptionText="Memory in long-horizon agents, and why retrieval is a design problem before it is a model problem."/><Instance name="Post 3" component="EntryRow" w="fill" Kind="post" Density="default" Title="The Shape of a Good Abstraction" DescriptionText="Why some interfaces make a system easier to reason about while others quietly accrue debt."/><Instance name="Post 4" component="EntryRow" w="fill" Kind="post" Density="default" Title="Notes Toward Legible Infrastructure" DescriptionText="Building large systems that stay understandable to the people who operate them."/></Frame><Instance name="All writing" component="Link" Kind="nav" Label="All writing" Arrow=true h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame><Frame name="Projects" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Projects heading" component="SectionHeading" w="fill" Kind="numbered" Number="04" Title="Projects"/><Text name="Projects intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">A few things I have built.</Text><Frame name="Project rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Project 1" component="EntryRow" w="fill" Kind="post" Density="default" Title="Atlas" DescriptionText="A harness that asks whether giving a coding agent more project context actually helps, and what it costs." Stack=true StackText="Python · Codex · Claude Code · Gemini CLI · Antigravity"/><Instance name="Project 2" component="EntryRow" w="fill" Kind="post" Density="default" Title="xbook" DescriptionText="A command-line tool that exports your X bookmarks to clean JSON, read-only by design." Stack=true StackText="Python · Playwright · uv"/><Instance name="Project 3" component="EntryRow" w="fill" Kind="post" Density="default" Title="marsnav" DescriptionText="LiDAR terrain analysis and autonomous path planning for drones flying over Mars-analogue terrain." Stack=true StackText="Python · NumPy · scikit-learn · LiDAR · A* · RRT*"/></Frame><Instance name="All projects" component="Link" Kind="nav" Label="All projects" Arrow=true h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame><Frame name="Notes" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Notes heading" component="SectionHeading" w="fill" Kind="numbered" Number="05" Title="Notes"/><Text name="Notes intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Shorter fragments: observations, half-formed ideas, things I am still turning over.</Text><Frame name="Note rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Note 1" component="EntryRow" w="fill" Kind="note" Title="A compiler is a theory of a language, written down precisely enough to run." Linked=false/><Instance name="Note 2" component="EntryRow" w="fill" Kind="note" Title="Most “agent” failures are really memory failures wearing a costume." Linked=false/><Instance name="Note 3" component="EntryRow" w="fill" Kind="note" Title="The best datasets are edited, not collected." Linked=false/><Instance name="Note 4" component="EntryRow" w="fill" Kind="note" Title="Latency is a property of thought, not only of systems." Linked=false/><Instance name="Note 5" component="EntryRow" w="fill" Kind="note" Title="Clarity is a form of respect for the reader’s attention." Linked=false/></Frame></Frame><Frame name="Contact" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Contact heading" component="SectionHeading" w="fill" Kind="numbered" Number="06" Title="Contact"/><Text name="Contact intro" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The best way to reach me is email. I read everything. Send me your work, disagree with something here, or just say hello.</Text><Frame name="Contact rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Contact 1" component="EntryRow" w="fill" Kind="contact" gap="{space/stack/sm}" Title="Email" DescriptionText="designer@example.com" Linked=false/><Instance name="Contact 2" component="EntryRow" w="fill" Kind="contact" gap="{space/stack/sm}" Title="GitHub" DescriptionText="github.com/dwivedi-ai" Linked=false/><Instance name="Contact 3" component="EntryRow" w="fill" Kind="contact" gap="{space/stack/sm}" Title="LinkedIn" DescriptionText="in/ankit-dwivedi-kiit" Linked=false/><Instance name="Contact 4" component="EntryRow" w="fill" Kind="contact" gap="{space/stack/sm}" Title="X" DescriptionText="x.com/AnkitDwivedi25" Linked=false/></Frame></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s02], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s02], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s02-27 = $1(#${s02} *[name="Header"] *[name="Links"])
+$s02-28 = $1(#${s02} *[name="Companies"] *[name="Items"])
+$s02-29 = $1(#${s02} *[name="Post 1"] *[name="Meta"])
+$s02-30 = $1(#${s02} *[name="Post 1"] *[name="Meta"] *[name="Tags"])
+$s02-31 = $1(#${s02} *[name="Post 2"] *[name="Meta"])
+$s02-32 = $1(#${s02} *[name="Post 2"] *[name="Meta"] *[name="Tags"])
+$s02-33 = $1(#${s02} *[name="Post 3"] *[name="Meta"])
+$s02-34 = $1(#${s02} *[name="Post 3"] *[name="Meta"] *[name="Tags"])
+$s02-35 = $1(#${s02} *[name="Post 4"] *[name="Meta"])
+$s02-36 = $1(#${s02} *[name="Post 4"] *[name="Meta"] *[name="Tags"])
+$s02-37 = $1(#${s02} *[name="Project 1"] *[name="Meta"])
+$s02-38 = $1(#${s02} *[name="Project 1"] *[name="Meta"] *[name="Tags"])
+$s02-39 = $1(#${s02} *[name="Project 1"] *[name="Meta"] Instance[name="Link"])
+$s02-40 = $1(#${s02} *[name="Project 2"] *[name="Meta"])
+$s02-41 = $1(#${s02} *[name="Project 2"] *[name="Meta"] *[name="Tags"])
+$s02-42 = $1(#${s02} *[name="Project 2"] *[name="Meta"] Instance[name="Link"])
+$s02-43 = $1(#${s02} *[name="Project 3"] *[name="Meta"])
+$s02-44 = $1(#${s02} *[name="Project 3"] *[name="Meta"] *[name="Tags"])
+$s02-45 = $1(#${s02} *[name="Project 3"] *[name="Meta"] Instance[name="Link"])
+$s02-46 = $1(#${s02} *[name="Note 1"] *[name="Meta"])
+$s02-47 = $1(#${s02} *[name="Note 2"] *[name="Meta"])
+$s02-48 = $1(#${s02} *[name="Note 3"] *[name="Meta"])
+$s02-49 = $1(#${s02} *[name="Note 4"] *[name="Meta"])
+$s02-50 = $1(#${s02} *[name="Note 5"] *[name="Meta"])
+$s02-51 = $1(#${s02} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s02-27}"><Frame name="Sections" layout="horizontal" wrap=true gap="{space/stack/md}" crossGap="0" w="fill" sizingV="hug" fill="none"><Instance name="About" component="Link" Kind="nav" Label="About" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Current focus" component="Link" Kind="nav" Label="Current focus" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Writing" component="Link" Kind="nav" Label="Writing" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Projects" component="Link" Kind="nav" Label="Projects" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Notes" component="Link" Kind="nav" Label="Notes" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Contact" component="Link" Kind="nav" Label="Contact" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame><Instance name="Read the writing" component="Link" Kind="nav" Label="Read the writing" Arrow=true h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame>
+<Frame id="${s02-28}" wrap=true mainAlign="center" crossGap="{space/stack/sm}"><Instance component="Marquee item" Name="BetterHelp"/><Instance component="Marquee item" Name="MoonshotAI"/><Instance component="Marquee item" Name="xo.builders"/><Instance component="Marquee item" Name="quirq AI"/><Instance component="Marquee item" Name="OpenAI"/></Frame>
+<Instance id="${s02-29}" Date="July 2026" Duration=true DurationText="7 min"/>
+<Frame id="${s02-30}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s02-31}" Date="March 2026" Duration=true DurationText="2 min"/>
+<Frame id="${s02-32}"><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Instance id="${s02-33}" Date="January 2026" Duration=true DurationText="1 min"/>
+<Frame id="${s02-34}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s02-35}" Date="November 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s02-36}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s02-37}" w="fill" wrap=true crossGap="{space/stack/sm}" Date="July 2026" Duration=false LinkShown=true/>
+<Frame id="${s02-38}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Evaluation"/></Frame>
+<Instance id="${s02-39}" Label="GitHub"/>
+<Instance id="${s02-40}" w="fill" wrap=true crossGap="{space/stack/sm}" Date="May 2026" Duration=false LinkShown=true/>
+<Frame id="${s02-41}"><Instance component="Tag" Kind="category" Label="Tools"/></Frame>
+<Instance id="${s02-42}" Label="GitHub"/>
+<Instance id="${s02-43}" w="fill" wrap=true crossGap="{space/stack/sm}" Date="January 2025" Duration=false LinkShown=true/>
+<Frame id="${s02-44}"><Instance component="Tag" Kind="category" Label="Robotics"/><Instance component="Tag" Kind="category" Label="Planning"/><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s02-45}" Label="GitHub"/>
+<Instance id="${s02-46}" Date="Jul 2026" Duration=false ShowTags=false/>
+<Instance id="${s02-47}" Date="Jun 2026" Duration=false ShowTags=false/>
+<Instance id="${s02-48}" Date="Apr 2026" Duration=false ShowTags=false/>
+<Instance id="${s02-49}" Date="Feb 2026" Duration=false ShowTags=false/>
+<Instance id="${s02-50}" Date="Dec 2025" Duration=false ShowTags=false/>
+<Frame id="${s02-51}"><Instance name="Back to top" component="Link" Kind="nav" Label="Back to top ↑" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame>
+>>>
+
+# The final project's GitHub link starts a new line at phone width.
+node.setVisible {"ids": $(#${s02-43} > Frame[name="Link"] > Ellipse[name="Dot"]), "value": false}
+
+# S03 · Writing — Site · Light · Desktop: /blog, all nine posts on its one page (no pager).
+$s03 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S03 · Writing" device="desktop" x=2153 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" clip=false layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" clip=false component="PageHeader" w="fill" Kind="index" Title="Writing" Lead=false Intro=true IntroText="Machine learning, the systems it runs on, and whatever else I have thought about long enough to write down."/><Instance name="Filter bar" component="FilterBar" w="fill" CountText="9 posts"/><Frame name="Posts" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Post 1" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="How Transformers Work" DescriptionText="A visual walk through the architecture behind modern language models — attention, multi-head attention, and positional encoding, with diagrams, math, and code."/><Instance name="Post 2" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="What Agents Forget" DescriptionText="Memory in long-horizon agents, and why retrieval is a design problem before it is a model problem."/><Instance name="Post 3" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="The Shape of a Good Abstraction" DescriptionText="Why some interfaces make a system easier to reason about while others quietly accrue debt."/><Instance name="Post 4" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="Notes Toward Legible Infrastructure" DescriptionText="Building large systems that stay understandable to the people who operate them."/><Instance name="Post 5" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="Reading a Training Run" DescriptionText="How to tell what a loss curve is actually saying, and when to stop trusting it."/><Instance name="Post 6" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="A near-death experience" DescriptionText="A week after a head injury that left me unconscious and lucky to be alive — what nearly dying taught me about how little time we have, and what I want to do with mine."/><Instance name="Post 7" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="On Writing to Understand" DescriptionText="Why I keep a research notebook, and what the habit changes about how I think."/><Instance name="Post 8" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="I visited the Parliament of India" DescriptionText="My friend and I were invited to attend the Lok Sabha proceedings on July 2, 2024 — an unparalleled, unforgettable day. Here are some of the stories from it."/><Instance name="Post 9" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="The Epiphany of Curiosity" DescriptionText="A realization about myself and the importance of curiosity — and why, in a world of instant gratification, nurturing it matters more than ever."/></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s03], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s03], "collection": $theme, "mode": $mode(Theme/Light)}
+$s03-52 = $1(#${s03} *[name="Filter bar"] *[name="Filters"])
+$s03-53 = $1(#${s03} *[name="Filter bar"] Instance[name="Search"])
+$s03-54 = $1(#${s03} *[name="Post 1"] *[name="Meta"])
+$s03-55 = $1(#${s03} *[name="Post 1"] *[name="Meta"] *[name="Tags"])
+$s03-56 = $1(#${s03} *[name="Post 2"] *[name="Meta"])
+$s03-57 = $1(#${s03} *[name="Post 2"] *[name="Meta"] *[name="Tags"])
+$s03-58 = $1(#${s03} *[name="Post 3"] *[name="Meta"])
+$s03-59 = $1(#${s03} *[name="Post 3"] *[name="Meta"] *[name="Tags"])
+$s03-60 = $1(#${s03} *[name="Post 4"] *[name="Meta"])
+$s03-61 = $1(#${s03} *[name="Post 4"] *[name="Meta"] *[name="Tags"])
+$s03-62 = $1(#${s03} *[name="Post 5"] *[name="Meta"])
+$s03-63 = $1(#${s03} *[name="Post 5"] *[name="Meta"] *[name="Tags"])
+$s03-64 = $1(#${s03} *[name="Post 6"] *[name="Meta"])
+$s03-65 = $1(#${s03} *[name="Post 6"] *[name="Meta"] *[name="Tags"])
+$s03-66 = $1(#${s03} *[name="Post 7"] *[name="Meta"])
+$s03-67 = $1(#${s03} *[name="Post 7"] *[name="Meta"] *[name="Tags"])
+$s03-68 = $1(#${s03} *[name="Post 8"] *[name="Meta"])
+$s03-69 = $1(#${s03} *[name="Post 8"] *[name="Meta"] *[name="Tags"])
+$s03-70 = $1(#${s03} *[name="Post 9"] *[name="Meta"])
+$s03-71 = $1(#${s03} *[name="Post 9"] *[name="Meta"] *[name="Tags"])
+$s03-72 = $1(#${s03} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s03-52}"><Instance name="Topic" component="Select" Style="underline" InlineLabel=true Label="Topic" Value="All topics"/><Instance name="Sort" component="Select" Style="underline" InlineLabel=true Label="Sort" Value="Newest"/></Frame>
+<Instance id="${s03-53}" Placeholder="Search by title, description or tag"/>
+<Instance id="${s03-54}" Date="July 2026" Duration=true DurationText="7 min"/>
+<Frame id="${s03-55}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s03-56}" Date="March 2026" Duration=true DurationText="2 min"/>
+<Frame id="${s03-57}"><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Instance id="${s03-58}" Date="January 2026" Duration=true DurationText="1 min"/>
+<Frame id="${s03-59}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s03-60}" Date="November 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s03-61}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s03-62}" Date="August 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s03-63}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s03-64}" Date="July 2025" Duration=true DurationText="2 min"/>
+<Frame id="${s03-65}"><Instance component="Tag" Kind="category" Label="Reflection"/></Frame>
+<Instance id="${s03-66}" Date="May 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s03-67}"><Instance component="Tag" Kind="category" Label="Essay"/></Frame>
+<Instance id="${s03-68}" Date="July 2024" Duration=true DurationText="7 min"/>
+<Frame id="${s03-69}"><Instance component="Tag" Kind="category" Label="Personal"/></Frame>
+<Instance id="${s03-70}" Date="June 2024" Duration=true DurationText="3 min"/>
+<Frame id="${s03-71}"><Instance component="Tag" Kind="category" Label="Reflection"/></Frame>
+<Frame id="${s03-72}"><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+
+# S04 · Writing — no results: “kubernetes” with Topic = ML; the count reads “0 of 9”.
+$s04 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S04 · Writing — no results" device="desktop" x=3753 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" clip=false layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" clip=false component="PageHeader" w="fill" Kind="index" Title="Writing" Lead=false Intro=true IntroText="Machine learning, the systems it runs on, and whatever else I have thought about long enough to write down."/><Instance name="Filter bar" component="FilterBar" w="fill" CountText="0 of 9"/><Instance name="No results" component="StateBlock" w="fill" State="no-results" Title="Nothing matches that." Body="Try a different word, or clear the filters." IconShown=false ActionShown=false/><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s04], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s04], "collection": $theme, "mode": $mode(Theme/Light)}
+$s04-73 = $1(#${s04} *[name="Filter bar"] *[name="Filters"])
+$s04-74 = $1(#${s04} *[name="Filter bar"] Instance[name="Search"])
+$s04-75 = $1(#${s04} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s04-73}"><Instance name="Topic" component="Select" Style="underline" InlineLabel=true Label="Topic" Value="ML"/><Instance name="Sort" component="Select" Style="underline" InlineLabel=true Label="Sort" Value="Newest"/></Frame>
+<Instance id="${s04-74}" Placeholder="Search by title, description or tag" ShowValue=true ShowPlaceholder=false Value="kubernetes"/>
+<Frame id="${s04-75}"><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+
+# S05 · Writing — Site · Dark · Phone: /blog on a phone. The site has one page of posts, so no
+# second page and no pager exist to draw.
+$s05 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S05 · Writing (phone, dark)" device="phone" x=5353 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" clip=false layout="vertical" gap="{space/stack/lg}" w="fill" sizingV="hug" fill="none"><Instance name="Back" component="Link" Kind="back" Label="Ankit Dwivedi" h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Header" clip=false component="PageHeader" w="fill" Kind="index" Title="Writing" BackLinkShown=false Lead=false Intro=true IntroText="Machine learning, the systems it runs on, and whatever else I have thought about long enough to write down."/><Instance name="Filter bar" component="FilterBar" w="fill" CountText="9 posts"/><Frame name="Posts" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Post 1" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="How Transformers Work" DescriptionText="A visual walk through the architecture behind modern language models — attention, multi-head attention, and positional encoding, with diagrams, math, and code."/><Instance name="Post 2" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="What Agents Forget" DescriptionText="Memory in long-horizon agents, and why retrieval is a design problem before it is a model problem."/><Instance name="Post 3" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="The Shape of a Good Abstraction" DescriptionText="Why some interfaces make a system easier to reason about while others quietly accrue debt."/><Instance name="Post 4" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="Notes Toward Legible Infrastructure" DescriptionText="Building large systems that stay understandable to the people who operate them."/><Instance name="Post 5" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="Reading a Training Run" DescriptionText="How to tell what a loss curve is actually saying, and when to stop trusting it."/><Instance name="Post 6" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="A near-death experience" DescriptionText="A week after a head injury that left me unconscious and lucky to be alive — what nearly dying taught me about how little time we have, and what I want to do with mine."/><Instance name="Post 7" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="On Writing to Understand" DescriptionText="Why I keep a research notebook, and what the habit changes about how I think."/><Instance name="Post 8" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="I visited the Parliament of India" DescriptionText="My friend and I were invited to attend the Lok Sabha proceedings on July 2, 2024 — an unparalleled, unforgettable day. Here are some of the stories from it."/><Instance name="Post 9" component="EntryRow" w="fill" Kind="post" Density="spacious" Title="The Epiphany of Curiosity" DescriptionText="A realization about myself and the importance of curiosity — and why, in a world of instant gratification, nurturing it matters more than ever."/></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s05], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s05], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s05-76 = $1(#${s05} *[name="Filter bar"] *[name="Filters"])
+$s05-77 = $1(#${s05} *[name="Filter bar"] Instance[name="Search"])
+$s05-78 = $1(#${s05} *[name="Post 1"] *[name="Meta"])
+$s05-79 = $1(#${s05} *[name="Post 1"] *[name="Meta"] *[name="Tags"])
+$s05-80 = $1(#${s05} *[name="Post 2"] *[name="Meta"])
+$s05-81 = $1(#${s05} *[name="Post 2"] *[name="Meta"] *[name="Tags"])
+$s05-82 = $1(#${s05} *[name="Post 3"] *[name="Meta"])
+$s05-83 = $1(#${s05} *[name="Post 3"] *[name="Meta"] *[name="Tags"])
+$s05-84 = $1(#${s05} *[name="Post 4"] *[name="Meta"])
+$s05-85 = $1(#${s05} *[name="Post 4"] *[name="Meta"] *[name="Tags"])
+$s05-86 = $1(#${s05} *[name="Post 5"] *[name="Meta"])
+$s05-87 = $1(#${s05} *[name="Post 5"] *[name="Meta"] *[name="Tags"])
+$s05-88 = $1(#${s05} *[name="Post 6"] *[name="Meta"])
+$s05-89 = $1(#${s05} *[name="Post 6"] *[name="Meta"] *[name="Tags"])
+$s05-90 = $1(#${s05} *[name="Post 7"] *[name="Meta"])
+$s05-91 = $1(#${s05} *[name="Post 7"] *[name="Meta"] *[name="Tags"])
+$s05-92 = $1(#${s05} *[name="Post 8"] *[name="Meta"])
+$s05-93 = $1(#${s05} *[name="Post 8"] *[name="Meta"] *[name="Tags"])
+$s05-94 = $1(#${s05} *[name="Post 9"] *[name="Meta"])
+$s05-95 = $1(#${s05} *[name="Post 9"] *[name="Meta"] *[name="Tags"])
+$s05-96 = $1(#${s05} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s05-76}"><Instance name="Topic" component="Select" Style="underline" InlineLabel=true Label="Topic" Value="All topics" h="{size/control/lg}"/><Instance name="Sort" component="Select" Style="underline" InlineLabel=true Label="Sort" Value="Newest" h="{size/control/lg}"/></Frame>
+<Instance id="${s05-77}" Placeholder="Search by title, description or tag"/>
+<Instance id="${s05-78}" Date="July 2026" Duration=true DurationText="7 min"/>
+<Frame id="${s05-79}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s05-80}" Date="March 2026" Duration=true DurationText="2 min"/>
+<Frame id="${s05-81}"><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Instance id="${s05-82}" Date="January 2026" Duration=true DurationText="1 min"/>
+<Frame id="${s05-83}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s05-84}" Date="November 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s05-85}"><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s05-86}" Date="August 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s05-87}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Instance id="${s05-88}" Date="July 2025" Duration=true DurationText="2 min"/>
+<Frame id="${s05-89}"><Instance component="Tag" Kind="category" Label="Reflection"/></Frame>
+<Instance id="${s05-90}" Date="May 2025" Duration=true DurationText="1 min"/>
+<Frame id="${s05-91}"><Instance component="Tag" Kind="category" Label="Essay"/></Frame>
+<Instance id="${s05-92}" Date="July 2024" Duration=true DurationText="7 min"/>
+<Frame id="${s05-93}"><Instance component="Tag" Kind="category" Label="Personal"/></Frame>
+<Instance id="${s05-94}" Date="June 2024" Duration=true DurationText="3 min"/>
+<Frame id="${s05-95}"><Instance component="Tag" Kind="category" Label="Reflection"/></Frame>
+<Frame id="${s05-96}"><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame>
+>>>
+
+# S06 · Post — How Transformers Work — Site · Light · Desktop: contents rail, prose, math, code,
+# diagrams and the attention figure (its image is the site's SVG; here the figure's placeholder).
+$s06 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S06 · Post — How Transformers Work" device="desktop" x=5906 y=0 h="hug" layout="horizontal" fill="{color/bg/canvas}" mainAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Rail column" layout="vertical" padding="{space/stack/xl} 0" sizingH="hug" sizingV="hug" fill="none"><Instance name="Rail" component="RailNav" Kind="contents" Identity=false Email=false/></Frame>
+  <Frame name="Column" layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Frame name="Top links" layout="horizontal" mainAlign="spaceBetween" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance name="Back" component="Link" Kind="back" Label="Writing"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame><Instance name="Header" component="PageHeader" w="fill" Kind="article" BackLinkShown=false MetaShown=true Title="How Transformers Work" LeadText="A visual walk through the architecture behind modern language models — attention, multi-head attention, and positional encoding, with diagrams, math, and code."/><Frame name="Prose" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="Paragraph 1" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The transformer is the architecture underneath almost every modern language model. Its central idea is deceptively simple: instead of reading a sequence left to right, let every token look at every other token at once, and learn how much attention to pay to each. This post builds that idea up from the top, with diagrams, the math, and runnable code.</Text><Text name="Heading 2" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">The big picture</Text><Text name="Paragraph 3" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">A transformer takes a sequence of tokens, turns each into a vector, adds a signal that encodes position, and then passes the whole sequence through a stack of identical blocks. The output of the final block is projected back to a probability distribution over the vocabulary.</Text><Instance name="Diagram 4" component="Figure" w="fill" Kind="diagram" Caption=false/><Text name="Paragraph 5" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Everything interesting happens inside that repeated block. So let’s open it up.</Text><Text name="Heading 6" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Self-attention: the core idea</Text><Text name="Paragraph 7" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">For each token we compute three vectors by multiplying its embedding by learned weight matrices: a query <i>Q = XW_Q</i>, a key <i>K = XW_K</i>, and a value <i>V = XW_V</i>. Intuitively, the query asks “what am I looking for?”, the key advertises “what do I contain?”, and the value is “what I’ll pass on if you attend to me”.</Text><Text name="Paragraph 8" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">We score how well every query matches every key with a dot product, scale it, turn the scores into weights with a softmax, and use those weights to take a weighted average of the values:</Text><Instance name="Math 9" component="Figure" w="fill" Kind="math" Caption=false/><Text name="Paragraph 10" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The <i>√d_k</i> term keeps the dot products from growing too large as the key dimension <i>d_k</i> increases, which would otherwise push the softmax into regions with vanishing gradients. The softmax itself normalizes each row into a probability distribution:</Text><Instance name="Math 11" component="Figure" w="fill" Kind="math" Caption=false/><Text name="Paragraph 12" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Here is the whole operation in NumPy — batched, with an optional causal mask:</Text><Instance name="Code 13" component="Code" w="fill" Kind="block" Code="import numpy as np
+
+def softmax(x, axis=-1):
+    x = x - x.max(axis=axis, keepdims=True)   # numerical stability
+    e = np.exp(x)
+    return e / e.sum(axis=axis, keepdims=True)
+
+def attention(Q, K, V, mask=None):
+    d_k = Q.shape[-1]
+    scores = Q @ K.transpose(0, 2, 1) / np.sqrt(d_k)   # (B, T, T)
+    if mask is not None:
+        scores = np.where(mask, scores, -1e9)          # block future tokens
+    weights = softmax(scores, axis=-1)                 # each row sums to 1
+    return weights @ V, weights"/><Text name="Paragraph 14" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">That weights matrix is the interesting output. For the sentence “the cat sat on the mat”, a trained attention head might produce weights like this — each row is a query token, each column a key it can attend to, and the numbers in a row sum to one:</Text><Instance name="Figure 15" component="Figure" w="fill" Kind="image" CaptionText="Self-attention weights for “the cat sat on the mat” — darker means stronger attention."/><Text name="Paragraph 16" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Notice there is no recurrence and no convolution here — just matrix multiplications. Every token is compared with every other in a single parallel step, which is exactly what makes transformers so efficient to train on modern hardware.</Text><Text name="Heading 17" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Multi-head attention</Text><Text name="Paragraph 18" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">One attention pattern is rarely enough. A token might need to track the subject of a sentence <i>and</i> its tense <i>and</i> nearby punctuation simultaneously. Multi-head attention runs several attention operations in parallel — each with its own <i>W_Q</i>, <i>W_K</i>, <i>W_V</i> — then concatenates the results and mixes them with a final projection <i>W_O</i>.</Text><Instance name="Diagram 19" component="Figure" w="fill" Kind="diagram" Caption=false/><Text name="Paragraph 20" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Each head learns to specialize — some track syntax, some track long-range dependencies, some do something we don’t have clean names for.</Text><Text name="Heading 21" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">The full block: residuals and normalization</Text><Text name="Paragraph 22" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">A transformer block wraps attention and a small feed-forward network (an MLP) in two <b>residual connections</b> with <b>layer normalization</b>. The residuals let gradients flow straight through the stack, so you can train dozens or hundreds of layers without the signal degrading.</Text><Instance name="Diagram 23" component="Figure" w="fill" Kind="diagram" Caption=false/><Text name="Paragraph 24" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Stack <i>N</i> of these (12 in the original BERT, 96 in GPT-3), and you have the body of a transformer.</Text><Text name="Heading 25" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Positional encoding</Text><Text name="Paragraph 26" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">There is one problem with pure attention: it is <b>permutation-invariant</b>. Shuffle the tokens and the attention math gives the same answer, because nothing in <i>QK</i>ᵀ knows where a token sits. So before the first block we add a position signal. The original paper used fixed sinusoids of geometrically increasing wavelength:</Text><Instance name="Math 27" component="Figure" w="fill" Kind="math" Caption=false/><Text name="Paragraph 28" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Each dimension traces out a sinusoid, and together they give every position a unique, smoothly varying fingerprint that the model can learn to read:</Text><Instance name="Code 29" component="Code" w="fill" Kind="block" Code="def positional_encoding(seq_len, d_model):
+    pos = np.arange(seq_len)[:, None]          # (seq_len, 1)
+    i = np.arange(d_model)[None, :]            # (1, d_model)
+    angle = pos / np.power(10000, (2 * (i // 2)) / d_model)
+    pe = np.where(i % 2 == 0, np.sin(angle), np.cos(angle))
+    return pe                                  # (seq_len, d_model)"/><Text name="Paragraph 30" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Modern models often replace this with learned or rotary encodings (RoPE), but the goal is unchanged: give attention a sense of order.</Text><Text name="Heading 31" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Putting it together</Text><Text name="Paragraph 32" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">That’s the whole architecture:</Text><Text name="List 33" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight"><li ordered><b>Embed</b> tokens and <b>add</b> positional encoding.</li>
+<li ordered>For each block: <b>multi-head self-attention</b>, a <b>residual + LayerNorm</b>, a <b>feed-forward network</b>, and another <b>residual + LayerNorm</b>.</li>
+<li ordered>After <i>N</i> blocks, <b>project</b> the final hidden states to vocabulary logits and <b>softmax</b> to get next-token probabilities.</li></Text><Text name="Paragraph 34" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Attention is the whole trick. Once you see the sequence as a set of vectors that repeatedly re-mix themselves according to learned relevance, everything from translation to code completion is the same machine — just trained on different data.</Text></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="post"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s06], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s06], "collection": $theme, "mode": $mode(Theme/Light)}
+$s06-97 = $1(#${s06} *[name="Rail"] > *[name="Items"])
+$s06-98 = $1(#${s06} *[name="Header"] *[name="Meta"])
+$s06-99 = $1(#${s06} *[name="Header"] *[name="Meta"] *[name="Tags"])
+$s06-100 = $1(#${s06} *[name="Diagram 4"] *[name="Media"])
+$s06-101 = $1(#${s06} *[name="Math 11"] *[name="TeX"])
+$s06-102 = $1(#${s06} *[name="Diagram 19"] *[name="Media"])
+$s06-103 = $1(#${s06} *[name="Diagram 23"] *[name="Media"])
+$s06-104 = $1(#${s06} *[name="Math 27"] *[name="TeX"])
+$s06-105 = $1(#${s06} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s06-97}"><Instance component="Rail item" w="fill" State="rest" Number="01" Label="The big picture"/><Instance component="Rail item" w="fill" State="rest" Number="02" Label="Self-attention: the core idea"/><Instance component="Rail item" w="fill" State="rest" Number="03" Label="Multi-head attention"/><Instance component="Rail item" w="fill" State="rest" Number="04" Label="The full block: residuals and normalization"/><Instance component="Rail item" w="fill" State="rest" Number="05" Label="Positional encoding"/><Instance component="Rail item" w="fill" State="rest" Number="06" Label="Putting it together"/></Frame>
+<Instance id="${s06-98}" Date="July 24, 2026" Duration=true DurationText="7 min"/>
+<Frame id="${s06-99}"><Instance component="Tag" Kind="category" Label="ML"/></Frame>
+<Frame id="${s06-100}"><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Input tokens</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Token embeddings + positional encoding</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Transformer block × N</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Final LayerNorm</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Linear + softmax → next-token probabilities</Text></Frame></Frame>
+<Text id="${s06-101}">softmax(z)ᵢ = e^zᵢ ⁄ Σⱼ e^zⱼ</Text>
+<Frame id="${s06-102}"><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">hidden state h</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">W_Q · W_K · W_V</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Scaled dot-product attention (per head)</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Concatenate heads</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">W_O projection</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">output</Text></Frame></Frame>
+<Frame id="${s06-103}"><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">hidden state h</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Multi-head self-attention</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">+ residual, LayerNorm</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">Feed-forward network</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">+ residual, LayerNorm</Text></Frame><Text name="Arrow" style="text/diagram" fill="{color/text/secondary}">↓</Text><Frame name="Node" layout="horizontal" padding="{space/inset/sm} {space/inset/md}" radius="{radius/control}" fill="{color/bg/sunken}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingH="hug" sizingV="hug"><Text name="Label" style="text/diagram" fill="{color/text/primary}">updated hidden state</Text></Frame></Frame>
+<Text id="${s06-104}">PE(pos, 2i) = sin(pos ⁄ 10000^(2i/d)),   PE(pos, 2i+1) = cos(pos ⁄ 10000^(2i/d))</Text>
+<Frame id="${s06-105}"><Instance name="Back" component="Link" Kind="back" Label="Writing"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+# Let long headings wrap in the rail without changing the shared Rail item.
+node.setLayout {"ids": $(#${s06-97} > Instance > Text[name="Label"]), "sizingH": "fill", "sizingV": "hug"}
+
+# S07 · Post — What Agents Forget — Site · Dark · Phone: no rail; the editorial callout.
+$s07 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S07 · Post — What Agents Forget (phone, dark)" device="phone" x=7506 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" clip=false layout="vertical" gap="{space/stack/lg}" w="fill" sizingV="hug" fill="none"><Frame name="Top links" layout="horizontal" mainAlign="spaceBetween" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance name="Back" component="Link" Kind="back" Label="Writing" h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame><Instance name="Header" clip=false component="PageHeader" w="fill" Kind="article" BackLinkShown=false MetaShown=true Title="What Agents Forget" LeadText="Memory in long-horizon agents, and why retrieval is a design problem before it is a model problem."/><Frame name="Prose" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="Paragraph 1" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">An agent that cannot forget is not thoughtful — it is merely full. We tend to talk about memory as if the hard part were storage: bigger context windows, faster vector search, more tokens retained. But the systems that behave well over long horizons are not the ones that remember the most. They are the ones that have a <i>policy</i> for what is worth remembering at all.</Text><Instance name="Callout 2" component="Callout" w="fill" Style="editorial" Tone="note" Title="Working definition"/><Text name="Heading 3" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Retrieval is where the reasoning happens</Text><Text name="Paragraph 4" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The comfortable story is that a model reasons and a database remembers. In practice the boundary is blurry, and most of the interesting failures live right on it. When an agent retrieves the wrong three paragraphs, no amount of downstream cleverness recovers the thread. The retrieval step has quietly made a decision about <i>what the problem is</i>, and the model spends its budget answering the wrong question well.</Text><Text name="Paragraph 5" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">This is why I think of retrieval as a reasoning problem wearing an infrastructure costume. The ranking function is a theory of relevance. The chunking strategy is a theory of what a unit of thought looks like. Both are usually chosen for convenience and then never revisited.</Text><Text name="Heading 6" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Three failures that look like one</Text><Text name="List 7" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight"><li><b>Recall failure</b> — the fact was stored but never surfaced. Fixable, and the most over-studied of the three.</li>
+<li><b>Salience failure</b> — the right facts surfaced, but buried among ten plausible distractors. The model cannot tell which of them matters.</li>
+<li><b>Consolidation failure</b> — nothing was wrong at any single step, but the agent never compressed a hundred small observations into the one idea they implied.</li></Text><Text name="Paragraph 8" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The last is the one I keep returning to. Humans sleep on problems; agents mostly do not. Without a consolidation pass, an agent’s “memory” is just a transcript — and a transcript is not an understanding.</Text><Text name="Heading 9" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">A smaller loop</Text><Text name="Paragraph 10" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The version of this I find most promising is almost boring: after each episode, spend a little compute writing a short, edited summary of what actually mattered, and store that alongside the raw trace. Retrieval then prefers the edited layer. It is the difference between a notebook you keep and a notebook you keep <i>and reread</i>.</Text><Text name="Paragraph 11" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Most “agent” failures are really memory failures wearing a costume. Getting the policy right — what to keep, recall, and forget — does more for reliability than another few thousand tokens of context ever will.</Text></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="post"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s07], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s07], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s07-106 = $1(#${s07} *[name="Header"] *[name="Meta"])
+$s07-107 = $1(#${s07} *[name="Header"] *[name="Meta"] *[name="Tags"])
+$s07-108 = $1(#${s07} *[name="Callout 2"] *[name="Body"])
+$s07-109 = $1(#${s07} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Instance id="${s07-106}" Date="March 12, 2026" Duration=true DurationText="2 min"/>
+<Frame id="${s07-107}"><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Frame id="${s07-108}"><Text name="Body text" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">Memory is not storage. It is the policy that decides what is worth keeping, what to recall, and what to let go.</Text></Frame>
+<Frame id="${s07-109}"><Instance name="Back" component="Link" Kind="back" Label="Writing" h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false h="{size/control/lg}" minW=44 layout="vertical" mainAlign="center"/></Frame>
+>>>
+
+# S08 · Projects — Site · Light · Desktop: Selected, then Everything else.
+$s08 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S08 · Projects" device="desktop" x=8059 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" component="PageHeader" w="fill" Kind="index" Title="Projects" Lead=false Intro=true IntroText="Harnesses for agents, tools I actually use, a compiler, and a few things built to understand something from the inside."/><Instance name="Filter bar" component="FilterBar" w="fill" CountText="9 projects"/><Frame name="Selected" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Selected heading" component="SectionHeading" w="fill" Kind="eyebrow" Title="Selected" ShowNumber=false/><Frame name="Selected rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Project 1" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="Atlas" DescriptionText="A harness that asks whether giving a coding agent more project context actually helps, and what it costs." Stack=true StackText="Python · Codex · Claude Code · Gemini CLI · Antigravity"/><Instance name="Project 2" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="xbook" DescriptionText="A command-line tool that exports your X bookmarks to clean JSON, read-only by design." Stack=true StackText="Python · Playwright · uv"/><Instance name="Project 3" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="marsnav" DescriptionText="LiDAR terrain analysis and autonomous path planning for drones flying over Mars-analogue terrain." Stack=true StackText="Python · NumPy · scikit-learn · LiDAR · A* · RRT*"/></Frame></Frame><Frame name="Everything else" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Everything else heading" component="SectionHeading" w="fill" Kind="eyebrow" Title="Everything else" ShowNumber=false/><Frame name="Other rows" layout="vertical" gap="0" w="fill" sizingV="hug" fill="none"><Instance name="Project 4" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="Agent Completion Study" DescriptionText="A joint XO and Levanto study asking whether an agent's claim of completion can be verified from its execution record alone." Stack=true StackText="Python · sqlglot · pandera"/><Instance name="Project 5" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="Cowork" DescriptionText="A folder template that boots a coding agent with a defined memory architecture instead of a cold start." Stack=true StackText="Markdown · AGENTS.md"/><Instance name="Project 6" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="RupeeFlow" DescriptionText="A personal finance tracker where you can type what you spent in plain language and get a structured transaction." Stack=true StackText="Go · Python · spaCy · PostgreSQL · React · Docker"/><Instance name="Project 7" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="Breakout" DescriptionText="A Breakout clone written in C with Raylib, built to spend some time closer to the machine." Stack=true StackText="C · Raylib"/><Instance name="Project 8" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="Srimad Bhagavatam RAG" DescriptionText="A retrieval-augmented chatbot that answers only from Srila Prabhupada's purports, and refuses everything else." Stack=true StackText="Python · ChromaDB · sentence-transformers · Gemini · Flask"/><Instance name="Project 9" component="EntryRow" w="fill" Kind="project" Density="spacious" Title="ACS" DescriptionText="A small compiler in C++ for a language of my own, written to understand how a compiler front end fits together." Stack=true StackText="C++"/></Frame></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s08], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s08], "collection": $theme, "mode": $mode(Theme/Light)}
+$s08-110 = $1(#${s08} *[name="Filter bar"] *[name="Filters"])
+$s08-111 = $1(#${s08} *[name="Filter bar"] Instance[name="Search"])
+$s08-112 = $1(#${s08} *[name="Project 1"] *[name="Meta"])
+$s08-113 = $1(#${s08} *[name="Project 1"] *[name="Meta"] *[name="Tags"])
+$s08-114 = $1(#${s08} *[name="Project 1"] *[name="Meta"] Instance[name="Link"])
+$s08-115 = $1(#${s08} *[name="Project 2"] *[name="Meta"])
+$s08-116 = $1(#${s08} *[name="Project 2"] *[name="Meta"] *[name="Tags"])
+$s08-117 = $1(#${s08} *[name="Project 2"] *[name="Meta"] Instance[name="Link"])
+$s08-118 = $1(#${s08} *[name="Project 3"] *[name="Meta"])
+$s08-119 = $1(#${s08} *[name="Project 3"] *[name="Meta"] *[name="Tags"])
+$s08-120 = $1(#${s08} *[name="Project 3"] *[name="Meta"] Instance[name="Link"])
+$s08-121 = $1(#${s08} *[name="Project 4"] *[name="Meta"])
+$s08-122 = $1(#${s08} *[name="Project 4"] *[name="Meta"] *[name="Tags"])
+$s08-123 = $1(#${s08} *[name="Project 4"] *[name="Meta"] Instance[name="Link"])
+$s08-124 = $1(#${s08} *[name="Project 5"] *[name="Meta"])
+$s08-125 = $1(#${s08} *[name="Project 5"] *[name="Meta"] *[name="Tags"])
+$s08-126 = $1(#${s08} *[name="Project 5"] *[name="Meta"] Instance[name="Link"])
+$s08-127 = $1(#${s08} *[name="Project 6"] *[name="Meta"])
+$s08-128 = $1(#${s08} *[name="Project 6"] *[name="Meta"] *[name="Tags"])
+$s08-129 = $1(#${s08} *[name="Project 6"] *[name="Meta"] Instance[name="Link"])
+$s08-130 = $1(#${s08} *[name="Project 7"] *[name="Meta"])
+$s08-131 = $1(#${s08} *[name="Project 7"] *[name="Meta"] *[name="Tags"])
+$s08-132 = $1(#${s08} *[name="Project 7"] *[name="Meta"] Instance[name="Link"])
+$s08-133 = $1(#${s08} *[name="Project 8"] *[name="Meta"])
+$s08-134 = $1(#${s08} *[name="Project 8"] *[name="Meta"] *[name="Tags"])
+$s08-135 = $1(#${s08} *[name="Project 8"] *[name="Meta"] Instance[name="Link"])
+$s08-136 = $1(#${s08} *[name="Project 9"] *[name="Meta"])
+$s08-137 = $1(#${s08} *[name="Project 9"] *[name="Meta"] *[name="Tags"])
+$s08-138 = $1(#${s08} *[name="Project 9"] *[name="Meta"] Instance[name="Link"])
+$s08-139 = $1(#${s08} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s08-110}"><Instance name="Topic" component="Select" Style="underline" InlineLabel=true Label="Topic" Value="All topics"/><Instance name="Sort" component="Select" Style="underline" InlineLabel=true Label="Sort" Value="Newest"/></Frame>
+<Instance id="${s08-111}" Placeholder="Search by name, description, tag or stack"/>
+<Instance id="${s08-112}" Date="July 2026" Duration=false LinkShown=true/>
+<Frame id="${s08-113}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Evaluation"/></Frame>
+<Instance id="${s08-114}" Label="GitHub"/>
+<Instance id="${s08-115}" Date="May 2026" Duration=false LinkShown=true/>
+<Frame id="${s08-116}"><Instance component="Tag" Kind="category" Label="Tools"/></Frame>
+<Instance id="${s08-117}" Label="GitHub"/>
+<Instance id="${s08-118}" Date="January 2025" Duration=false LinkShown=true/>
+<Frame id="${s08-119}"><Instance component="Tag" Kind="category" Label="Robotics"/><Instance component="Tag" Kind="category" Label="Planning"/><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s08-120}" Label="GitHub"/>
+<Instance id="${s08-121}" Date="August 2026" Duration=false LinkShown=true/>
+<Frame id="${s08-122}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Evaluation"/><Instance component="Tag" Kind="category" Label="Research"/></Frame>
+<Instance id="${s08-123}" Label="GitHub"/>
+<Instance id="${s08-124}" Date="May 2026" Duration=false LinkShown=true/>
+<Frame id="${s08-125}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Systems"/></Frame>
+<Instance id="${s08-126}" Label="GitHub"/>
+<Instance id="${s08-127}" Date="April 2026" Duration=false LinkShown=true/>
+<Frame id="${s08-128}"><Instance component="Tag" Kind="category" Label="Full-stack"/></Frame>
+<Instance id="${s08-129}" Label="GitHub"/>
+<Instance id="${s08-130}" Date="September 2025" Duration=false LinkShown=true/>
+<Frame id="${s08-131}"><Instance component="Tag" Kind="category" Label="Systems"/><Instance component="Tag" Kind="category" Label="Games"/></Frame>
+<Instance id="${s08-132}" Label="GitHub"/>
+<Instance id="${s08-133}" Date="April 2025" Duration=false LinkShown=true/>
+<Frame id="${s08-134}"><Instance component="Tag" Kind="category" Label="Retrieval"/><Instance component="Tag" Kind="category" Label="Tools"/></Frame>
+<Instance id="${s08-135}" Label="GitHub"/>
+<Instance id="${s08-136}" Date="April 2024" Duration=false LinkShown=true/>
+<Frame id="${s08-137}"><Instance component="Tag" Kind="category" Label="Systems"/><Instance component="Tag" Kind="category" Label="Languages"/></Frame>
+<Instance id="${s08-138}" Label="GitHub"/>
+<Frame id="${s08-139}"><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+
+# S09 · Project — Atlas — Site · Light · Desktop: the ladder table, the repo link and the stack.
+$s09 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S09 · Project — Atlas" device="desktop" x=9659 y=0 h="hug" layout="horizontal" fill="{color/bg/canvas}" mainAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Rail column" layout="vertical" padding="{space/stack/xl} 0" sizingH="hug" sizingV="hug" fill="none"><Instance name="Rail" component="RailNav" Kind="contents" Identity=false Email=false/></Frame>
+  <Frame name="Column" clip=false layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Frame name="Top links" layout="horizontal" mainAlign="spaceBetween" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance name="Back" component="Link" Kind="back" Label="Projects"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame><Instance name="Header" clip=false component="PageHeader" w="fill" Kind="article" BackLinkShown=false MetaShown=true Title="Atlas" LeadText="A harness that asks whether giving a coding agent more project context actually helps, and what it costs."/><Frame name="Prose" clip=false layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="Heading 1" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">The problem</Text><Text name="Paragraph 2" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Everyone agrees that giving a coding agent more context helps. Almost nobody can say how much, for a particular repository, or what it costs. The advice is generic: add a README, add per-directory notes, give it memory. Whether any of that pays for itself in your codebase is left as an exercise.</Text><Text name="Heading 3" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">What it does</Text><Text name="Paragraph 4" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">It points a headless coding agent at a repo and a task, then runs that same task across a ladder of context environments, grades every run against a synthesised test battery, and charts the token cost of each rung.</Text><Instance name="Table 5" component="Table" w="fill"/><Text name="Paragraph 6" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">E0 is genuinely bare: the repo’s own orienting documents are stripped first, and each environment’s context is committed as a baseline so the agent’s solution diff never quietly includes the documents that were injected into it.</Text><Text name="Paragraph 7" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Four agent CLIs sit behind one interface, each with its own concurrency and its own native context filename: OpenAI Codex, Claude Code, Gemini CLI and Google Antigravity. Authentication is handled by refusing to handle it, so you log into the CLI yourself and no credentials pass through the harness.</Text><Text name="Heading 8" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Proving the grader</Text><Text name="Paragraph 9" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The test battery is written by a model, so the question is not whether it runs but whether it <i>discriminates</i>. Synthesis floor-checks each criterion against the untouched repo, which establishes that it fails before the fix and quietly assumes it passes after.</Text><Text name="Paragraph 10" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">That assumption is false in a way the check cannot see. A criterion shaped exit_code == 0 and &lt;broken expression&gt; short-circuits on the base tree: the command exits non-zero, the broken half is never evaluated, and the criterion looks cleanly discriminating. It only breaks once a correct solution makes the command succeed.</Text><Text name="Paragraph 11" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">Measured in the field: 3 of 7 criteria scored “undecided” against a <i>verified-correct solution</i>, which grades a finished run as unfinished. The fix is to prove the battery from both sides by handing the task known-good reference patches, so a criterion has to fail on the base and pass on a real solution before it is trusted.</Text><Text name="Heading 12" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">A second instrument</Text><Text name="Paragraph 13" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">--experiment wur runs Workspace Uptake and Retention on the same machinery. Instead of asking whether richer context helps, it plants a single fact that cuts against the model’s prior and measures whether that fact crosses four boundaries: <i>available, read, used, retained</i>. Arms differ only in where the fact sits and in what format, and a probe interrupts every one to three tool calls to ask which facts the agent currently believes are active.</Text><Text name="Heading 14" style="text/heading-3" fill="{color/text/primary}" w="fill" resize="autoHeight">Where it stands</Text><Text name="Paragraph 15" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">The ladder runs, the grader proof runs, and there is a dashboard over the job telemetry. The dashboard has not been updated for the uptake experiment: it still reads the ladder’s record shape and labels environments E0 to E6, so uptake results go through a notebook instead.</Text><Text name="Paragraph 16" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">One deployment note recorded in the docs: planted tokens are derived from a salt plus public values, so the salt has to be set before collecting anything intended for publication, or every nonce in a checkout is recomputable.</Text></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="post"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s09], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s09], "collection": $theme, "mode": $mode(Theme/Light)}
+$s09-140 = $1(#${s09} *[name="Rail"] > *[name="Items"])
+$s09-141 = $1(#${s09} *[name="Header"] *[name="Meta"])
+$s09-142 = $1(#${s09} *[name="Header"] *[name="Meta"] *[name="Tags"])
+$s09-143 = $1(#${s09} *[name="Header"] *[name="Links"])
+$s09-144 = $1(#${s09} *[name="Table 5"] *[name="Rows"])
+$s09-145 = $1(#${s09} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s09-140}"><Instance component="Rail item" State="rest" Number="01" Label="The problem"/><Instance component="Rail item" State="rest" Number="02" Label="What it does"/><Instance component="Rail item" State="rest" Number="03" Label="Proving the grader"/><Instance component="Rail item" State="rest" Number="04" Label="A second instrument"/><Instance component="Rail item" State="rest" Number="05" Label="Where it stands"/></Frame>
+<Instance id="${s09-141}" Date="July 2026" Duration=false/>
+<Frame id="${s09-142}"><Instance component="Tag" Kind="category" Label="Agents"/><Instance component="Tag" Kind="category" Label="Evaluation"/></Frame>
+<Frame id="${s09-143}"><Instance name="Repo" component="Link" Kind="external" Label="GitHub"/><Text name="Stack" style="text/label" fill="{color/text/accent}" w="fill" resize="autoHeight">Python · Codex · Claude Code · Gemini CLI · Antigravity</Text></Frame>
+<Frame id="${s09-144}"><Instance name="Row 0" component="Table row" w="fill" Kind="header"/><Instance name="Row 1" component="Table row" w="fill" Kind="body"/><Instance name="Row 2" component="Table row" w="fill" Kind="body"/><Instance name="Row 3" component="Table row" w="fill" Kind="body"/><Instance name="Row 4" component="Table row" w="fill" Kind="body"/><Instance name="Row 5" component="Table row" w="fill" Kind="body"/><Instance name="Row 6" component="Table row" w="fill" Kind="body"/><Instance name="Row 7" component="Table row" w="fill" Kind="last"/></Frame>
+<Frame id="${s09-145}"><Instance name="Back" component="Link" Kind="back" Label="Projects"/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+$s09-146 = $1(#${s09} *[name="Table 5"] *[name="Row 0"] *[name="Cells"])
+$s09-147 = $1(#${s09} *[name="Table 5"] *[name="Row 1"] *[name="Cells"])
+$s09-148 = $1(#${s09} *[name="Table 5"] *[name="Row 2"] *[name="Cells"])
+$s09-149 = $1(#${s09} *[name="Table 5"] *[name="Row 3"] *[name="Cells"])
+$s09-150 = $1(#${s09} *[name="Table 5"] *[name="Row 4"] *[name="Cells"])
+$s09-151 = $1(#${s09} *[name="Table 5"] *[name="Row 5"] *[name="Cells"])
+$s09-152 = $1(#${s09} *[name="Table 5"] *[name="Row 6"] *[name="Cells"])
+$s09-153 = $1(#${s09} *[name="Table 5"] *[name="Row 7"] *[name="Cells"])
+markup.apply {"markup": <<<}
+<Frame id="${s09-146}"><Text name="Rung" style="text/ui" fill="{color/text/primary}" w=64 resize="autoHeight">Rung</Text><Text name="What" style="text/ui" fill="{color/text/primary}" w="fill" resize="autoHeight">What the agent gets</Text></Frame>
+<Frame id="${s09-147}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E0</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">bare repo, orienting docs stripped</Text></Frame>
+<Frame id="${s09-148}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E1</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">+ README</Text></Frame>
+<Frame id="${s09-149}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E2</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">+ AGENTS</Text></Frame>
+<Frame id="${s09-150}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E3</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">+ AGENTS + PROJECT</Text></Frame>
+<Frame id="${s09-151}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E4</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">full scaffold, plus the agent’s native context file and a memory skeleton</Text></Frame>
+<Frame id="${s09-152}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E5</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">+ seeded memory: facts, constraints, preferences</Text></Frame>
+<Frame id="${s09-153}"><Text name="Rung" style="text/body-small" fill="{color/text/primary}" w=64 resize="autoHeight">E6</Text><Text name="What" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">per-directory context rails and episodic memory</Text></Frame>
+>>>
+
+# S10 · Not found — Site · Light · Desktop: /404 and its recovery links.
+$s10 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S10 · Not found" device="desktop" x=11259 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Column" layout="vertical" gap="{space/stack/lg}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" component="PageHeader" w="fill" Kind="error" Title="404" LeadText="This one got away."/><Frame name="Body" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="Body 1" style="text/body" fill="{color/text/secondary}" w="fill" resize="autoHeight">Either I moved this page, renamed it, or linked to something that never existed in the first place. I obsess over questions most people would consider unnecessary, so missing <i>does this URL resolve?</i> is a little embarrassing.</Text><Text name="Body 2" style="text/body" fill="{color/text/secondary}" w="fill" resize="autoHeight">The writing is the best place to start again. That is where the substance lives.</Text></Frame><Frame name="Recovery" layout="horizontal" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="Read the writing" component="Link" Kind="nav" Label="Read the writing" Arrow=false/><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/><Instance name="Contact" component="Link" Kind="nav" Label="Contact" Arrow=false/></Frame><Instance name="Footer" component="PageFooter" w="fill" Kind="site"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s10], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s10], "collection": $theme, "mode": $mode(Theme/Light)}
+$s10-154 = $1(#${s10} *[name="Footer"] *[name="Links"])
+markup.apply {"markup": <<<}
+<Frame id="${s10-154}"><Instance name="Home" component="Link" Kind="nav" Label="Home" Arrow=false/></Frame>
+>>>
+
+# S11 · Home — keyboard and reduced motion: the skip link focused, the rail's “02 Current focus”
+# focused, the companies band static (the site stops it under reduced motion; it has no pause button).
+$s11 = markup.apply {"parent": $site, "markup": <<<}
+<Screen name="S11 · Home — keyboard and reduced motion" device="desktop" x=12859 y=0 h="hug" layout="horizontal" fill="{color/bg/canvas}" mainAlign="center" padding="0 {space/gutter} {space/stack/xl} {space/gutter}" gap="{space/stack/xl}">
+  <Frame name="Rail column" layout="vertical" padding="{space/stack/xl} 0" sizingH="hug" sizingV="hug" fill="none"><Instance name="Rail" component="RailNav" Kind="sections" EmailText="designer@example.com"/></Frame>
+  <Frame name="Column" layout="vertical" gap="{space/stack/xl}" w="{size/measure}" sizingV="hug" fill="none"><Instance name="Header" component="PageHeader" w="fill" Kind="hero" BackLinkShown=false Title="अंकित द्विवेदी" LeadText="AI researcher, Engineer, Writer and Filmmaker." Intro=true IntroText="Member of Technical Staff at quirq AI.
+Creator of Point of Uncertainty YouTube channel.
+I love working on the hardest of problems because I know sooner or later I will find the answer."/><Instance name="Companies" component="Marquee" w="fill" Paused=true PauseButton=false/><Frame name="About" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Instance name="About heading" component="SectionHeading" w="fill" Kind="numbered" Number="01" Title="About"/><Frame name="About text" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none"><Text name="About text 1" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">People often confuse <b>"Who am I?"</b> with <b>"What have I achieved?"</b> and they often mix it all up.</Text><Text name="About text 2" style="text/body" fill="{color/text/primary}" w="fill" resize="autoHeight">I am an engineer and researcher working on Agentic Infrastructure and environments for AI Alignment. At quirq AI, I have worked on improving sandboxing and observation of AI agents.</Text></Frame></Frame></Frame>
+  <Instance name="Skip link" component="Link" Kind="skip" State="focus" Label="Skip to content" absolute=true x=24 y=16/>
+</Screen>
+>>>
+node.setMode {"ids": [$s11], "collection": $brand, "mode": $mode(Brand/Site)}
+node.setMode {"ids": [$s11], "collection": $theme, "mode": $mode(Theme/Light)}
+$s11-155 = $1(#${s11} *[name="Rail"] > *[name="Items"])
+$s11-156 = $1(#${s11} *[name="Header"] *[name="Links"])
+$s11-157 = $1(#${s11} *[name="Companies"] *[name="Items"])
+markup.apply {"markup": <<<}
+<Frame id="${s11-155}"><Instance component="Rail item" State="rest" Number="01" Label="About"/><Instance component="Rail item" State="focus" Number="02" Label="Current focus"/><Instance component="Rail item" State="rest" Number="03" Label="Writing"/><Instance component="Rail item" State="rest" Number="04" Label="Projects"/><Instance component="Rail item" State="rest" Number="05" Label="Notes"/><Instance component="Rail item" State="rest" Number="06" Label="Contact"/></Frame>
+<Frame id="${s11-156}"><Instance name="Read the writing" component="Link" Kind="nav" Label="Read the writing" Arrow=true/></Frame>
+<Frame id="${s11-157}"><Instance component="Marquee item" Name="BetterHelp"/><Instance component="Marquee item" Name="MoonshotAI"/><Instance component="Marquee item" Name="xo.builders"/><Instance component="Marquee item" Name="quirq AI"/><Instance component="Marquee item" Name="OpenAI"/></Frame>
+>>>
+
+# vanGogh's screens (S12–S20) are on their own page: vanGogh brand, Dark (the app's chrome) unless the
+# SPEC makes the screen a light one.
+$vangogh = page.create {}
+node.rename {"id": $vangogh, "name": "vanGogh"}
+
+# S12 · Files: tabs with counts, search, the one primary action, file cards, a card's menu open, a tooltip.
+$s12 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S12 · vanGogh — Files" device="desktop" x=0 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="{space/stack/xl} {space/stack/xl}" gap="{space/stack/lg}">
+  <Text name="Title" style="text/heading-2" fill="{color/text/primary}">Files</Text>
+  <Frame name="Toolbar" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="fill" sizingV="hug" fill="none" mainAlign="spaceBetween"><Instance name="File tabs" component="Tabs" Style="underline"/><Frame name="Tools" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="Search" component="TextField" w=280 ShowLabel=false LeadingIconShown=true Placeholder="Search files"/><Instance name="View toggle" component="IconButton" Kind="ghost" Icon="Icon[Glyph=menu]" AccessibleLabel="Show as list"/><Instance name="New file" component="Button" Kind="primary" Label="New file" LeadingIconShown=true LeadingIcon="Icon[Glyph=plus]"/></Frame></Frame>
+  <Frame name="Files" layout="horizontal" wrap=true gap="{space/gutter}" crossGap="{space/gutter}" w="fill" sizingV="hug" fill="none"><Instance name="File 0" component="Card" w=332 Kind="interactive" State="rest" Title="Poster" Meta="Edited 2 hours ago"/><Instance name="File 1" component="Card" w=332 Kind="interactive" State="hover" Title="vanGogh × Site" Meta="Edited yesterday"/><Instance name="File 2" component="Card" w=332 Kind="interactive" State="rest" Title="Onboarding flow" Meta="Edited 3 days ago"/><Instance name="File 3" component="Card" w=332 Kind="interactive" State="rest" Title="Pricing page" Meta="Edited last week"/><Instance name="File 4" component="Card" w=332 Kind="interactive" State="rest" Title="Mobile app" Meta="Edited Oct 2"/><Instance name="File 5" component="Card" w=332 Kind="interactive" State="rest" Title="Icon set" Meta="Edited Sep 28"/><Instance name="File 6" component="Card" w=332 Kind="interactive" State="rest" Title="Pitch deck" Meta="Edited Sep 20"/><Instance name="File 7" component="Card" w=332 Kind="interactive" State="rest" Title="Website redesign" Meta="Edited Sep 14"/></Frame>
+  <Instance name="File actions" component="IconButton" Kind="secondary" Size="sm" Icon="Icon[Glyph=more]" AccessibleLabel="Actions for vanGogh × Site" absolute=true x=596 y=290/>
+  <Instance name="File menu" component="Menu" absolute=true x=640 y=330/>
+  <Instance name="View tip" component="Tooltip" Placement="bottom" Text="Show as list" absolute=true x=1232 y=124/>
+</Screen>
+>>>
+node.setMode {"ids": [$s12], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s12], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s12-158 = $1(#${s12} *[name="File tabs"] *[name="Tabs"])
+$s12-159 = $1(#${s12} *[name="File 0"] *[name="Content"])
+$s12-160 = $1(#${s12} *[name="File 1"] *[name="Content"])
+$s12-161 = $1(#${s12} *[name="File 2"] *[name="Content"])
+$s12-162 = $1(#${s12} *[name="File 3"] *[name="Content"])
+$s12-163 = $1(#${s12} *[name="File 4"] *[name="Content"])
+$s12-164 = $1(#${s12} *[name="File 5"] *[name="Content"])
+$s12-165 = $1(#${s12} *[name="File 6"] *[name="Content"])
+$s12-166 = $1(#${s12} *[name="File 7"] *[name="Content"])
+$s12-167 = $1(#${s12} *[name="File menu"] *[name="Items"])
+markup.apply {"markup": <<<}
+<Frame id="${s12-158}"><Instance name="Recent" component="Tab" Selected=true Label="Recent" CountShown=true/><Instance name="Shared" component="Tab" Selected=false Label="Shared" CountShown=true/><Instance name="Trash" component="Tab" Selected=false Label="Trash" CountShown=true/></Frame>
+<Frame id="${s12-159}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/><Instance component="Avatar" Size="sm" Kind="initials" Initials="MR" Name="MR"/></Frame></Frame>
+<Frame id="${s12-160}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/></Frame></Frame>
+<Frame id="${s12-161}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/><Instance component="Avatar" Size="sm" Kind="initials" Initials="JL" Name="JL"/><Instance component="Avatar" Size="sm" Kind="initials" Initials="MR" Name="MR"/></Frame></Frame>
+<Frame id="${s12-162}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="JL" Name="JL"/></Frame></Frame>
+<Frame id="${s12-163}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/></Frame></Frame>
+<Frame id="${s12-164}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="MR" Name="MR"/><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/></Frame></Frame>
+<Frame id="${s12-165}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/></Frame></Frame>
+<Frame id="${s12-166}"><Frame name="People" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Instance component="Avatar" Size="sm" Kind="initials" Initials="JL" Name="JL"/><Instance component="Avatar" Size="sm" Kind="initials" Initials="AD" Name="AD"/></Frame></Frame>
+<Frame id="${s12-167}"><Instance name="Open" component="Menu item" w="fill" Label="Open"/><Instance name="Duplicate" component="Menu item" w="fill" Label="Duplicate" State="hover" Shortcut=true ShortcutText="⌘D"/><Instance name="Move" component="Menu item" w="fill" Label="Move to project…"/><Instance name="Rule" component="Divider" w="fill"/><Instance name="Delete" component="Menu item" w="fill" Label="Delete" Kind="danger"/></Frame>
+>>>
+$s12-168 = $1(#${s12} *[name="File tabs"] Instance[name="Recent"] Instance[name="Count"])
+$s12-169 = $1(#${s12} *[name="File tabs"] Instance[name="Shared"] Instance[name="Count"])
+$s12-170 = $1(#${s12} *[name="File tabs"] Instance[name="Trash"] Instance[name="Count"])
+markup.apply {"markup": <<<}
+<Instance id="${s12-168}" Label="8"/>
+<Instance id="${s12-169}" Label="3"/>
+<Instance id="${s12-170}" Label="2"/>
+>>>
+
+# S13 · Files, first run: what vanGogh is, and the two ways to start.
+$s13 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S13 · vanGogh — Files, first run" device="desktop" x=1600 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="{space/stack/xl} {space/stack/xl}" gap="{space/stack/lg}">
+  <Text name="Title" style="text/heading-2" fill="{color/text/primary}">Files</Text>
+  <Frame name="Toolbar" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="fill" sizingV="hug" fill="none" mainAlign="spaceBetween"><Instance name="File tabs" component="Tabs" Style="underline"/><Frame name="Tools" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="Search" component="TextField" w=280 ShowLabel=false LeadingIconShown=true Placeholder="Search files"/><Instance name="View toggle" component="IconButton" Kind="ghost" Icon="Icon[Glyph=menu]" AccessibleLabel="Show as list"/><Instance name="New file" component="Button" Kind="primary" Label="New file" LeadingIconShown=true LeadingIcon="Icon[Glyph=plus]"/></Frame></Frame>
+  <Frame name="Welcome" layout="vertical" gap="{space/stack/md}" w="fill" sizingV="hug" fill="none" crossAlign="center" padding="{space/stack/xl} 0"><Instance name="Empty" component="StateBlock" w=480 State="empty" Title="Make your first file" Body="vanGogh is a design tool where you and an AI work on the same file, every change tracked and reviewable. Start a file, or open a folder of designs you already have." Icon="Icon[Glyph=sparkle]" ActionShown=false/><Frame name="Start" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="New file" component="Button" Kind="primary" Label="New file" LeadingIconShown=true LeadingIcon="Icon[Glyph=plus]"/><Instance name="Open a folder" component="Button" Kind="secondary" Label="Open a folder"/></Frame><Instance name="Reference" component="Link" Kind="inline" Label="See the reference design system" Arrow=true/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s13], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s13], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s13-171 = $1(#${s13} *[name="File tabs"] *[name="Tabs"])
+markup.apply {"markup": <<<}
+<Frame id="${s13-171}"><Instance name="Recent" component="Tab" Selected=true Label="Recent"/><Instance name="Shared" component="Tab" Selected=false Label="Shared"/><Instance name="Trash" component="Tab" Selected=false Label="Trash"/></Frame>
+>>>
+
+# S14 · Sign in (hosted mode): email, magic link, GitHub, then the sent state.
+$s14 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S14 · vanGogh — Sign in" device="desktop" x=3200 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" crossAlign="center" padding="{space/stack/xl} 0" gap="{space/stack/lg}">
+  <Frame name="Panel" layout="vertical" gap="{space/stack/md}" w=400 padding="{space/inset/lg}" radius="{radius/container}" fill="{color/bg/surface}" stroke="{color/border/subtle}" strokeWeight="{stroke/default}" sizingV="hug"><Text name="Title" style="text/heading-3" fill="{color/text/primary}">Sign in to vanGogh</Text><Text name="Lead" style="text/body-small" fill="{color/text/secondary}" w="fill" resize="autoHeight">We email you a link; no password to remember.</Text><Instance name="Email" component="TextField" w="fill" Label="Email" Placeholder="you@example.com" ShowValue=true ShowPlaceholder=false Value="ankit@example.com"/><Instance name="Send" component="Button" w="fill" Kind="primary" Size="lg" Label="Send magic link"/><Instance name="Or" component="Divider" w="fill" Label=true LabelText="or"/><Instance name="GitHub" component="Button" w="fill" Kind="secondary" Size="lg" Label="Continue with GitHub" TrailingIconShown=true TrailingIcon="Icon[Glyph=external]"/><Instance name="Sent" component="Callout" w="fill" Style="banner" Tone="success" Title="Check your email for the sign-in link"/><Instance name="Other email" component="Link" Kind="inline" Label="Use a different email"/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s14], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s14], "collection": $theme, "mode": $mode(Theme/Light)}
+$s14-172 = $1(#${s14} *[name="Sent"] *[name="Body"])
+markup.apply {"markup": <<<}
+<Frame id="${s14-172}"><Text name="Body text" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">We sent it to ankit@example.com. It works once and expires in 15 minutes.</Text></Frame>
+>>>
+
+# S15 · Settings ▸ Appearance: radios, a segmented control, switches, a select, a checkbox.
+$s15 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S15 · vanGogh — Settings ▸ Appearance" device="desktop" x=4800 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="{space/stack/xl} {space/stack/xl}" gap="{space/stack/lg}">
+  <Text name="Title" style="text/heading-2" fill="{color/text/primary}">Settings</Text>
+  <Instance name="Settings tabs" component="Tabs" Style="underline"/>
+  <Frame name="Appearance" layout="vertical" gap="{space/stack/lg}" w=560 sizingV="hug" fill="none"><Frame name="Theme" layout="vertical" gap="{space/stack/xs}" w="fill" sizingV="hug" fill="none"><Text name="Theme label" style="text/label" fill="{color/text/secondary}">Theme</Text><Instance name="Dark" component="Radio" Selected=true Label="Dark" ShowDescription=true Description="Easier on the eyes at night."/><Instance name="Light" component="Radio" Label="Light"/><Instance name="System" component="Radio" Label="System"/></Frame><Frame name="Density group" layout="vertical" gap="{space/stack/xs}" w="fill" sizingV="hug" fill="none"><Text name="Density label" style="text/label" fill="{color/text/secondary}">Density</Text><Instance name="Density" component="Tabs" Style="segmented"/></Frame><Frame name="Motion and contrast" layout="vertical" gap="{space/stack/xs}" w="fill" sizingV="hug" fill="none"><Instance name="Reduce motion" component="Switch" Label="Reduce motion"/><Frame name="High contrast row" layout="horizontal" gap="{space/stack/xs}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="High contrast" component="Switch" Label="High contrast"/><Instance name="About contrast" component="IconButton" Kind="ghost" Size="sm" Icon="Icon[Glyph=info]" AccessibleLabel="About high contrast"/></Frame></Frame><Instance name="Font size" component="Select" w=240 InlineLabel=true Label="UI font size" Value="13 px"/><Instance name="Measurements" component="Checkbox" Checked="true" Label="Show measurement labels" ShowDescription=true Description="Distances while you drag."/><Instance name="Rule" component="Divider" w="fill"/><Frame name="Actions" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="Reset" component="Button" Kind="secondary" Label="Reset"/><Instance name="Save" component="Button" Kind="primary" Label="Save"/></Frame></Frame>
+  <Instance name="Contrast tip" component="Tooltip" Placement="right" Text="Stronger borders and text in the editor" absolute=true x=184 y=366/>
+</Screen>
+>>>
+node.setMode {"ids": [$s15], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s15], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s15-173 = $1(#${s15} *[name="Settings tabs"] *[name="Tabs"])
+$s15-174 = $1(#${s15} *[name="Density"] *[name="Tabs"])
+markup.apply {"markup": <<<}
+<Frame id="${s15-173}"><Instance name="General" component="Tab" Selected=false Label="General"/><Instance name="Appearance" component="Tab" Selected=true Label="Appearance"/><Instance name="Shortcuts" component="Tab" Selected=false Label="Shortcuts"/><Instance name="Account" component="Tab" Selected=false Label="Account"/></Frame>
+<Frame id="${s15-174}"><Instance name="Comfortable" component="Tab" Selected=true Label="Comfortable"/><Instance name="Compact" component="Tab" Selected=false Label="Compact"/></Frame>
+>>>
+
+# S16 · Variables: collections, modes as columns (each swatch in its column's theme), a row's menu.
+$s16 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S16 · vanGogh — Variables" device="desktop" x=6400 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="{space/stack/xl} {space/stack/xl}" gap="{space/stack/lg}">
+  <Text name="Title" style="text/heading-2" fill="{color/text/primary}">Local variables</Text>
+  <Frame name="Toolbar" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="fill" sizingV="hug" fill="none" mainAlign="spaceBetween"><Instance name="Collections" component="Tabs" Style="underline"/><Frame name="Tools" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="Mode" component="Select" w=200 Label="Mode" InlineLabel=true Value="All modes"/><Instance name="Search" component="TextField" w=280 ShowLabel=false LeadingIconShown=true Placeholder="Search variables"/></Frame></Frame>
+  <Instance name="Variables" component="Table" w="fill" Caption=true CaptionText="Theme · 43 variables"/>
+  <Instance name="Row menu" component="Menu" absolute=true x=830 y=244/>
+  <Instance name="Scope tip" component="Tooltip" Placement="top" Text="Fills of frames and shapes" absolute=true x=24 y=150/>
+</Screen>
+>>>
+node.setMode {"ids": [$s16], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s16], "collection": $theme, "mode": $mode(Theme/Light)}
+$s16-175 = $1(#${s16} *[name="Collections"] *[name="Tabs"])
+$s16-176 = $1(#${s16} *[name="Variables"] *[name="Rows"])
+$s16-177 = $1(#${s16} *[name="Row menu"] *[name="Items"])
+markup.apply {"markup": <<<}
+<Frame id="${s16-175}"><Instance name="Primitives" component="Tab" Selected=false Label="Primitives"/><Instance name="Brand" component="Tab" Selected=false Label="Brand"/><Instance name="Theme" component="Tab" Selected=true Label="Theme"/><Instance name="Styles" component="Tab" Selected=false Label="Styles"/></Frame>
+<Frame id="${s16-176}"><Instance name="Row 0" component="Table row" w="fill" Kind="header" State="rest"/><Instance name="Row 1" component="Table row" w="fill" Kind="body" State="rest"/><Instance name="Row 2" component="Table row" w="fill" Kind="body" State="hover"/><Instance name="Row 3" component="Table row" w="fill" Kind="body" State="rest"/><Instance name="Row 4" component="Table row" w="fill" Kind="body" State="rest"/><Instance name="Row 5" component="Table row" w="fill" Kind="body" State="rest"/><Instance name="Row 6" component="Table row" w="fill" Kind="last" State="rest"/></Frame>
+<Frame id="${s16-177}"><Instance name="Edit" component="Menu item" w="fill" Label="Edit"/><Instance name="Duplicate" component="Menu item" w="fill" Label="Duplicate"/><Instance name="Delete" component="Menu item" w="fill" Label="Delete" Kind="danger"/></Frame>
+>>>
+$s16-178 = $1(#${s16} *[name="Variables"] *[name="Row 0"] *[name="Cells"])
+$s16-179 = $1(#${s16} *[name="Variables"] *[name="Row 1"] *[name="Cells"])
+$s16-180 = $1(#${s16} *[name="Variables"] *[name="Row 2"] *[name="Cells"])
+$s16-181 = $1(#${s16} *[name="Variables"] *[name="Row 3"] *[name="Cells"])
+$s16-182 = $1(#${s16} *[name="Variables"] *[name="Row 4"] *[name="Cells"])
+$s16-183 = $1(#${s16} *[name="Variables"] *[name="Row 5"] *[name="Cells"])
+$s16-184 = $1(#${s16} *[name="Variables"] *[name="Row 6"] *[name="Cells"])
+markup.apply {"markup": <<<}
+<Frame id="${s16-178}"><Text name="Name" style="text/ui" fill="{color/text/primary}" w=320 resize="autoHeight">Name</Text><Text name="Light" style="text/ui" fill="{color/text/primary}" w=320 resize="autoHeight">Light</Text><Text name="Dark" style="text/ui" fill="{color/text/primary}" w="fill" resize="autoHeight">Dark</Text></Frame>
+<Frame id="${s16-179}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/bg/canvas</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" w=16 h=16 radius="{radius/control}" fill="{color/bg/canvas}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/bg/canvas"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" w=16 h=16 radius="{radius/control}" fill="{color/bg/canvas}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/bg/canvas"/></Frame></Frame>
+<Frame id="${s16-180}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/bg/surface</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" w=16 h=16 radius="{radius/control}" fill="{color/bg/surface}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/bg/surface"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" w=16 h=16 radius="{radius/control}" fill="{color/bg/surface}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/bg/surface"/><Instance name="Row actions" component="IconButton" Kind="ghost" Size="sm" Icon="Icon[Glyph=more]" AccessibleLabel="Actions for color/bg/surface"/></Frame></Frame>
+<Frame id="${s16-181}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/text/primary</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" layout="horizontal" sizingH="hug" sizingV="hug" fill="none"><Text name="Sample" style="text/ui" fill="{color/text/primary}">Aa</Text></Frame><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/text/primary"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" layout="horizontal" sizingH="hug" sizingV="hug" fill="none"><Text name="Sample" style="text/ui" fill="{color/text/primary}">Aa</Text></Frame><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/text/primary"/></Frame></Frame>
+<Frame id="${s16-182}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/text/secondary</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" layout="horizontal" sizingH="hug" sizingV="hug" fill="none"><Text name="Sample" style="text/ui" fill="{color/text/secondary}">Aa</Text></Frame><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/text/secondary"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" layout="horizontal" sizingH="hug" sizingV="hug" fill="none"><Text name="Sample" style="text/ui" fill="{color/text/secondary}">Aa</Text></Frame><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/text/secondary"/></Frame></Frame>
+<Frame id="${s16-183}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/bg/accent</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" w=16 h=16 radius="{radius/control}" fill="{color/bg/accent}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/bg/accent"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" w=16 h=16 radius="{radius/control}" fill="{color/bg/accent}" stroke="{color/border/control}" strokeWeight="{stroke/default}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/bg/accent"/></Frame></Frame>
+<Frame id="${s16-184}"><Frame name="Name cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w=320 sizingV="hug" fill="none"><Instance name="Scope" component="Icon" Glyph="info"/><Text name="Name" style="text/body-small" fill="{color/text/primary}">color/border/subtle</Text></Frame><Frame name="Light cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w=320 sizingV="hug"><Frame name="Swatch light" w=16 h=16 radius="{radius/control}" fill="none" stroke="{color/border/subtle}" strokeWeight="{stroke/focus}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="light/border/subtle"/></Frame><Frame name="Dark cell" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" padding="{space/inset/sm}" radius="{radius/control}" fill="{color/bg/surface}" w="fill" sizingV="hug"><Frame name="Swatch dark" w=16 h=16 radius="{radius/control}" fill="none" stroke="{color/border/subtle}" strokeWeight="{stroke/focus}"/><Instance name="Alias" component="Tag" Kind="status" Tone="neutral" Label="dark/border/subtle"/></Frame></Frame>
+>>>
+node.setMode {"ids": $(#${s16} Frame[name="Light cell"]), "collection": $theme, "mode": $mode(Theme/Light)}
+node.setMode {"ids": $(#${s16} Frame[name="Dark cell"]), "collection": $theme, "mode": $mode(Theme/Dark)}
+
+# S17 · Publish library: what changed, a contrast warning, progress; one primary.
+$s17 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S17 · vanGogh — Publish library" device="desktop" x=8000 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="0">
+  <Frame name="Scrim" layout="vertical" mainAlign="center" crossAlign="center" w="fill" h=900 fill="{color/bg/scrim}"><Instance name="Publish" component="Dialog" w=640 Title="Publish library" Body="Review what changed before you publish. Files using the library get these as updates."/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s17], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s17], "collection": $theme, "mode": $mode(Theme/Light)}
+$s17-185 = $1(#${s17} *[name="Publish"] *[name="Content"])
+$s17-186 = $1(#${s17} *[name="Publish"] *[name="Actions"])
+markup.apply {"markup": <<<}
+<Frame id="${s17-185}"><Instance name="Warning" component="Callout" w="fill" Style="banner" Tone="warning" Title="2 components have contrast failures in Site · Dark"/><Instance name="Changes" component="Table" w="fill"/><Instance name="Publishing" component="Progress" w="fill" Label="Publishing 12 of 30"/></Frame>
+<Frame id="${s17-186}"><Instance name="Cancel" component="Button" Kind="secondary" Label="Cancel"/><Instance name="Publish" component="Button" Kind="primary" Label="Publish 4 changes"/></Frame>
+>>>
+$s17-187 = $1(#${s17} *[name="Warning"] *[name="Body"])
+$s17-188 = $1(#${s17} *[name="Changes"] *[name="Rows"])
+markup.apply {"markup": <<<}
+<Frame id="${s17-187}"><Text name="Body text" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">Button (secondary, disabled) and Tag (status, warning) fall under 4.5:1. Publish anyway, or fix them first.</Text></Frame>
+<Frame id="${s17-188}"><Instance name="Row 0" component="Table row" w="fill" Kind="header"/><Instance name="Row 1" component="Table row" w="fill" Kind="body"/><Instance name="Row 2" component="Table row" w="fill" Kind="body"/><Instance name="Row 3" component="Table row" w="fill" Kind="body"/><Instance name="Row 4" component="Table row" w="fill" Kind="last"/></Frame>
+>>>
+$s17-189 = $1(#${s17} *[name="Changes"] *[name="Row 0"] *[name="Cells"])
+$s17-190 = $1(#${s17} *[name="Changes"] *[name="Row 1"] *[name="Cells"])
+$s17-191 = $1(#${s17} *[name="Changes"] *[name="Row 2"] *[name="Cells"])
+$s17-192 = $1(#${s17} *[name="Changes"] *[name="Row 3"] *[name="Cells"])
+$s17-193 = $1(#${s17} *[name="Changes"] *[name="Row 4"] *[name="Cells"])
+markup.apply {"markup": <<<}
+<Frame id="${s17-189}"><Frame name="Item cell" layout="horizontal" w=240 sizingV="hug" fill="none"><Instance name="All" component="Checkbox" Checked="mixed" Label="Component"/></Frame><Text name="Change" style="text/ui" fill="{color/text/primary}" w=120 resize="autoHeight">Change</Text><Text name="Use" style="text/ui" fill="{color/text/primary}" w="fill" resize="autoHeight">Use</Text></Frame>
+<Frame id="${s17-190}"><Frame name="Item cell" layout="horizontal" w=240 sizingV="hug" fill="none"><Instance name="Pick" component="Checkbox" Checked="true" Label="Button"/></Frame><Frame name="Change cell" layout="horizontal" w=120 sizingV="hug" fill="none"><Instance component="Tag" Kind="status" Tone="neutral" Label="Changed"/></Frame><Text name="Use" style="text/body-small" fill="{color/text/secondary}" w="fill" resize="autoHeight">Used on 14 screens</Text></Frame>
+<Frame id="${s17-191}"><Frame name="Item cell" layout="horizontal" w=240 sizingV="hug" fill="none"><Instance name="Pick" component="Checkbox" Checked="true" Label="Callout"/></Frame><Frame name="Change cell" layout="horizontal" w=120 sizingV="hug" fill="none"><Instance component="Tag" Kind="status" Tone="neutral" Label="Changed"/></Frame><Text name="Use" style="text/body-small" fill="{color/text/secondary}" w="fill" resize="autoHeight">Used on 3 screens</Text></Frame>
+<Frame id="${s17-192}"><Frame name="Item cell" layout="horizontal" w=240 sizingV="hug" fill="none"><Instance name="Pick" component="Checkbox" Checked="true" Label="Rail item"/></Frame><Frame name="Change cell" layout="horizontal" w=120 sizingV="hug" fill="none"><Instance component="Tag" Kind="status" Tone="accent" Label="New"/></Frame><Text name="Use" style="text/body-small" fill="{color/text/secondary}" w="fill" resize="autoHeight">Used on 2 screens</Text></Frame>
+<Frame id="${s17-193}"><Frame name="Item cell" layout="horizontal" w=240 sizingV="hug" fill="none"><Instance name="Pick" component="Checkbox" Checked="false" Label="Code"/></Frame><Frame name="Change cell" layout="horizontal" w=120 sizingV="hug" fill="none"><Instance component="Tag" Kind="status" Tone="neutral" Label="Changed"/></Frame><Text name="Use" style="text/body-small" fill="{color/text/secondary}" w="fill" resize="autoHeight">Used on 2 screens</Text></Frame>
+>>>
+
+# S18 · AI run review: the request, the verification record in honest numbers, Accept / Reject.
+$s18 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S18 · vanGogh — AI run review" device="desktop" x=9600 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="{space/stack/xl} {space/stack/xl}" gap="{space/stack/lg}">
+  <Frame name="Review" layout="vertical" gap="{space/stack/md}" w=720 sizingV="hug" fill="none"><Frame name="Run" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="AI" component="Avatar" Kind="ai" Size="lg" Name="vanGogh AI"/><Frame name="Who" layout="vertical" gap="{space/stack/xs}" w="hug" sizingV="hug" fill="none"><Text name="Name" style="text/title" fill="{color/text/primary}">vanGogh AI</Text><Instance name="When" component="MetaLine" Date="Today, 14:02" Duration=false ShowTags=false/></Frame></Frame><Instance name="Request" component="Blockquote" w="fill" Quote="Make the three pricing cards use the design system: tokens for every colour, the Button component for the actions." Cite=true CiteText="Ankit, 13:58"/><Instance name="Steps" component="Progress" w="fill" Label="Finished: 12 of 12 steps"/><Instance name="Verification" component="Callout" w="fill" Style="banner" Tone="warning" Title="Verified before you see it: 2 new lint findings, 0 contrast failures, 1 unbound colour"/><Frame name="Numbers" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance component="Tag" Kind="status" Tone="warning" Label="2 lint"/><Instance component="Tag" Kind="status" Tone="success" Label="0 contrast"/><Instance component="Tag" Kind="status" Tone="warning" Label="1 unbound"/></Frame><Instance name="Diff" component="Code" w="fill" Kind="block" Language="markup" ShowLanguage=true/><Frame name="Decide" layout="horizontal" gap="{space/stack/md}" crossAlign="center" w="hug" sizingV="hug" fill="none"><Instance name="Accept" component="Button" Kind="secondary" Size="lg" Label="Accept 14 changes"/><Instance name="Reject" component="Button" Kind="secondary" Size="lg" Label="Reject"/></Frame></Frame>
+  <Instance name="Accept tip" component="Tooltip" Placement="top" Text="Accept" Shortcut=true ShortcutText="⌘↵" absolute=true x=40 y=468/>
+  <Instance name="Accepted" component="Toast" Tone="success" Message="Accepted 14 changes" Action=true absolute=true x=1180 y=32/>
+</Screen>
+>>>
+node.setMode {"ids": [$s18], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s18], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s18-194 = $1(#${s18} *[name="Diff"] Text[name="Code"])
+$s18-195 = $1(#${s18} *[name="Verification"] *[name="Body"])
+markup.apply {"markup": <<<}
+<Text id="${s18-194}">&lt;Card fill="{color/bg/surface}">
+-  &lt;Text fill="#1473E6">Pro&lt;/Text>
++  &lt;Text fill="{color/text/accent}">Pro&lt;/Text>
++  &lt;Instance component="Button" Kind="primary" Label="Choose Pro"/></Text>
+<Frame id="${s18-195}"><Text name="Body text" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">The unbound colour is the “Most popular” ribbon (#FFB020): no token has it. The lint findings are on the third card’s spacing (13 px).</Text></Frame>
+>>>
+
+# S19 · Delete file: verb + noun + consequence, typed confirmation, hold to delete; then Undo.
+$s19 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S19 · vanGogh — Delete file" device="desktop" x=11200 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="0">
+  <Frame name="Scrim" layout="vertical" mainAlign="center" crossAlign="center" w="fill" h=900 fill="{color/bg/scrim}"><Instance name="Delete" component="Dialog" w=480 Kind="destructive" Title="Delete ‘Poster’ and its 14 versions" Body="It moves to the trash for 30 days; after that it can’t be brought back."/></Frame>
+  <Instance name="Deleted" component="Toast" Message="Deleted ‘Poster’" Action=true absolute=true x=1100 y=820/>
+</Screen>
+>>>
+node.setMode {"ids": [$s19], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s19], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s19-196 = $1(#${s19} *[name="Delete"] *[name="Content"])
+$s19-197 = $1(#${s19} *[name="Delete"] *[name="Actions"])
+markup.apply {"markup": <<<}
+<Frame id="${s19-196}"><Instance name="Shared" component="Callout" w="fill" Style="banner" Tone="danger" Title="3 people lose access to Poster"/><Instance name="Confirm" component="TextField" w="fill" Label="Type Poster to confirm" ShowValue=true ShowPlaceholder=false Value="Poster"/></Frame>
+<Frame id="${s19-197}"><Instance name="Cancel" component="Button" Kind="secondary" Label="Cancel"/><Instance name="Delete" component="Button" Kind="danger" Label="Hold to delete" HoldToConfirm=true/></Frame>
+>>>
+$s19-198 = $1(#${s19} *[name="Shared"] *[name="Body"])
+markup.apply {"markup": <<<}
+<Frame id="${s19-198}"><Text name="Body text" style="text/body-small" fill="{color/text/primary}" w="fill" resize="autoHeight">Mira and Jun can edit it today; their links stop working.</Text></Frame>
+>>>
+
+# S20 · Command menu: search, grouped results, the loading state of files.
+$s20 = markup.apply {"parent": $vangogh, "markup": <<<}
+<Screen name="S20 · vanGogh — Command menu" device="desktop" x=12800 y=0 h="hug" layout="vertical" fill="{color/bg/canvas}" padding="0">
+  <Frame name="Editor" layout="vertical" crossAlign="center" padding="{space/stack/xl} 0" w="fill" h=900 fill="{color/bg/scrim}"><Instance name="Command menu" component="Menu" w=560 SearchShown=true/></Frame>
+</Screen>
+>>>
+node.setMode {"ids": [$s20], "collection": $brand, "mode": $mode(Brand/vanGogh)}
+node.setMode {"ids": [$s20], "collection": $theme, "mode": $mode(Theme/Dark)}
+$s20-199 = $1(#${s20} *[name="Command menu"] Instance[name="Search"])
+$s20-200 = $1(#${s20} *[name="Command menu"] *[name="Items"])
+markup.apply {"markup": <<<}
+<Instance id="${s20-199}" ShowLabel=false ShowValue=true ShowPlaceholder=false Value="du"/>
+<Frame id="${s20-200}"><Frame name="Commands head" layout="horizontal" gap="{space/stack/sm}" crossAlign="center" w="fill" sizingV="hug" fill="none"><Text name="Commands" style="text/label" fill="{color/text/secondary}">Commands</Text><Instance name="Recent" component="Tag" Kind="status" Tone="neutral" Label="Recent"/></Frame><Instance name="Duplicate" component="Menu item" w="fill" Label="Duplicate" State="hover" IconShown=true Icon="Icon[Glyph=copy]" Shortcut=true ShortcutText="⌘D"/><Instance name="Duplicate page" component="Menu item" w="fill" Label="Duplicate page" Shortcut=true ShortcutText="⇧⌘D"/><Instance name="Rule 1" component="Divider" w="fill"/><Text name="Components" style="text/label" fill="{color/text/secondary}">Components</Text><Instance name="Dialog" component="Menu item" w="fill" Label="Dialog" IconShown=true Icon="Icon[Glyph=plus]" Description=true DescriptionText="Reference DS · 2 variants"/><Instance name="Rule 2" component="Divider" w="fill"/><Text name="Files" style="text/label" fill="{color/text/secondary}">Files</Text><Instance name="Searching" component="StateBlock" w="fill" State="loading" Title="Searching files…" Body="Looking through 214 files for “du”." IconShown=false ActionShown=false/></Frame>
+>>>
+

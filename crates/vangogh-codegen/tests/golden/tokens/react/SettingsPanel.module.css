@@ -1,0 +1,68 @@
+:where(.settingsPanel, .settingsPanel *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:where(.settingsPanel) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.settingsPanel) :where(button) {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.settingsPanel) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.settingsPanel) :where(img, svg) {
+  display: block;
+}
+
+.settingsPanel {
+  display: flex;
+  width: 320px;
+  flex-direction: column;
+  gap: calc(var(--space-md, 12)*1px);
+  align-items: flex-start;
+  padding: calc(var(--space-lg, 16)*1px);
+  background-color: var(--color-bg-surface, #FAFAFA);
+  border-radius: calc(var(--radius-lg, 12)*1px);
+  font-optical-sizing: none;
+}
+
+.notifications {
+  flex-shrink: 0;
+  font-family: "Geist", sans-serif;
+  font-size: calc(var(--font-size-title, 17)*1px);
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--color-text-primary, #111111);
+}
+
+.save {
+  height: 44px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background-color: var(--color-action-primary, #1473E6);
+  border-radius: calc(var(--radius-md, 8)*1px);
+  outline: 1px solid var(--color-action-primary-pressed, #0D5BBF);
+  outline-offset: -1px;
+  box-shadow: 0 2px 6px 0 var(--shadow-focus, rgba(20, 115, 230, 0.3));
+}
+
+.toggle {
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+}

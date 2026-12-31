@@ -1,0 +1,14 @@
+[
+  { "name": "phone at its preset's width", "screen": { "device": "phone", "presetId": "iphone-16" }, "width": 393, "device": "phone" },
+  { "name": "phone resized wider", "screen": { "device": "phone", "presetId": "iphone-16" }, "width": 800, "device": "custom" },
+  { "name": "height doesn't matter", "screen": { "device": "phone", "presetId": "iphone-14" }, "width": 390, "device": "phone" },
+  { "name": "width rounds to the preset's", "screen": { "device": "tablet", "presetId": "ipad-pro-11" }, "width": 834.4, "device": "tablet" },
+  { "name": "width rounds away from it", "screen": { "device": "tablet", "presetId": "ipad-pro-11" }, "width": 834.6, "device": "custom" },
+  { "name": "no preset: the device's default", "screen": { "device": "phone" }, "width": 393, "device": "phone" },
+  { "name": "no preset, another width", "screen": { "device": "phone" }, "width": 390, "device": "custom" },
+  { "name": "unknown preset: the device's default", "screen": { "device": "desktop", "presetId": "gone" }, "width": 1440, "device": "desktop" },
+  { "name": "a non-default preset's own width", "screen": { "device": "desktop", "presetId": "desktop-1920" }, "width": 1920, "device": "desktop" },
+  { "name": "a non-default preset at the default's width", "screen": { "device": "desktop", "presetId": "desktop-1920" }, "width": 1440, "device": "custom" },
+  { "name": "custom stays custom", "screen": { "device": "custom" }, "width": 393, "device": "custom" },
+  { "name": "not a screen", "screen": null, "width": 393, "device": "custom" }
+]

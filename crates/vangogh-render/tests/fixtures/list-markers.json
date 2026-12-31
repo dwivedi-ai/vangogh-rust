@@ -1,0 +1,408 @@
+[
+  {
+    "characters": "a\nb\nc\nd",
+    "markers": [
+      "•",
+      "–",
+      "•",
+      "–"
+    ],
+    "name": "bullets alternate by level",
+    "paragraphs": [
+      {
+        "list": "bullet"
+      },
+      {
+        "indent": 1,
+        "list": "bullet"
+      },
+      {
+        "indent": 2,
+        "list": "bullet"
+      },
+      {
+        "indent": 3,
+        "list": "bullet"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc\nd\ne\nf",
+    "markers": [
+      "1.",
+      "2.",
+      "a.",
+      "b.",
+      "i.",
+      "3."
+    ],
+    "name": "numbers, letters, roman by level",
+    "paragraphs": [
+      {
+        "list": "ordered"
+      },
+      {
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc\nd",
+    "markers": [
+      "1.",
+      "2.",
+      null,
+      "1."
+    ],
+    "name": "a plain paragraph restarts the count",
+    "paragraphs": [
+      {
+        "list": "ordered"
+      },
+      {
+        "list": "ordered"
+      },
+      {},
+      {
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc\nd\ne",
+    "markers": [
+      "1.",
+      "a.",
+      "b.",
+      "2.",
+      "a."
+    ],
+    "name": "going back up restarts deeper levels",
+    "paragraphs": [
+      {
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc",
+    "markers": [
+      "1.",
+      "•",
+      "2."
+    ],
+    "name": "a bullet between numbers keeps the count",
+    "paragraphs": [
+      {
+        "list": "ordered"
+      },
+      {
+        "list": "bullet"
+      },
+      {
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28",
+    "markers": [
+      "a.",
+      "b.",
+      "c.",
+      "d.",
+      "e.",
+      "f.",
+      "g.",
+      "h.",
+      "i.",
+      "j.",
+      "k.",
+      "l.",
+      "m.",
+      "n.",
+      "o.",
+      "p.",
+      "q.",
+      "r.",
+      "s.",
+      "t.",
+      "u.",
+      "v.",
+      "w.",
+      "x.",
+      "y.",
+      "z.",
+      "aa.",
+      "ab."
+    ],
+    "name": "letters past z",
+    "paragraphs": [
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      },
+      {
+        "indent": 1,
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14",
+    "markers": [
+      "i.",
+      "ii.",
+      "iii.",
+      "iv.",
+      "v.",
+      "vi.",
+      "vii.",
+      "viii.",
+      "ix.",
+      "x.",
+      "xi.",
+      "xii.",
+      "xiii.",
+      "xiv."
+    ],
+    "name": "roman numerals",
+    "paragraphs": [
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      },
+      {
+        "indent": 2,
+        "list": "ordered"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc",
+    "markers": [
+      "i.",
+      "ii.",
+      "•"
+    ],
+    "name": "the deepest level",
+    "paragraphs": [
+      {
+        "indent": 8,
+        "list": "ordered"
+      },
+      {
+        "indent": 8,
+        "list": "ordered"
+      },
+      {
+        "indent": 8,
+        "list": "bullet"
+      }
+    ]
+  },
+  {
+    "characters": "a\nb\nc",
+    "markers": [
+      "•",
+      null,
+      null
+    ],
+    "name": "paragraphs without settings are plain",
+    "paragraphs": [
+      {
+        "list": "bullet"
+      }
+    ]
+  },
+  {
+    "characters": "just text",
+    "markers": [
+      null
+    ],
+    "name": "plain text",
+    "paragraphs": []
+  }
+]

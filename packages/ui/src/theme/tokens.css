@@ -1,0 +1,296 @@
+/* Public roles. Theme and density live on the same element so aliases resolve
+   against the active mode, including in menus portaled to document.body. An element with its own
+   data-theme (the canvas over a page whose colour contrasts with the app) resolves them again. */
+:root, [data-theme] {
+  color-scheme: dark;
+  --ui-canvas: var(--color-bg-canvas);
+  --ui-panel: var(--color-bg-surface);
+  --ui-header: var(--color-bg-raised);
+  --ui-hover: var(--color-bg-hover);
+  --ui-pressed: var(--color-bg-pressed);
+  --ui-border: var(--color-border-default);
+  --ui-strong: var(--color-border-strong);
+  --ui-text: var(--color-text-primary);
+  --ui-text-muted: var(--color-text-secondary);
+  --ui-text-muted-header: var(--ui-text-muted);
+  --ui-text-disabled: var(--color-text-disabled);
+  --ui-accent: var(--color-action-primary);
+  --ui-accent-hover: var(--color-action-primary-hover);
+  --ui-accent-pressed: var(--color-action-primary-pressed);
+  --ui-on-accent: var(--color-text-on-primary);
+  --ui-focus-color: var(--color-state-focus);
+  --ui-accent-subtle: var(--color-state-focus-subtle);
+  --ui-ai: var(--color-state-ai);
+  --ui-ai-subtle: var(--color-state-ai-subtle);
+  --ui-accent-live: var(--ui-ai);
+  --ui-scope: var(--color-state-scope);
+  --ui-scope-subtle: color-mix(in srgb, var(--ui-scope) 14%, transparent);
+  --ui-scope-text: color-mix(in srgb, var(--ui-scope) 55%, var(--ui-text));
+  --ui-review: var(--color-state-review);
+  --ui-warning: var(--ui-review);
+  --ui-warning-subtle: var(--color-state-review-subtle);
+  --ui-success: var(--color-state-success);
+  --ui-success-subtle: var(--color-state-success-subtle);
+  --ui-danger: var(--color-state-danger);
+  --ui-danger-subtle: var(--color-state-danger-subtle);
+  --ui-danger-fill: color-mix(in srgb, var(--ui-danger) 80%, var(--ui-text));
+  --ui-danger-hover: color-mix(in srgb, var(--ui-danger) 70%, var(--ui-text));
+  --ui-danger-pressed: color-mix(in srgb, var(--ui-danger) 60%, var(--ui-text));
+  --ui-component: var(--color-state-component);
+  --ui-slot: var(--ui-component);
+
+  --ui-font: var(--geist-interface-font-family), ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ui-fs-label: min(var(--text-label), var(--ui-size-11));
+  --ui-fs-body: min(var(--text-ui), var(--ui-size-12));
+  --ui-fs-title: var(--ui-size-14);
+  --ui-fs-heading: var(--ui-size-20);
+  --ui-weight-normal: var(--geist-body-font-weight);
+  --ui-weight-medium: var(--geist-interface-font-weight);
+  --ui-weight-semibold: var(--geist-heading-font-weight);
+  --ui-weight-bold: var(--geist-title-font-weight);
+  --ui-lh: var(--geist-interface-line-height);
+
+  --ui-row: calc(var(--size-row) * var(--ui-unit));
+  --ui-control: calc(var(--size-control) * var(--ui-unit));
+  --ui-icon: calc(var(--size-icon) * var(--ui-unit));
+  --ui-inline: calc(var(--space-inline) * var(--ui-unit));
+  --ui-inset: calc(var(--space-inset) * var(--ui-unit));
+  --ui-stack: calc(var(--space-stack) * var(--ui-unit));
+  --ui-panel-gap: calc(var(--space-panel) * var(--ui-unit));
+  /* Roles derived from the ones above, so they move together when density or the unit changes. */
+  --ui-list-gap: calc(var(--ui-inline) / 2);             /* between rows of any list: nav, projects, layers, pages */
+  --ui-row-quiet: calc(var(--ui-control) * 3 / 4);       /* secondary disclosure lines ("4 steps · 4s") under controls */
+  --ui-float-inset: var(--ui-panel-gap);                 /* floating bars from the canvas edges */
+  --ui-float-bar-max: calc(var(--ui-control) * 30);      /* widest a floating canvas bar grows */
+  /* Inspector grid (Q-03 717:1): one content edge, 8 px rhythm, 32 px fields and action slots. */
+  --ui-inspector-inset: var(--ui-panel-gap);             /* the inspector's left and right content edges */
+  --ui-inspector-gap: var(--ui-inline);                  /* between inspector rows and fields, and section padding */
+  --ui-action-gap: var(--ui-space-4);                    /* between a field and the action slots that belong to it */
+  --ui-segment-inset: var(--ui-space-4);                 /* a segmented group's padding and the gap between its segments */
+  --ui-segment: calc(var(--ui-control) - 2 * var(--ui-segment-inset));          /* a segment, or a control inside a field */
+  --ui-radius-inset: calc(var(--ui-radius-control) - var(--ui-segment-inset));  /* a control inside a field, concentric with it */
+  --ui-field-pad: var(--ui-inline);                      /* a field's content inset: prefix start and suffix end */
+  --ui-field-prefix: var(--ui-icon);                     /* a field's prefix slot: label letter, icon or swatch */
+  /* C-01 749:1 height ladder. --ui-row is the editor's dense row; workspace navigation has its own role. */
+  --ui-page-action: calc(var(--ui-control) + var(--ui-list-gap));   /* page actions (New file, Review): 36 */
+  --ui-nav-row: calc(var(--ui-control) + var(--ui-inline));         /* workspace and settings navigation rows: 40 */
+  --ui-touch: var(--ui-size-44);                                    /* touch and phone targets */
+  --ui-tool: calc(var(--ui-control) + var(--ui-row-quiet));         /* toolbars, headers and tool tiles: 56 */
+  /* I-01 §3 optical sizes: an icon's stroke in its 24-unit master, by rendered box. Icons sized by CSS read
+     --ui-icon-weight (a container sets it beside the box size), else the 16 px weight. */
+  --ui-icon-tool: var(--ui-size-20);                                /* editor tool and rail glyphs (I-01 §6) */
+  --ui-icon-stroke: 2;                                              /* 12–18 and 32 px boxes: the master weight */
+  --ui-icon-stroke-tool: 1.8;                                       /* 20 px: 1.5 px visible */
+  --ui-icon-stroke-large: 1.75;                                     /* 24 px: 1.75 px visible */
+  /* C-01 817:1 panel and editor roles (promoted from studio.css, review.css, feedback.css, layout.css, panels.css). */
+  --ui-edge-inline: calc(var(--ui-inline) - var(--ui-line));        /* an 8 px edge on a panel's divider side (the 1 px divider counts) */
+  --ui-edge-panel: calc(var(--ui-panel-gap) - var(--ui-line));      /* a 16 px edge on a panel's divider side (the 1 px divider counts) */
+  --ui-layer-row: var(--ui-control);                                /* a layer-tree row: 32 (touch: --ui-touch) */
+  --ui-layer-screen-row: var(--ui-nav-row);                         /* a top-level screen row in the layer tree: 40 (touch: --ui-touch) */
+  --ui-answer-key: calc(var(--ui-control) * 2 + var(--ui-row-quiet)); /* a decision key (Reject, Accept): 88 */
+  --ui-align-matrix: calc(var(--ui-control) * 2 + var(--ui-inline)); /* the auto-layout alignment matrix: two control rows and a gap, 72 */
+  --ui-scroll-gutter: calc(100cqi - 100%);                          /* an element's scroll gutter; resolves where used, inside a size container */
+  --ui-file-preview: calc(var(--ui-control) * 5 + var(--ui-list-gap)); /* a file tile's preview height: 164 (C-01 §4.6) */
+  --ui-focus-width: var(--ui-size-2);                               /* keyboard focus outline */
+  --ui-focus-offset: var(--ui-size-2);                              /* its clearance from the focused box */
+  --ui-section-gap: var(--ui-size-24);                              /* between groups in a navigation column */
+  /* C-02 893:274 page rhythm (workspace pages and Settings; navigation keeps its own denser gaps). */
+  --ui-page-section: calc(var(--ui-panel-gap) * 2.5);               /* between page sections, and the page's top inset: 40 */
+  --ui-page-heading-gap: calc(var(--ui-panel-gap) * 1.25);          /* a page or group heading to its content: 20 */
+  /* M-01 §4 menus and pickers (839:1, 851:1): rows 4 in and 4 apart at every density, the surface concentric. */
+  --ui-menu-inset: var(--ui-space-4);                               /* a menu's padding around its rows, and the gap between them */
+  --ui-radius-menu: calc(var(--ui-radius-control) + var(--ui-menu-inset)); /* a menu surface around its rows: 10 (dense 8) */
+  --ui-menu-min: calc(var(--ui-size-32) * 5 + var(--ui-size-16));   /* the narrowest ordinary menu: 176 */
+  --ui-menu-max: calc(var(--ui-size-32) * 10);                      /* the widest ordinary menu: 320 */
+  --ui-menu-review: calc(var(--ui-size-32) * 11);                   /* the suggestion picker: 352 */
+  --ui-menu-cue: var(--ui-size-16);                                 /* the "more this way" lane at a scrolling edge */
+  --ui-menu-search: calc(var(--ui-control) + var(--ui-inline));     /* a pinned search header in a menu: 40 */
+  --ui-thumb-w: var(--ui-size-48);                                  /* a suggestion preview slot: 48 x 32 */
+  --ui-thumb-h: var(--ui-size-32);
+  --ui-rich-row: calc(var(--ui-thumb-h) + 2 * var(--ui-inset));     /* a two-line row around a preview: 56 (dense 48) */
+  --ui-palette-width: calc(var(--ui-size-32) * 20);                 /* the command palette: 640 */
+  --ui-palette-row: var(--ui-nav-row);                              /* a palette result: 40 */
+  --ui-line: 1px;
+  --ui-radius-control: calc(var(--size-radius) * var(--ui-unit));
+  --ui-radius-panel: var(--ui-size-14);
+  --ui-radius-toolbar: var(--ui-size-12);
+  --ui-radius-pill: 100vmax;
+  /* C-01 concentric radii: outer = inner + the padding between them. */
+  --ui-radius-preview: calc(var(--ui-radius-control) + var(--ui-list-gap));   /* thumbnails and preview wells: 10 */
+  --ui-radius-tile: calc(var(--ui-radius-preview) + var(--ui-inline));       /* a whole file target around its preview: 18 */
+  --ui-radius-dialog: calc(var(--ui-radius-control) + var(--ui-panel-gap));  /* dialogs and windows: 22 */
+  --ui-radius-inner: max(0px, calc(var(--ui-radius-panel) - var(--ui-space-4)));
+  --ui-shadow-sm: 0 2px 3px #0E1A3D14;
+  --ui-shadow-inset: inset 0 2px 4px #00000026;
+  --ui-shadow-pop: 0 8px 24px #00000038;
+  --ui-overlay: rgb(0 0 0 / 0.55);
+  --ui-focus: 0 0 0 2px var(--ui-focus-color);
+  --ui-z-overlay: 70;
+  --ui-z-dialog: 71;
+  --ui-z-float: 75;
+  --ui-z-tooltip: 76;
+  --ui-z-banner: 80;
+  --ui-z-toast: 90;
+  --ui-linear: linear;
+  --ui-ease-pulse: ease-in-out;
+  --ui-ease-out: ease-out;
+  --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ui-dur-fast: 90ms;
+  --ui-dur-press: 60ms;
+  --ui-dur: 160ms;
+  /* M-01 §7 overlay motion: open from 98 % at the anchor, close faster than it opens. */
+  --ui-dur-open: var(--ui-dur);                  /* menus, pickers, popovers and the palette appearing: 160 */
+  --ui-dur-close: var(--ui-dur-fast);            /* ...and leaving: 90, hit testing ends at once */
+  --ui-pop-scale: 0.98;                          /* their entrance scale, toward the anchor */
+}
+
+[data-theme~="light"] { color-scheme: light; }
+/* A nested island (the canvas on a page colour of the other brightness) re-declares the tokens;
+   inherited text colour was computed outside it, so restate it here. */
+[data-theme] [data-theme] { color: var(--ui-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme] { --ui-dur-fast: 0ms; --ui-dur: 0ms; --ui-dur-press: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Dark: functional boundaries (secondary buttons, fields) need 3:1 on the panel; Atelier's strong border is 2.96:1.
+   Mixed toward the text colour it is about 3.7:1 (DS-05 §4). High contrast and light keep their own. */
+:root, [data-theme~="dark"] { --ui-strong: color-mix(in srgb, var(--color-border-strong) 88%, var(--ui-text)); }
+[data-theme~="light"], [data-theme~="dark-high-contrast"] { --ui-strong: var(--color-border-strong); }
+
+/*
+ * Field family (C-01 749:578): a filled well with no edge at rest; hover and press deepen the fill.
+ * Focus from the pointer keeps the fill (the caret shows where you are); focus from the keyboard draws
+ * the system's 2 px outline 2 px clear of the field, here as a ring so existing field rules can use it.
+ * No halo. High contrast keeps a visible edge. Derived from the theme roles only.
+ */
+:root, [data-theme] {
+  --ui-field-fill: color-mix(in srgb, var(--ui-text) 6%, var(--ui-header));
+  --ui-text-selection: color-mix(in srgb, var(--ui-focus-color) 38%, transparent); /* selected text: a tint, text keeps its own ink */
+  --ui-field-edge: transparent;
+  --ui-field-hover: color-mix(in srgb, var(--ui-text) 10%, var(--ui-header));
+  --ui-field-hover-edge: transparent;
+  --ui-field-press: color-mix(in srgb, var(--ui-text) 13%, var(--ui-header));
+  --ui-field-focus: transparent;                                  /* the edge colour while focused */
+  --ui-field-ring: 0 0 0 var(--ui-focus-offset) var(--ui-panel), 0 0 0 calc(var(--ui-focus-offset) + var(--ui-focus-width)) var(--ui-focus-color);
+}
+/* Pointer focus: no ring (modality.ts sets the attribute). */
+[data-modality="pointer"], [data-modality="pointer"] [data-theme] { --ui-field-ring: none; }
+[data-theme~="light"] {
+  --ui-field-fill: var(--ui-header);
+  --ui-field-hover: color-mix(in srgb, var(--ui-text) 4.5%, var(--ui-header));
+  --ui-field-press: color-mix(in srgb, var(--ui-text) 7%, var(--ui-header));
+}
+[data-theme~="dark-high-contrast"] {
+  --ui-field-fill: var(--ui-header);
+  --ui-field-edge: var(--ui-border);
+  --ui-field-hover: color-mix(in srgb, var(--ui-text) 8%, var(--ui-header));
+  --ui-field-hover-edge: var(--ui-strong);
+  --ui-field-press: color-mix(in srgb, var(--ui-text) 12%, var(--ui-header));
+  --ui-field-focus: var(--ui-focus-color);
+}
+
+/*
+ * State colour system (DS-07 §4). The active tool is solid selection blue, kept apart from
+ * --ui-focus-color so light can deepen the fill without moving canvas strokes and rings.
+ * Readable semantic text mixes 55% of the role with the text colour; the raw roles stay for marks.
+ */
+:root, [data-theme] {
+  --ui-selection-fill: var(--ui-focus-color);
+  --ui-selection-text: color-mix(in srgb, var(--ui-focus-color) 55%, var(--ui-text));
+  --ui-ai-text: color-mix(in srgb, var(--ui-ai) 55%, var(--ui-text));
+  --ui-component-text: color-mix(in srgb, var(--ui-component) 55%, var(--ui-text));
+  --ui-review-text: color-mix(in srgb, var(--ui-review) 55%, var(--ui-text));
+  --ui-success-text: color-mix(in srgb, var(--ui-success) 55%, var(--ui-text));
+  --ui-danger-text: color-mix(in srgb, var(--ui-danger) 55%, var(--ui-text));
+}
+[data-theme~="light"] {
+  --ui-selection-fill: color-mix(in srgb, var(--ui-focus-color) 70%, var(--ui-text));
+}
+
+/*
+ * P-01 colour and personality (815:537). The brand Sky gives artwork a mat to sit on, and empty files a
+ * quiet Sky glyph. High contrast keeps its own surfaces.
+ */
+:root, [data-theme] {
+  --ui-preview-mat: color-mix(in srgb, var(--ui-brand-sky) 18%, var(--ui-header));  /* behind real previews */
+  --ui-file-glyph: color-mix(in srgb, var(--ui-brand-sky) 48%, var(--ui-text));     /* a file without a preview */
+}
+[data-theme~="light"] {
+  --ui-preview-mat: color-mix(in srgb, var(--ui-brand-sky) 19%, var(--ui-panel));
+  --ui-file-glyph: color-mix(in srgb, var(--ui-brand-sky) 85%, var(--ui-text));
+}
+[data-theme~="dark-high-contrast"] {
+  --ui-preview-mat: var(--ui-canvas);
+  --ui-file-glyph: var(--ui-text);
+}
+
+/*
+ * W-01 Starry foothills: Home's first waiting review is a piece of the night sky. The surface is Starry Blue
+ * over the theme's panel (light: Sky over white). The landscape's pigments are fixed brand colours, the same
+ * in every theme.
+ */
+:root {
+  --ui-brand-starry: #2A4BA0;     /* Pixel V's Starry Blue (Atelier identity palette) */
+  --ui-brand-ink: #0E1A3D;        /* Pixel V's Ink */
+  --ui-brand-sunflower: #F2C230;  /* Pixel V's Sunflower */
+}
+:root, [data-theme] {
+  --ui-invitation-surface: color-mix(in srgb, var(--ui-brand-starry) 36%, var(--ui-panel));
+}
+[data-theme~="light"] {
+  --ui-invitation-surface: color-mix(in srgb, var(--ui-brand-sky) 14%, var(--ui-panel));
+}
+[data-theme~="dark-high-contrast"] {
+  --ui-invitation-surface: color-mix(in srgb, var(--ui-brand-starry) 38%, var(--ui-panel));
+}
+
+/*
+ * Floating surfaces (the tool dock, the canvas review bar): depth instead of a ring. A quiet
+ * hairline, a tight contact shadow and a soft ambient one; in dark a faint top highlight lifts the
+ * surface off the charcoal canvas. High contrast keeps a visible edge and no soft shadow.
+ */
+:root, [data-theme] {
+  --ui-float-edge: color-mix(in srgb, var(--ui-border) 70%, transparent);
+  --ui-shadow-float: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 7%, transparent), 0 1px 2px #0000004D, 0 4px 8px -2px #00000033, 0 16px 40px -8px #00000080;
+  /* M-01: the quiet edge a menu's scroll cue casts over the rows still to come (up: under the top cue). */
+  --ui-shadow-cue-up: 0 4px 6px -4px #00000080;
+  --ui-shadow-cue-down: 0 -4px 6px -4px #00000080;
+}
+[data-theme~="light"] {
+  --ui-float-edge: color-mix(in srgb, var(--ui-border) 80%, transparent);
+  --ui-shadow-float: 0 1px 2px #0E1A3D14, 0 4px 8px -2px #0E1A3D0F, 0 16px 40px -8px #0E1A3D2E;
+  --ui-shadow-cue-up: 0 4px 6px -4px #0E1A3D2E;
+  --ui-shadow-cue-down: 0 -4px 6px -4px #0E1A3D2E;
+}
+[data-theme~="dark-high-contrast"] {
+  --ui-float-edge: var(--ui-strong);
+  --ui-shadow-float: none;
+  --ui-shadow-cue-up: 0 var(--ui-line) 0 var(--ui-strong);
+  --ui-shadow-cue-down: 0 calc(-1 * var(--ui-line)) 0 var(--ui-strong);
+}
+
+/* Secondary buttons are filled, never outlined: a raised neutral that reads as a button on panel,
+   canvas and raised surfaces alike. High contrast keeps a visible edge. */
+:root, [data-theme] {
+  --ui-button-fill: color-mix(in srgb, var(--ui-text) 11%, var(--ui-panel));
+  --ui-button-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-panel));
+  --ui-button-edge: transparent;
+  --ui-button-lift: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 8%, transparent), 0 1px 2px #00000059;
+  /* The same raised key over a tinted surface (a selected or open row): the --ui-button-fill / -hover mixes, translucent. */
+  --ui-key-fill: color-mix(in srgb, var(--ui-text) 11%, transparent);
+  --ui-key-hover: color-mix(in srgb, var(--ui-text) 16%, transparent);
+}
+[data-theme~="light"] {
+  --ui-button-fill: color-mix(in srgb, var(--ui-text) 7%, var(--ui-panel));
+  --ui-button-hover: color-mix(in srgb, var(--ui-text) 11%, var(--ui-panel));
+  --ui-button-lift: inset 0 1px 0 #FFFFFF99, 0 1px 2px #0E1A3D29;
+}
+[data-theme~="dark-high-contrast"] {
+  --ui-button-fill: var(--ui-header);
+  --ui-button-hover: var(--ui-hover);
+  --ui-button-edge: var(--ui-strong);
+  --ui-button-lift: none;
+}

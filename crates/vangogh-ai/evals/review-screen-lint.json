@@ -1,0 +1,37 @@
+{
+  "name": "review-screen-lint",
+  "description": "Lint-driven fixes: the review skill runs the design lint and applies its fixes (low-contrast text, default layer names); checked by the lint itself.",
+  "fixture": "<Screen name=\"Checkout\" device=\"phone\" fill=\"#FFFFFF\"><Text name=\"Title\" x=24 y=72 size=28 weight=600 fill=\"#1E1E1E\">Checkout</Text><Text name=\"Total\" x=24 y=128 size=16 fill=\"#C8C8C8\">Total: $42.00</Text><Rect x=24 y=180 w=345 h=1 fill=\"#E5E5E5\"/><Rect name=\"Pay button\" x=24 y=760 w=345 h=56 radius=12 fill=\"#1473E6\"/><Text name=\"Pay label\" x=172 y=778 size=16 weight=600 fill=\"#FFFFFF\">Pay now</Text></Screen>",
+  "scope": [
+    "Checkout"
+  ],
+  "skill": "review-screen",
+  "prompt": "Review this screen and fix what's clearly wrong.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "lint",
+      "layer": "Checkout",
+      "rules": [
+        "contrast/text",
+        "naming/default-names"
+      ]
+    },
+    {
+      "check": "equals",
+      "layer": "Total",
+      "path": "text.characters",
+      "value": "Total: $42.00"
+    },
+    {
+      "check": "layerCount",
+      "min": 5,
+      "max": 7
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

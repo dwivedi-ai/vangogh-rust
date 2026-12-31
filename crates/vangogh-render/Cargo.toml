@@ -1,0 +1,37 @@
+[package]
+name = "vangogh-render"
+description = "Skia renderer for vanGogh documents: the same drawing rules as the web canvas, native and WASM."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-geometry.workspace = true
+vangogh-doc.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+
+# `binary-cache` downloads rust-skia's prebuilt Skia, so a first build takes minutes instead of an
+# hour; later builds use target/. Native: default features (+ jpeg and pdf encoders), gl and
+# textlayout (SkParagraph, prebuilt). The browser build leaves the codecs out: their setjmp-based
+# error handling can't link with Rust's wasm exceptions, and the browser encodes images itself.
+# That feature set has no prebuilt binaries, so the first browser build compiles Skia (with
+# HarfBuzz and ICU for textlayout) from source: ~25 minutes once, then cached in target/.
+[target.'cfg(not(target_os = "emscripten"))'.dependencies]
+skia-safe = { version = "0.153", features = ["gl", "textlayout"] }
+# WebP natively: rust-skia publishes no prebuilt Skia with its WebP codec and these features (only
+# with every GPU backend), so WebP decodes in Rust ([`decode_image`]). The browser decodes images.
+image-webp = "0.2"
+
+[target.'cfg(target_os = "emscripten")'.dependencies]
+skia-safe = { version = "0.153", default-features = false, features = ["gl", "binary-cache", "textlayout", "embed-icudtl"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+base64.workspace = true
+sha2.workspace = true
+vangogh-commands.workspace = true
+tempfile.workspace = true

@@ -1,0 +1,14 @@
+{
+  "productName": "vanGogh",
+  "version": "0.1.0",
+  "identifier": "app.vangogh.desktop",
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": { "capabilities": [] }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.png", "icons/icon.ico"]
+  }
+}

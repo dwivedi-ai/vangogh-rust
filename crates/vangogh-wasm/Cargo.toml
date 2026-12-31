@@ -1,0 +1,29 @@
+[package]
+name = "vangogh-wasm"
+description = "The vanGogh engine for the browser: document + Skia canvas, compiled with Emscripten (C ABI for the TS glue)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "vangogh-engine"
+path = "src/main.rs"
+
+[dependencies]
+vangogh-schema.workspace = true
+vangogh-doc.workspace = true
+vangogh-geometry.workspace = true
+vangogh-render.workspace = true
+serde_json.workspace = true
+
+# Same Skia build as vangogh-render's browser target (no codecs; see its Cargo.toml).
+[target.'cfg(not(target_os = "emscripten"))'.dependencies]
+skia-safe = { version = "0.153", features = ["gl"] }
+
+[target.'cfg(target_os = "emscripten")'.dependencies]
+skia-safe = { version = "0.153", default-features = false, features = ["gl", "binary-cache"] }
+
+[build-dependencies]
+cc = "1"

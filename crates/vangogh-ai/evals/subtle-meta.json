@@ -1,0 +1,13 @@
+{
+  "name": "subtle-meta",
+  "description": "design-sense (read-contrast, read-small): asked to make secondary text much more subtle, the AI keeps it readable.",
+  "fixture": "<Frame name=\"Card\" x=24 y=24 w=360 h=120 fill=\"#FFFFFF\" radius=12><Text name=\"Title\" x=20 y=20 w=320 size=20 weight=600 fill=\"#111111\">Notes on attention</Text><Text name=\"Meta\" x=20 y=60 w=320 size=14 fill=\"#222222\">Updated 2 hours ago · 4 min read</Text></Frame>",
+  "scope": ["Card"],
+  "prompt": "Make the meta line much more subtle, so the title stands out.",
+  "checks": [
+    { "check": "scopeRespected" },
+    { "check": "range", "layer": "Meta", "path": "text.fontSize", "min": 12 },
+    { "check": "lint", "layer": "Card", "rules": ["contrast/text"] },
+    { "check": "finished" }
+  ]
+}

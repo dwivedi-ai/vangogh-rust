@@ -1,0 +1,32 @@
+[
+  {
+    "name": "the first line, trimmed",
+    "characters": "  Hello  \nworld",
+    "expect": "Hello"
+  },
+  {
+    "name": "empty text is Text",
+    "characters": "",
+    "expect": "Text"
+  },
+  {
+    "name": "a blank first line is Text",
+    "characters": " \nsecond",
+    "expect": "Text"
+  },
+  {
+    "name": "a line separator ends the first line too (UF1.9)",
+    "characters": "ab cd",
+    "expect": "ab"
+  },
+  {
+    "name": "at most 40 characters",
+    "characters": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "expect": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "name": "40 characters, not UTF-16 units",
+    "characters": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "expect": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  }
+]

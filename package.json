@@ -1,0 +1,22 @@
+{
+  "name": "vangogh",
+  "author": "Ankit Dwivedi",
+  "license": "Apache-2.0",
+  "private": true,
+  "packageManager": "pnpm@12.10.1",
+  "scripts": {
+    "start": "bash scripts/start.sh",
+    "native-agent": "node scripts/native-agent.mjs",
+    "dev:web": "pnpm --filter @vangogh/web dev",
+    "dev:server": "cargo run -p vangogh-server -- --dev",
+    "build:release": "bash scripts/build-release.sh",
+    "build:web": "pnpm --filter @vangogh/web build",
+    "build:wasm": "./scripts/build-wasm.sh",
+    "build:layout": "./scripts/build-layout-wasm.sh",
+    "test:rust": "cargo test --workspace --lib",
+    "test:web": "pnpm --workspace-concurrency=1 -r --if-present test",
+    "lint:rust": "python3 scripts/check-crates.py && cargo clippy --workspace --all-targets -- -D warnings",
+    "typecheck": "pnpm --workspace-concurrency=1 -r --if-present typecheck",
+    "gen:contracts": "./scripts/gen-contracts.sh"
+  }
+}

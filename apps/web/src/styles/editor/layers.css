@@ -1,0 +1,25 @@
+/* Layers search (LayersSection.tsx) */
+/* Layer search (DS-06 field family, E-02 §9): 12 px inset, a square 16 px icon slot, the live match count
+   at the end. Its halo needs 4 px clear on every side — the 16 px panel edge and 12 px stack provide it. */
+.layers-search { display: flex; align-items: center; gap: var(--ui-inline); height: var(--ui-control); margin: 0 var(--ui-space-8) var(--ui-space-4); padding: 0 calc(var(--ui-inset) - var(--ui-line)); border-radius: var(--ui-radius-control); cursor: text; }
+.layers-search svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); flex: none; }
+.layers-search:focus-within svg { color: var(--ui-text); }
+.layers-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--ui-text); }
+.layers-search input:focus-visible { box-shadow: none; }
+.layers-search input::placeholder { color: var(--ui-text-muted); } /* a readable prompt (≥ 4.5:1 on the field) */
+.layers-search__count { flex: none; font-size: var(--ui-fs-label); font-variant-numeric: tabular-nums; }
+.layer-row[data-context] { color: var(--ui-text-muted); }
+.layer-row[data-context] svg { opacity: var(--ui-opacity-0-6); }
+
+/* Batch rename (BatchRenameDialog.tsx) */
+/* Q-04 875:1: the three fields share one row (labels above, 12 apart), the pattern hint under them, then a live
+   before → after preview whose rows are divided, not boxed. */
+.brename { display: flex; flex-direction: column; gap: var(--ui-panel-gap); }
+.brename > p { margin: 0; }
+.brename__fields { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) var(--ui-size-80); gap: var(--ui-inset); align-items: end; }
+.brename__fields .bui-num { width: 100%; height: var(--ui-control); }
+.brename__preview { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.brename__preview li { display: grid; grid-template-columns: minmax(0, 1fr) var(--ui-icon) minmax(0, 1fr); gap: var(--ui-panel-gap); align-items: center; min-height: calc(var(--ui-control) + var(--ui-list-gap)); border-bottom: var(--ui-line) solid var(--ui-border); }
+.brename__preview li > svg { width: var(--ui-icon); height: var(--ui-icon); color: var(--ui-text-muted); }
+.brename__preview li > :last-child { font-weight: var(--ui-weight-semibold); }
+.brename__preview [data-same] { color: var(--ui-text-muted); font-weight: var(--ui-weight-medium); }

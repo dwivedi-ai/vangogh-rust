@@ -1,0 +1,37 @@
+{
+  "name": "fix-spacing",
+  "description": "A settings list whose rows are 11, 14 and 13 px apart: make the spacing even, on the 4 px grid.",
+  "fixture": "<Screen name=\"Settings\" device=\"phone\"><Frame name=\"List\" x=0 y=100 w=393 h=256 fill=\"#F7F7F8\"><Rect name=\"Wi-Fi\" x=16 y=12 w=361 h=48 fill=\"#FFFFFF\" radius=8/><Rect name=\"Bluetooth\" x=16 y=71 w=361 h=48 fill=\"#FFFFFF\" radius=8/><Rect name=\"Notifications\" x=16 y=133 w=361 h=48 fill=\"#FFFFFF\" radius=8/><Rect name=\"Privacy\" x=16 y=194 w=361 h=48 fill=\"#FFFFFF\" radius=8/></Frame></Screen>",
+  "scope": [
+    "List"
+  ],
+  "skill": "fix-spacing",
+  "prompt": "Fix the spacing in this list.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "evenSpacing",
+      "layer": "List",
+      "grid": 4.0
+    },
+    {
+      "check": "childrenInside",
+      "layer": "List"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Wi-Fi",
+      "path": "size"
+    },
+    {
+      "check": "unchanged",
+      "layer": "Privacy",
+      "path": "fills"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

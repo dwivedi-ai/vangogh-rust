@@ -1,0 +1,66 @@
+/* ---------- Color picker (ColorPicker.tsx) ---------- */
+.cpick-pop.bui-popover { padding: 0; width: var(--ui-size-240); }
+.cpick { display: flex; flex-direction: column; }
+.cpick__head { display: flex; align-items: center; justify-content: space-between; height: var(--ui-size-40); padding: 0 var(--ui-space-6) 0 var(--ui-space-12); border-bottom: var(--ui-line) solid var(--ui-border); }
+.cpick__title { font-weight: var(--ui-weight-semibold); }
+.cpick__sv { position: relative; height: var(--ui-size-200); cursor: crosshair; outline: none; touch-action: none; }
+.cpick__sv:focus-visible { box-shadow: inset 0 0 0 var(--ui-size-2) var(--ui-accent); }
+.cpick__thumb { position: absolute; width: var(--ui-size-12); height: var(--ui-size-12); margin: calc(-1 * var(--ui-space-6)) 0 0 calc(-1 * var(--ui-space-6)); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 var(--ui-size-2) var(--ui-white), 0 0 0 var(--ui-size-3) var(--ui-black-alpha-35), inset 0 0 0 var(--ui-line) var(--ui-black-alpha-15); }
+.cpick__controls { display: flex; align-items: center; gap: var(--ui-space-8); padding: var(--ui-space-12) var(--ui-space-12) var(--ui-space-4) var(--ui-space-12); }
+.cpick__sliders { flex: 1; display: flex; flex-direction: column; gap: var(--ui-space-10); min-width: 0; }
+.cpick__bar { position: relative; height: var(--ui-size-12); border-radius: var(--ui-radius-control); cursor: pointer; outline: none; touch-action: none;
+  box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-12); }
+.cpick__bar:focus-visible { box-shadow: 0 0 0 var(--ui-size-2) var(--ui-accent); }
+.cpick__bar--hue { background: linear-gradient(to right, var(--ui-red) 0%, var(--ui-yellow) 17%, var(--ui-green) 33%, var(--ui-cyan) 50%, var(--ui-blue) 67%, var(--ui-magenta) 83%, var(--ui-red) 100%); }
+.cpick__bar--alpha { background: repeating-conic-gradient(var(--ui-checker) 0 25%, var(--ui-white) 0 50%) 0 0 / var(--ui-size-8) var(--ui-size-8); }
+.cpick__alpha-fill { position: absolute; inset: 0; border-radius: inherit; }
+.cpick__knob { position: absolute; top: 50%; width: var(--ui-size-12); height: var(--ui-size-12); margin: calc(-1 * var(--ui-space-6)) 0 0 calc(-1 * var(--ui-space-6)); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 var(--ui-size-2) var(--ui-white), 0 0 0 var(--ui-size-3) var(--ui-black-alpha-35); }
+.cpick__fields { display: flex; align-items: center; gap: var(--ui-space-4); padding: var(--ui-space-8) var(--ui-space-12) var(--ui-space-12); }
+.cpick__mode.bui-select { flex: none; width: var(--ui-size-56); padding: 0 var(--ui-space-4); }
+.cpick__hex { flex: 1; min-width: 0; height: var(--ui-control); background: var(--ui-canvas); border: var(--ui-line) solid transparent; border-radius: var(--ui-size-4);
+  padding: 0 var(--ui-space-8); outline: none; text-transform: uppercase; font-size: var(--ui-size-11); }
+.cpick__hex:hover { border-color: var(--ui-border); }
+.cpick__hex:focus { border-color: var(--ui-accent); }
+.cpick__triple { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-2); min-width: 0; }
+.cpick__triple .bui-num__label { display: none; }
+.cpick__triple input { text-align: center; padding: 0 var(--ui-space-2); }
+.cpick__pct.bui-num { width: var(--ui-size-54); flex: none; }
+.cpick__pct .bui-num__label { width: var(--ui-size-4); }
+.cpick__pct input { text-align: right; padding-right: var(--ui-space-2); }
+.cpick__swatches { border-top: var(--ui-line) solid var(--ui-border); padding: var(--ui-space-10) var(--ui-space-12) var(--ui-space-12); display: flex; flex-direction: column; gap: var(--ui-space-8); }
+.cpick__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.cpick__grid { display: grid; grid-template-columns: repeat(9, var(--ui-size-20)); gap: var(--ui-space-4); justify-content: space-between; }
+.cpick__swatch { width: var(--ui-size-20); height: var(--ui-size-20); padding: 0; border: 0; border-radius: var(--ui-size-4); cursor: pointer; overflow: hidden;
+  background: repeating-conic-gradient(var(--ui-checker) 0 25%, var(--ui-white) 0 50%) 0 0 / var(--ui-size-8) var(--ui-size-8); }
+.cpick__swatch span { display: block; width: 100%; height: 100%; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-16); border-radius: var(--ui-size-4); }
+.cpick__swatch:hover span { box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-50); }
+.cpick__swatch:focus-visible { outline: var(--ui-size-2) solid var(--ui-accent); outline-offset: var(--ui-line); }
+
+/* Paint lists (PaintRows.tsx): grip to reorder, drop line between rows. */
+.paint-rows { display: flex; flex-direction: column; gap: var(--ui-inline); }
+.paint-rows__row { position: relative; }
+.paint-rows__row[data-dragging] { opacity: var(--ui-opacity-0-4); }
+.paint-rows__row[data-drop]::after { content: ""; position: absolute; left: 0; right: 0; height: var(--ui-size-2); border-radius: var(--ui-line); background: var(--ui-accent); pointer-events: none; }
+.paint-rows__row[data-drop="above"]::after { top: calc(-1 * (var(--ui-inline) + var(--ui-size-2)) / 2); }
+.paint-rows__row[data-drop="below"]::after { bottom: calc(-1 * (var(--ui-inline) + var(--ui-size-2)) / 2); }
+/* The grip sits in the inspector's left inset, outside the field, so every swatch keeps its prefix slot.
+   The inset is under the panel's resize handle: the grip stays above it (pointing at one shows it). */
+.paint-rows__grip { position: absolute; top: 0; left: calc(-1 * var(--ui-inspector-inset)); z-index: var(--ui-z-6); display: grid; place-items: center; width: var(--ui-inspector-inset); height: 100%; cursor: grab; color: var(--ui-text-muted); opacity: 0; }
+.paint-rows__grip svg { width: var(--ui-size-12); height: var(--ui-size-12); }
+.paint-rows__row:hover .paint-rows__grip { opacity: 1; }
+.paint-rows__grip:active { cursor: grabbing; }
+
+/* Blend mode menu trigger (Appearance header). */
+/* A 32 px action slot in the Appearance heading; a non-normal mode names itself and grows leftwards. */
+.blend-trigger { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-4); height: var(--ui-control); min-width: var(--ui-control); max-width: var(--ui-size-120); padding: 0 var(--ui-inline); border: 0; border-radius: var(--ui-radius-control);
+  background: none; color: var(--ui-text-muted); font: inherit; font-size: var(--ui-fs-label); cursor: pointer; }
+.blend-trigger svg { width: var(--ui-icon); height: var(--ui-icon); flex: none; }
+/* DS-07 row 52: open shares the hover pair (as every menu trigger does); pressed is only the press. */
+.blend-trigger { transition: background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease); }
+.blend-trigger:hover, .blend-trigger[data-state="open"] { background: var(--ui-hover); color: var(--ui-text); }
+.blend-trigger:active { background: var(--ui-pressed); }
+.blend-trigger[data-active] { color: var(--ui-text); }
+.blend-trigger:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); box-shadow: none; }
+.blend-menu { min-width: var(--ui-size-160); }

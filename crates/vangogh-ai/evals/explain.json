@@ -1,0 +1,18 @@
+{
+  "name": "explain",
+  "description": "Skill explain: describe a form and change nothing.",
+  "fixture": "<Screen name=\"Sign in\" device=\"phone\"><Text name=\"Title\" x=24 y=96 size=28 weight=700 fill=\"#1E1E1E\">Welcome back</Text><Rect name=\"Email field\" x=24 y=180 w=345 h=48 radius=8 stroke=\"#D0D5DD\" fill=\"#FFFFFF\"/><Rect name=\"Password field\" x=24 y=244 w=345 h=48 radius=8 stroke=\"#D0D5DD\" fill=\"#FFFFFF\"/><Rect name=\"Sign in button\" x=24 y=324 w=345 h=48 radius=12 fill=\"#1473E6\"/></Screen>",
+  "scope": [
+    "Sign in"
+  ],
+  "skill": "explain",
+  "prompt": "",
+  "checks": [
+    {
+      "check": "noChanges"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

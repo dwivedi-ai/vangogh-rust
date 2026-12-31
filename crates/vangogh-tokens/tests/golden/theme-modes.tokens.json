@@ -1,0 +1,337 @@
+{
+  "$extensions": {
+    "vangogh": {
+      "collections": [
+        {
+          "id": "Tokens",
+          "name": "Tokens",
+          "modes": [
+            {
+              "id": "Default",
+              "name": "Default"
+            }
+          ],
+          "defaultMode": "Default"
+        },
+        {
+          "id": "Theme",
+          "name": "Theme",
+          "modes": [
+            {
+              "id": "Default",
+              "name": "Default"
+            },
+            {
+              "id": "dark",
+              "name": "dark"
+            }
+          ],
+          "defaultMode": "Default"
+        },
+        {
+          "id": "Theme 2",
+          "name": "Theme 2",
+          "modes": [
+            {
+              "id": "Default",
+              "name": "Default"
+            },
+            {
+              "id": "compact",
+              "name": "compact"
+            }
+          ],
+          "defaultMode": "Default"
+        }
+      ]
+    }
+  },
+  "color": {
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "color/white",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "color/black",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "blue-500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.16933255,
+          0.49804947,
+          1
+        ],
+        "hex": "#2B7FFF"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "color/blue-500",
+          "collection": "Tokens"
+        }
+      }
+    },
+    "zinc-900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.09411765,
+          0.09411765,
+          0.105882354
+        ],
+        "hex": "#18181B"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "color/zinc-900",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Geist",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "vangogh": {
+          "id": "font/sans",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "font-weight": {
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "vangogh": {
+          "id": "font-weight/semibold",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "text": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "text/sm",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "radius": {
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "radius/lg",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.05,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "vangogh": {
+          "id": "shadow/sm",
+          "collection": "Tokens"
+        }
+      }
+    }
+  },
+  "ease-out-ms": {
+    "$type": "duration",
+    "$value": {
+      "value": 150,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "vangogh": {
+        "id": "ease-out-ms",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "primary": {
+    "$type": "color",
+    "$value": "{color.blue-500}",
+    "$extensions": {
+      "vangogh": {
+        "id": "primary",
+        "collection": "Tokens"
+      }
+    }
+  },
+  "background": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "page",
+    "$extensions": {
+      "mode": {
+        "Default": "{color.white}",
+        "dark": "{color.zinc-900}"
+      },
+      "vangogh": {
+        "id": "background",
+        "collection": "Theme"
+      }
+    }
+  },
+  "foreground": {
+    "$type": "color",
+    "$value": "{color.zinc-900}",
+    "$extensions": {
+      "mode": {
+        "Default": "{color.zinc-900}",
+        "dark": "{color.white}"
+      },
+      "vangogh": {
+        "id": "foreground",
+        "collection": "Theme"
+      }
+    }
+  },
+  "ring": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.236,
+        0.5150667,
+        0.964
+      ],
+      "alpha": 0.5,
+      "hex": "#3C83F6"
+    },
+    "$extensions": {
+      "mode": {
+        "Default": {
+          "colorSpace": "srgb",
+          "components": [
+            0.236,
+            0.5150667,
+            0.964
+          ],
+          "alpha": 0.5,
+          "hex": "#3C83F6"
+        },
+        "dark": {
+          "colorSpace": "srgb",
+          "components": [
+            0.236,
+            0.5150667,
+            0.964
+          ],
+          "alpha": 0.8,
+          "hex": "#3C83F6"
+        }
+      },
+      "vangogh": {
+        "id": "ring",
+        "collection": "Theme"
+      }
+    }
+  },
+  "gap": {
+    "$type": "dimension",
+    "$value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "$extensions": {
+      "mode": {
+        "Default": {
+          "value": 8,
+          "unit": "px"
+        },
+        "compact": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "vangogh": {
+        "id": "gap",
+        "collection": "Theme 2"
+      }
+    }
+  }
+}

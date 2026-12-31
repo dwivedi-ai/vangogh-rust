@@ -1,0 +1,28 @@
+{
+  "name": "design-poster",
+  "description": "A poster is a free-form composition: layers placed with x/y and allowed to overlap, no auto layout (UF1: the AI wrapped posters in auto layout, so every text the designer moved snapped back). Shapes may bleed off the edges (the frame clips them), as on real posters, so there is no childrenInside check.",
+  "fixture": "<Frame name=\"Poster\" w=595 h=842 fill=\"#101418\"/>",
+  "scope": [
+    "Poster"
+  ],
+  "prompt": "Design a poster for a jazz night in this frame: a big title, the date and venue, and a few abstract shapes behind the title.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "select",
+      "selector": "Frame[autoLayout]",
+      "max": 0
+    },
+    {
+      "check": "countKind",
+      "kind": "text",
+      "within": "Poster",
+      "min": 2
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

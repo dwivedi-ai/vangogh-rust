@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b4fd78e13b3abf04562a94ac6dbc062e23f7cd255f097edaec865c9d6b2d818c # shrinks to ops = [(3, 0.0, 0.0, "b", TextStyle { font_family: None, font_weight: None, italic: None, font_size: None, letter_spacing: None, decoration: None, case: None, fills: None, link: None, features: None }), (3, 0.0, 0.0, "b\n", TextStyle { font_family: None, font_weight: None, italic: None, font_size: None, letter_spacing: None, decoration: None, case: None, fills: None, link: None, features: None })]

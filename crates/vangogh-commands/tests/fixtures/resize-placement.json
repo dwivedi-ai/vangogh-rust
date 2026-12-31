@@ -1,0 +1,596 @@
+[
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "group",
+          "locked": false,
+          "name": "G",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 50.0,
+            "w": 100.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:2",
+          "index": "U",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "R1",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 50.0,
+            "w": 50.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:3": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:3",
+          "index": "V",
+          "kind": "group",
+          "locked": false,
+          "name": "NG",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 50.0,
+            "w": 50.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 50.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:4": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:4",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "R2",
+          "opacity": 1.0,
+          "parent": "1:3",
+          "size": {
+            "h": 50.0,
+            "w": 50.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "NG": [
+        100.0,
+        0.0,
+        100.0,
+        50.0
+      ],
+      "R1": [
+        0.0,
+        0.0,
+        100.0,
+        50.0
+      ],
+      "R2": [
+        0.0,
+        0.0,
+        100.0,
+        50.0
+      ]
+    },
+    "h": 50,
+    "markup": "<Group name=\"G\"><Rect name=\"R1\" x=0 y=0 w=50 h=50/><Group name=\"NG\"><Rect name=\"R2\" x=50 y=0 w=50 h=50/></Group></Group>",
+    "name": "resizing a group scales its layers, nested groups too",
+    "target": "G",
+    "w": 200
+  },
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "F",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 100.0,
+            "w": 100.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "constraints": {
+            "horizontal": "max",
+            "vertical": "min"
+          },
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:2",
+          "index": "V",
+          "kind": "group",
+          "locked": false,
+          "name": "FG",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 20.0,
+            "w": 20.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 80.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:3": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:3",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "X",
+          "opacity": 1.0,
+          "parent": "1:2",
+          "size": {
+            "h": 20.0,
+            "w": 20.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "FG": [
+        130.0,
+        0.0,
+        20.0,
+        20.0
+      ],
+      "X": [
+        0.0,
+        0.0,
+        20.0,
+        20.0
+      ]
+    },
+    "h": 100,
+    "markup": "<Frame name=\"F\" w=100 h=100><Group name=\"FG\" constraints=\"right top\"><Rect name=\"X\" x=80 y=0 w=20 h=20/></Group></Frame>",
+    "name": "a frame's group only moves, by its constraints",
+    "target": "F",
+    "w": 150
+  },
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "F2",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 100.0,
+            "w": 200.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "constraints": {
+            "horizontal": "stretch",
+            "vertical": "min"
+          },
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:2",
+          "index": "U",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "S",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 20.0,
+            "w": 160.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 20.0,
+            "f": 10.0
+          },
+          "visible": true
+        },
+        "1:3": {
+          "clipsContent": false,
+          "constraints": {
+            "horizontal": "center",
+            "vertical": "max"
+          },
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:3",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "C",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 20.0,
+            "w": 20.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 90.0,
+            "f": 60.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "C": [
+        140.0,
+        100.0,
+        20.0,
+        20.0
+      ],
+      "S": [
+        20.0,
+        10.0,
+        260.0,
+        20.0
+      ]
+    },
+    "h": 140,
+    "markup": "<Frame name=\"F2\" w=200 h=100><Rect name=\"S\" x=20 y=10 w=160 h=20 constraints=\"leftRight top\"/><Rect name=\"C\" x=90 y=60 w=20 h=20 constraints=\"center bottom\"/></Frame>",
+    "name": "a frame's left-and-right layer stretches",
+    "target": "F2",
+    "w": 300
+  }
+]

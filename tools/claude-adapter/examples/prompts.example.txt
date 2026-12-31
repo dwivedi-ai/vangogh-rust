@@ -1,0 +1,3 @@
+# One prompt per line, or a JSON object per line. Lines starting with # are skipped.
+In two sentences, what problem does the CAP theorem describe?
+{"id": "raft-vs-paxos", "prompt": "Compare Raft and Paxos in three bullet points.", "follow_up": "Which is easier to teach, in one sentence?"}

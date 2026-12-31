@@ -1,0 +1,141 @@
+/* ---------- Libraries (⌥3 modal, P5.1i; Figma § 11) ---------- */
+/* Q-03 737:1 / 745:135: 600 px wide on 16 px edges; tabs and Close share the first row; 56 px rows with a
+   32 px action column; the height follows the content up to the window's limit. */
+.libs {
+  --libs-edge: var(--ui-panel-gap);
+  --libs-row: calc(var(--ui-control) + var(--ui-panel-gap) + var(--ui-inline));
+  --libs-action: var(--ui-size-104);
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: var(--ui-z-dialog);
+  width: min(var(--ui-size-600), calc(var(--ui-viewport-100vw) - var(--ui-size-32))); max-height: min(var(--ui-size-640), calc(var(--ui-viewport-100vh) - var(--ui-size-64)));
+  background: var(--ui-panel); border: var(--ui-line) solid var(--ui-float-edge); border-radius: var(--ui-radius-dialog); box-shadow: var(--ui-shadow-float); /* C-01 789:1: 22 = control + panel inset */
+  display: flex; flex-direction: column; overflow: hidden; outline: none;
+}
+.libs__frame { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+.libs__head { display: flex; align-items: center; gap: var(--ui-inline); padding: var(--libs-edge) var(--libs-edge) 0; flex: none; }
+.libs__tabs { flex: 1; min-width: 0; }
+/* A count takes its label's colour: plain figures after the word. */
+.libs__count { margin-left: var(--ui-space-4); font-variant-numeric: tabular-nums; color: inherit; }
+.libs__pane { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+.libs__pane[hidden] { display: none; }
+.libs__scroll { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.libs__scroll > .bui-scroll__viewport { flex: 0 1 auto; height: auto; min-height: 0; scrollbar-gutter: auto; }
+.libs__search { padding: var(--libs-edge) var(--libs-edge) 0; flex: none; }
+.libs__section { padding: var(--libs-edge) var(--libs-edge) var(--ui-list-gap); }
+/* C-01 789:1: sections 16 apart and no dividers; space alone separates them. */
+.libs__section + .libs__section { padding-top: calc(var(--libs-edge) - var(--ui-list-gap)); }
+.libs__scroll > .bui-scroll__viewport > :last-child { padding-bottom: var(--libs-edge); }
+.libs__section-title { display: flex; align-items: center; gap: var(--ui-space-4); height: var(--ui-control); margin: 0; font-size: var(--ui-fs-body); font-weight: var(--ui-weight-semibold); color: var(--ui-text); }
+.libs__section-title .u-muted { color: inherit; font-variant-numeric: tabular-nums; }
+.libs__note { margin: 0; padding: var(--ui-list-gap) 0 var(--ui-inline); color: var(--ui-text-muted); line-height: var(--ui-size-16); }
+.libs__error { margin: 0; padding: var(--ui-space-4) 0; color: var(--ui-danger); line-height: var(--ui-size-16); display: flex; align-items: center; gap: var(--ui-space-8); justify-content: space-between; }
+.libs__link { color: var(--ui-scope-text); text-decoration: underline; text-underline-offset: var(--ui-size-2); padding: 0; }
+/* Empty and error states inside the dialog: on the content edge, no icon tile (the system's empty state). */
+.libs .bui-empty { align-items: flex-start; text-align: left; gap: var(--ui-list-gap); padding: var(--libs-edge); }
+.libs .bui-empty__icon { display: none; }
+.libs .bui-empty__title { font-size: var(--ui-fs-body); }
+.libs .bui-empty__desc { max-width: none; line-height: var(--ui-size-16); }
+.libs .bui-empty__action { margin-top: var(--ui-inline); }
+/* Rows: the hover surface bleeds 8 px past the content edge on both sides; the glyph sits on the edge. */
+.lib-row { display: flex; align-items: center; gap: var(--ui-inline); min-height: var(--libs-row); margin-inline: calc(-1 * var(--ui-inline)); padding: 0 var(--ui-inline); border-radius: var(--ui-radius-control); transition: background-color var(--ui-dur-fast) var(--ui-ease); }
+.lib-row:has(> .lib-row__main):hover { background: var(--ui-hover); }
+.lib-row[data-gone] .lib-row__name { color: var(--ui-text-muted); }
+.lib-row__main { display: flex; align-items: center; gap: var(--ui-inline); flex: 1; min-width: 0; min-height: var(--libs-row); text-align: left; padding: 0; color: inherit; }
+.lib-row__main:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); border-radius: var(--ui-radius-control); }
+.lib-row__icon { width: var(--ui-icon); height: var(--ui-icon); flex: none; display: grid; place-items: center; color: var(--ui-text-muted); }
+.lib-row__icon svg { width: var(--ui-icon); height: var(--ui-icon); }
+.lib-row__icon:is([data-kind="component"], [data-kind="componentSet"]) { color: var(--ui-component); }
+.lib-row__text { display: flex; flex-direction: column; gap: var(--ui-list-gap); flex: 1; min-width: 0; }
+.lib-row__name { font-weight: var(--ui-weight-medium); }
+.lib-row__meta { color: var(--ui-text-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); line-height: var(--ui-size-16); }
+.lib-row__meta--done { color: var(--ui-text); }
+.lib-row__dot { width: var(--ui-size-8); height: var(--ui-size-8); border-radius: 50%; background: var(--ui-accent); flex: none; }
+.lib-row__go { width: var(--ui-icon); height: var(--ui-icon); flex: none; color: var(--ui-text-muted); }
+.lib-row__action { flex: none; min-width: var(--libs-action); }
+.lib-row--update { min-height: var(--libs-row); }
+.lib-detail { padding: 0 0 var(--ui-panel-gap); }
+.lib-detail__head { display: flex; align-items: center; gap: var(--ui-inline); padding: var(--ui-panel-gap) var(--ui-panel-gap) 0; }
+.lib-detail__name { font-weight: var(--ui-weight-semibold); font-size: var(--ui-fs-title); }
+.lib-detail__desc { margin: 0; padding: var(--ui-inline) var(--ui-panel-gap) 0; line-height: var(--ui-size-16); }
+.lib-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ui-size-160), 1fr)); gap: var(--ui-space-2) var(--ui-space-12); }
+.lib-item, .lib-hidden li { display: flex; align-items: center; gap: var(--ui-space-8); min-width: 0; height: var(--ui-size-26); }
+.lib-item svg, .lib-change svg, .lib-hidden svg, .lib-review__head > svg { width: var(--ui-size-14); height: var(--ui-size-14); flex: none; color: var(--ui-text-muted); }
+.lib-publish, .lib-updates, .lib-review { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+.lib-publish__body, .lib-review__body { display: flex; flex-direction: column; gap: var(--ui-space-12); padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-16); }
+/* A text area in the field family (C-01 749:578): a filled well, no edge; keyboard focus draws the ring. */
+.lib-publish__desc { width: 100%; resize: vertical; min-height: calc(var(--ui-control) * 2); padding: var(--ui-space-6) var(--ui-field-pad); border-radius: var(--ui-radius-control); border: var(--ui-line) solid var(--ui-field-edge); background: var(--ui-field-fill); color: var(--ui-text); font: inherit; line-height: var(--ui-size-16); transition: background-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease); }
+.lib-publish__desc:hover { background: var(--ui-field-hover); }
+.lib-publish__desc:focus { outline: none; background: var(--ui-field-fill); border-color: var(--ui-field-focus); box-shadow: var(--ui-field-ring); }
+.lib-publish__foot { display: flex; align-items: center; gap: var(--ui-inline); margin: 0 var(--ui-panel-gap); padding: var(--ui-panel-gap) 0; border-top: var(--ui-line) solid var(--ui-border); flex: none; }
+.lib-publish__foot > :first-child { flex: 1; min-width: 0; padding-left: 0; }
+.lib-changes { display: flex; flex-direction: column; border: var(--ui-line) solid var(--ui-border); border-radius: var(--ui-radius-panel); padding: var(--ui-space-4) 0; }
+.lib-changes__group { margin: 0; padding: var(--ui-space-8) var(--ui-space-12) var(--ui-space-2); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); color: var(--ui-text-muted); }
+.lib-change { display: flex; align-items: center; gap: var(--ui-space-8); min-height: var(--ui-size-28); padding: 0 var(--ui-space-12); cursor: default; }
+.lib-change:hover { background: var(--ui-hover); }
+.lib-change__text { display: flex; flex-direction: column; min-width: 0; padding: var(--ui-space-4) 0; }
+.lib-change__why { font-size: var(--ui-fs-label); color: var(--ui-text-muted); }
+.lib-change input, .lib-updates__all input { margin: 0; accent-color: var(--ui-accent); }
+.lib-change--all { font-weight: var(--ui-weight-medium); border-bottom: var(--ui-line) solid var(--ui-border); min-height: var(--ui-size-32); }
+.lib-change--all .u-muted { margin-left: auto; font-weight: var(--ui-weight-normal); }
+.lib-hidden summary { cursor: default; color: var(--ui-text-muted); }
+.lib-hidden ul { list-style: none; margin: var(--ui-space-6) 0 0; padding: 0; }
+.lib-hidden li .u-muted { margin-left: auto; font-size: var(--ui-fs-label); white-space: nowrap; }
+.lib-updates__bar { display: flex; align-items: center; height: var(--ui-control); margin-top: var(--ui-stack); padding: 0 var(--ui-panel-gap); flex: none; }
+.lib-updates__bar + .libs__scroll .libs__section:first-child { padding-top: var(--ui-stack); }
+.lib-updates__all { display: flex; align-items: center; gap: var(--ui-space-8); }
+.lib-review__head { display: flex; align-items: center; gap: var(--ui-space-8); min-width: 0; }
+.lib-review__head .u-muted { margin-left: auto; white-space: nowrap; font-size: var(--ui-fs-label); }
+.lib-review__variant { margin: calc(-1 * var(--ui-space-8)) 0 0; color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-16); }
+.lib-review__modes { display: flex; align-items: center; gap: var(--ui-space-8); }
+.lib-review__opacity { display: flex; align-items: center; gap: var(--ui-space-8); margin-left: auto; }
+.lib-review__opacity input { width: var(--ui-size-120); accent-color: var(--ui-accent); }
+.lib-review__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ui-space-12); }
+.lib-review__pair figure, .lib-review__overlay { margin: 0; display: grid; gap: var(--ui-space-8); }
+.lib-review__pair figcaption, .lib-review__overlay figcaption { color: var(--ui-text-muted); font-size: var(--ui-fs-label); text-align: center; }
+.lib-review__pic { display: grid; place-items: center; height: var(--ui-size-200); border-radius: var(--ui-radius-panel); background: var(--ui-canvas); padding: var(--ui-space-12); overflow: hidden; }
+.lib-review__pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lib-review__stack { position: relative; }
+.lib-review__over { position: absolute; inset: 0; }
+.lib-review__over .lib-review__pic { background: transparent; }
+.lib-review__uses { display: flex; align-items: center; gap: var(--ui-space-4); }
+.lib-review__uses .u-muted { flex: 1; }
+.lib-diff { border-collapse: collapse; width: 100%; }
+.lib-diff th, .lib-diff td { text-align: left; padding: var(--ui-space-6) var(--ui-space-8); border-bottom: var(--ui-line) solid var(--ui-border); font-weight: var(--ui-weight-normal); }
+.lib-diff thead th { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.lib-diff tbody th { color: var(--ui-text-muted); }
+.lib-diff tr[data-changed] td:last-child { color: var(--ui-text); font-weight: var(--ui-weight-medium); }
+.lib-diff td { font-family: var(--ui-font-mono); font-size: var(--ui-fs-label); }
+.libs .research-list { border-bottom: none; }
+
+/* The quiet dot: one hue (accent) for "something new to look at", never moving. */
+.rail__badge--info { background: var(--ui-accent); }
+.rail__badge--sm { top: var(--ui-size-3); right: var(--ui-size-3); width: var(--ui-size-6); height: var(--ui-size-6); }
+.file-notes { width: var(--ui-size-280); padding: var(--ui-space-8) 0; }
+.file-notes__title { margin: 0; padding: var(--ui-space-2) var(--ui-space-12) var(--ui-space-6); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-semibold); color: var(--ui-text-muted); }
+.file-notes ul { list-style: none; margin: 0; padding: 0; }
+.file-notes__row { display: flex; gap: var(--ui-space-8); align-items: flex-start; width: 100%; padding: var(--ui-space-8) var(--ui-space-12); text-align: left; color: inherit; }
+.file-notes__row:hover { background: var(--ui-hover); }
+.file-notes__row svg { width: var(--ui-size-14); height: var(--ui-size-14); margin-top: var(--ui-line); color: var(--ui-accent); flex: none; }
+.file-notes__row > span { display: flex; flex-direction: column; gap: var(--ui-space-2); }
+.file-notes__row-detail { color: var(--ui-text-muted); font-size: var(--ui-fs-label); line-height: var(--ui-size-14); }
+.file-notes__empty { margin: 0; padding: var(--ui-space-4) var(--ui-space-12) var(--ui-space-8); color: var(--ui-text-muted); }
+
+/* Design tab ▸ Instance: Update available */
+.ds-update { display: grid; gap: var(--ui-space-8); padding: var(--ui-space-8); border-radius: var(--ui-radius-control); background: var(--ui-header); } /* a raised note, not an outlined box */
+/* The dot sits on the title's line; the library and version below it, muted. */
+.ds-update__text { margin: 0; display: grid; grid-template-columns: var(--ui-size-8) minmax(0, 1fr); column-gap: var(--ui-space-8); align-items: center; line-height: var(--ui-size-16); }
+.ds-update__dot { width: var(--ui-size-8); height: var(--ui-size-8); border-radius: 50%; background: var(--ui-accent); }
+.ds-update__title { font-weight: var(--ui-weight-semibold); }
+.ds-update__meta { grid-column: 2; color: var(--ui-text-muted); }
+.ds-update__actions { display: flex; gap: var(--ui-space-6); }
+
+/* Assets: library sections */
+.assets__folder-head[data-heading] { margin-top: var(--ui-inline); }
+.assets__note { margin: 0; padding: 0 var(--ui-inline) var(--ui-inline); color: var(--ui-text-muted); line-height: var(--ui-size-16); grid-column: 1 / -1; }
+.assets__library { display: grid; }
+.lib-publish__head { display: flex; flex-direction: column; gap: var(--ui-space-2); }
+.lib-publish__head .u-muted { font-size: var(--ui-fs-label); }
+
+/* Text fields in the Design tab are wells like the number fields beside them: no border at rest,
+   the border on hover, the accent ring on focus (Figma UI3). */
+.lib-swap__row .lib-swap__to { margin-left: auto; white-space: nowrap; color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.lib-swap__row[data-none] > .u-truncate { color: var(--ui-text-muted); }

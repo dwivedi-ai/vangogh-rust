@@ -1,0 +1,45 @@
+{
+  "name": "make-responsive",
+  "description": "A phone screen whose layers are all pinned left/top: make it reflow, so on desktop the bars and the banner span the width.",
+  "fixture": "<Screen name=\"Home\" device=\"phone\"><Rect name=\"Header\" x=0 y=0 w=393 h=96 fill=\"#1473E6\" constraints=\"left top\"/><Text name=\"Title\" x=24 y=120 size=24 weight=600 fill=\"#1E1E1E\" constraints=\"left top\">Good morning</Text><Rect name=\"Banner\" x=24 y=168 w=345 h=180 fill=\"#E8F0FD\" radius=16 constraints=\"left top\"/><Rect name=\"Action\" x=24 y=772 w=345 h=56 fill=\"#1473E6\" radius=12 constraints=\"left top\"/></Screen>",
+  "scope": [
+    "Home"
+  ],
+  "skill": "make-responsive",
+  "prompt": "Make this screen responsive.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "looksSame",
+      "layer": "Home"
+    },
+    {
+      "check": "reflows",
+      "layer": "Home",
+      "device": "desktop",
+      "stretch": [
+        "Header",
+        "Banner",
+        "Action"
+      ]
+    },
+    {
+      "check": "reflows",
+      "layer": "Home",
+      "device": "tablet",
+      "stretch": [
+        "Header",
+        "Banner"
+      ]
+    },
+    {
+      "check": "layerCount",
+      "max": 8
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

@@ -1,0 +1,990 @@
+{
+  "format": "vangogh-ir/1",
+  "root": {
+    "source": "7:10",
+    "kind": "stack",
+    "name": "Checkout",
+    "layout": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 390.0,
+        "height": 300.0
+      },
+      "position": "root",
+      "sizing": {
+        "x": "fixed",
+        "y": "fixed"
+      },
+      "constraints": {
+        "x": "min",
+        "y": "min"
+      },
+      "autoLayout": {
+        "mode": "vertical",
+        "wrap": false,
+        "gap": {
+          "type": "fixed",
+          "value": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "crossGap": {
+          "type": "raw",
+          "value": 0.0
+        },
+        "padding": {
+          "top": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "right": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "bottom": {
+            "type": "raw",
+            "value": 16.0
+          },
+          "left": {
+            "type": "raw",
+            "value": 16.0
+          }
+        },
+        "mainAlign": "start",
+        "crossAlign": "start",
+        "wrapContentAlign": "start",
+        "strokesInLayout": false,
+        "reverseZ": false
+      }
+    },
+    "style": {
+      "fills": [
+        {
+          "type": "solid",
+          "color": {
+            "type": "raw",
+            "value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ],
+      "clipsContent": true
+    },
+    "shape": "rectangle",
+    "children": [
+      {
+        "source": "7:11",
+        "kind": "componentRef",
+        "name": "Button",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 16.0,
+            "width": 118.0625,
+            "height": 43.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "autoLayout": {
+            "mode": "horizontal",
+            "wrap": false,
+            "gap": {
+              "type": "fixed",
+              "value": {
+                "type": "raw",
+                "value": 8.0
+              }
+            },
+            "crossGap": {
+              "type": "raw",
+              "value": 0.0
+            },
+            "padding": {
+              "top": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "right": {
+                "type": "raw",
+                "value": 16.0
+              },
+              "bottom": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "left": {
+                "type": "raw",
+                "value": 16.0
+              }
+            },
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "wrapContentAlign": "start",
+            "strokesInLayout": false,
+            "reverseZ": false
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.14509805,
+                  "g": 0.3882353,
+                  "b": 0.92156863,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 8.0
+          },
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Button",
+          "source": "7:9",
+          "props": {
+            "Label": {
+              "type": "text",
+              "value": "Pay now"
+            },
+            "Show icon": {
+              "type": "boolean",
+              "value": true
+            },
+            "Variant": {
+              "type": "variant",
+              "value": "primary"
+            }
+          }
+        },
+        "children": [
+          {
+            "source": "4162771849:2470020574",
+            "kind": "box",
+            "name": "Icon",
+            "layout": {
+              "bounds": {
+                "x": 16.0,
+                "y": 13.5,
+                "width": 16.0,
+                "height": 16.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "fixed",
+                "y": "fixed"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ]
+            },
+            "shape": "rectangle",
+            "children": []
+          },
+          {
+            "source": "2488099804:2081624951",
+            "kind": "text",
+            "name": "Label",
+            "layout": {
+              "bounds": {
+                "x": 40.0,
+                "y": 12.0,
+                "width": 62.0625,
+                "height": 19.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Pay now"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "source": "7:12",
+        "kind": "componentRef",
+        "name": "Button",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 75.0,
+            "width": 82.796875,
+            "height": 43.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "autoLayout": {
+            "mode": "horizontal",
+            "wrap": false,
+            "gap": {
+              "type": "fixed",
+              "value": {
+                "type": "raw",
+                "value": 8.0
+              }
+            },
+            "crossGap": {
+              "type": "raw",
+              "value": 0.0
+            },
+            "padding": {
+              "top": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "right": {
+                "type": "raw",
+                "value": 16.0
+              },
+              "bottom": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "left": {
+                "type": "raw",
+                "value": 16.0
+              }
+            },
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "wrapContentAlign": "start",
+            "strokesInLayout": false,
+            "reverseZ": false
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8980392,
+                  "g": 0.90588236,
+                  "b": 0.92156863,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 8.0
+          },
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Button",
+          "source": "7:9",
+          "props": {
+            "Label": {
+              "type": "text",
+              "value": "Cancel"
+            },
+            "Variant": {
+              "type": "variant",
+              "value": "secondary"
+            }
+          }
+        },
+        "children": [
+          {
+            "source": "2725077841:3607793904",
+            "kind": "text",
+            "name": "Label",
+            "layout": {
+              "bounds": {
+                "x": 16.0,
+                "y": 12.0,
+                "width": 50.796875,
+                "height": 19.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.06666667,
+                      "g": 0.09411765,
+                      "b": 0.15294118,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Cancel"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "source": "7:13",
+        "kind": "componentRef",
+        "name": "Button",
+        "layout": {
+          "bounds": {
+            "x": 16.0,
+            "y": 134.0,
+            "width": 80.578125,
+            "height": 43.0
+          },
+          "position": "flow",
+          "sizing": {
+            "x": "hug",
+            "y": "hug"
+          },
+          "constraints": {
+            "x": "min",
+            "y": "min"
+          },
+          "autoLayout": {
+            "mode": "horizontal",
+            "wrap": false,
+            "gap": {
+              "type": "fixed",
+              "value": {
+                "type": "raw",
+                "value": 8.0
+              }
+            },
+            "crossGap": {
+              "type": "raw",
+              "value": 0.0
+            },
+            "padding": {
+              "top": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "right": {
+                "type": "raw",
+                "value": 16.0
+              },
+              "bottom": {
+                "type": "raw",
+                "value": 12.0
+              },
+              "left": {
+                "type": "raw",
+                "value": 16.0
+              }
+            },
+            "mainAlign": "start",
+            "crossAlign": "center",
+            "wrapContentAlign": "start",
+            "strokesInLayout": false,
+            "reverseZ": false
+          }
+        },
+        "style": {
+          "fills": [
+            {
+              "type": "solid",
+              "color": {
+                "type": "raw",
+                "value": {
+                  "r": 0.8627451,
+                  "g": 0.14901961,
+                  "b": 0.14901961,
+                  "a": 1.0
+                }
+              }
+            }
+          ],
+          "cornerRadius": {
+            "type": "raw",
+            "value": 8.0
+          },
+          "clipsContent": true
+        },
+        "shape": "rectangle",
+        "component": {
+          "name": "Button",
+          "props": {
+            "Variant": {
+              "type": "variant",
+              "value": "primary"
+            }
+          }
+        },
+        "children": [
+          {
+            "source": "2977463250:2293742943",
+            "kind": "text",
+            "name": "Label",
+            "layout": {
+              "bounds": {
+                "x": 16.0,
+                "y": 12.0,
+                "width": 48.578125,
+                "height": 19.0
+              },
+              "position": "flow",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "text": {
+                "fontFamily": "Geist",
+                "fontWeight": 400,
+                "fontSize": {
+                  "type": "raw",
+                  "value": 16.0
+                },
+                "align": "left",
+                "resize": "autoWidth"
+              }
+            },
+            "shape": "rectangle",
+            "text": {
+              "content": "Button"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "source": "7:9",
+      "name": "Button",
+      "description": "The one button: primary for the main action.",
+      "props": [
+        {
+          "name": "Label",
+          "kind": "text",
+          "default": {
+            "type": "text",
+            "value": "Button"
+          }
+        },
+        {
+          "name": "Show icon",
+          "kind": "boolean",
+          "default": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "name": "Variant",
+          "kind": "variant",
+          "default": {
+            "type": "variant",
+            "value": "primary"
+          },
+          "options": [
+            "primary",
+            "secondary"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "Variant": "primary"
+          },
+          "root": {
+            "source": "7:4",
+            "kind": "stack",
+            "name": "Variant=primary",
+            "layout": {
+              "bounds": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 104.578125,
+                "height": 43.0
+              },
+              "position": "root",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              },
+              "autoLayout": {
+                "mode": "horizontal",
+                "wrap": false,
+                "gap": {
+                  "type": "fixed",
+                  "value": {
+                    "type": "raw",
+                    "value": 8.0
+                  }
+                },
+                "crossGap": {
+                  "type": "raw",
+                  "value": 0.0
+                },
+                "padding": {
+                  "top": {
+                    "type": "raw",
+                    "value": 12.0
+                  },
+                  "right": {
+                    "type": "raw",
+                    "value": 16.0
+                  },
+                  "bottom": {
+                    "type": "raw",
+                    "value": 12.0
+                  },
+                  "left": {
+                    "type": "raw",
+                    "value": 16.0
+                  }
+                },
+                "mainAlign": "start",
+                "crossAlign": "center",
+                "wrapContentAlign": "start",
+                "strokesInLayout": false,
+                "reverseZ": false
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.14509805,
+                      "g": 0.3882353,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "cornerRadius": {
+                "type": "raw",
+                "value": 8.0
+              },
+              "clipsContent": true
+            },
+            "shape": "rectangle",
+            "children": [
+              {
+                "source": "7:2",
+                "kind": "box",
+                "name": "Icon",
+                "layout": {
+                  "bounds": {
+                    "x": 16.0,
+                    "y": 13.5,
+                    "width": 16.0,
+                    "height": 16.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "fixed",
+                    "y": "fixed"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 1.0,
+                          "g": 1.0,
+                          "b": 1.0,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "shape": "rectangle",
+                "bind": {
+                  "visible": "Show icon"
+                },
+                "children": []
+              },
+              {
+                "source": "7:3",
+                "kind": "text",
+                "name": "Label",
+                "layout": {
+                  "bounds": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "width": 48.578125,
+                    "height": 19.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "hug",
+                    "y": "hug"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 1.0,
+                          "g": 1.0,
+                          "b": 1.0,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ],
+                  "text": {
+                    "fontFamily": "Geist",
+                    "fontWeight": 400,
+                    "fontSize": {
+                      "type": "raw",
+                      "value": 16.0
+                    },
+                    "align": "left",
+                    "resize": "autoWidth"
+                  }
+                },
+                "shape": "rectangle",
+                "text": {
+                  "content": "Button"
+                },
+                "bind": {
+                  "text": "Label"
+                },
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "values": {
+            "Variant": "secondary"
+          },
+          "root": {
+            "source": "7:8",
+            "kind": "stack",
+            "name": "Variant=secondary",
+            "layout": {
+              "bounds": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 104.578125,
+                "height": 43.0
+              },
+              "position": "root",
+              "sizing": {
+                "x": "hug",
+                "y": "hug"
+              },
+              "constraints": {
+                "x": "min",
+                "y": "min"
+              },
+              "autoLayout": {
+                "mode": "horizontal",
+                "wrap": false,
+                "gap": {
+                  "type": "fixed",
+                  "value": {
+                    "type": "raw",
+                    "value": 8.0
+                  }
+                },
+                "crossGap": {
+                  "type": "raw",
+                  "value": 0.0
+                },
+                "padding": {
+                  "top": {
+                    "type": "raw",
+                    "value": 12.0
+                  },
+                  "right": {
+                    "type": "raw",
+                    "value": 16.0
+                  },
+                  "bottom": {
+                    "type": "raw",
+                    "value": 12.0
+                  },
+                  "left": {
+                    "type": "raw",
+                    "value": 16.0
+                  }
+                },
+                "mainAlign": "start",
+                "crossAlign": "center",
+                "wrapContentAlign": "start",
+                "strokesInLayout": false,
+                "reverseZ": false
+              }
+            },
+            "style": {
+              "fills": [
+                {
+                  "type": "solid",
+                  "color": {
+                    "type": "raw",
+                    "value": {
+                      "r": 0.8980392,
+                      "g": 0.90588236,
+                      "b": 0.92156863,
+                      "a": 1.0
+                    }
+                  }
+                }
+              ],
+              "cornerRadius": {
+                "type": "raw",
+                "value": 8.0
+              },
+              "clipsContent": true
+            },
+            "shape": "rectangle",
+            "children": [
+              {
+                "source": "7:6",
+                "kind": "box",
+                "name": "Icon",
+                "layout": {
+                  "bounds": {
+                    "x": 16.0,
+                    "y": 13.5,
+                    "width": 16.0,
+                    "height": 16.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "fixed",
+                    "y": "fixed"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 0.06666667,
+                          "g": 0.09411765,
+                          "b": 0.15294118,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "shape": "rectangle",
+                "bind": {
+                  "visible": "Show icon"
+                },
+                "children": []
+              },
+              {
+                "source": "7:7",
+                "kind": "text",
+                "name": "Label",
+                "layout": {
+                  "bounds": {
+                    "x": 40.0,
+                    "y": 12.0,
+                    "width": 48.578125,
+                    "height": 19.0
+                  },
+                  "position": "flow",
+                  "sizing": {
+                    "x": "hug",
+                    "y": "hug"
+                  },
+                  "constraints": {
+                    "x": "min",
+                    "y": "min"
+                  }
+                },
+                "style": {
+                  "fills": [
+                    {
+                      "type": "solid",
+                      "color": {
+                        "type": "raw",
+                        "value": {
+                          "r": 0.06666667,
+                          "g": 0.09411765,
+                          "b": 0.15294118,
+                          "a": 1.0
+                        }
+                      }
+                    }
+                  ],
+                  "text": {
+                    "fontFamily": "Geist",
+                    "fontWeight": 400,
+                    "fontSize": {
+                      "type": "raw",
+                      "value": 16.0
+                    },
+                    "align": "left",
+                    "resize": "autoWidth"
+                  }
+                },
+                "shape": "rectangle",
+                "text": {
+                  "content": "Button"
+                },
+                "bind": {
+                  "text": "Label"
+                },
+                "children": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/* Each runtime may supply a native mark. Unregistered profiles use the host mark. */
+.provider-mark[data-provider] { mask: url("../assets/pixel-companion.svg") center / contain no-repeat; }
+.provider-mark[data-provider="codex"] { mask: url("../assets/codex.svg") center / contain no-repeat; }
+.provider-mark[data-provider="claude-adapter"] { mask: none; background: url("../assets/claude.svg") center / contain no-repeat; }

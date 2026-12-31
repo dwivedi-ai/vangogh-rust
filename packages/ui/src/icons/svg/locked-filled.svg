@@ -1,0 +1,5 @@
+<!-- Icon/locked/filled · I-01 master 781:100 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7.5 10L7.5 7C7.5 1 16.5 1 16.5 7L16.5 10"/>
+  <path d="M6.75 10L17.25 10C18.75 10 19.5 10.75 19.5 12.25L19.5 18.75C19.5 20.25 18.75 21 17.25 21L6.75 21C5.25 21 4.5 20.25 4.5 18.75L4.5 12.25C4.5 10.75 5.25 10 6.75 10ZM10.2 15.5C10.2 14.506 11.006 13.7 12 13.7C12.994 13.7 13.8 14.506 13.8 15.5C13.8 16.494 12.994 17.3 12 17.3C11.006 17.3 10.2 16.494 10.2 15.5Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+</svg>

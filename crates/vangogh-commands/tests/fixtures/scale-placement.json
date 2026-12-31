@@ -1,0 +1,705 @@
+[
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "F",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 100.0,
+            "w": 200.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 100.0,
+            "f": 100.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:2",
+          "index": "U",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "R",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 30.0,
+            "w": 50.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 10.0,
+            "f": 20.0
+          },
+          "visible": true
+        },
+        "1:3": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:3",
+          "index": "V",
+          "kind": "ellipse",
+          "locked": false,
+          "name": "E",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 40.0,
+            "w": 40.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 120.0,
+            "f": 10.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "E": [
+        240.0,
+        20.0,
+        80.0,
+        80.0
+      ],
+      "F": [
+        100.0,
+        100.0,
+        400.0,
+        200.0
+      ],
+      "R": [
+        20.0,
+        40.0,
+        100.0,
+        60.0
+      ]
+    },
+    "factor": 2,
+    "markup": "<Frame name=\"F\" x=100 y=100 w=200 h=100><Rect name=\"R\" x=10 y=20 w=50 h=30/><Ellipse name=\"E\" x=120 y=10 w=40 h=40/></Frame>",
+    "name": "a frame and its layers about its top-left",
+    "origin": {
+      "x": 100,
+      "y": 100
+    },
+    "roots": [
+      "1:1"
+    ]
+  },
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "F",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 100.0,
+            "w": 200.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 100.0,
+            "f": 100.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:2",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "R",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 30.0,
+            "w": 50.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 10.0,
+            "f": 20.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "F": [
+        300.0,
+        200.0,
+        100.0,
+        50.0
+      ],
+      "R": [
+        5.0,
+        10.0,
+        25.0,
+        15.0
+      ]
+    },
+    "factor": 0.5,
+    "markup": "<Frame name=\"F\" x=100 y=100 w=200 h=100><Rect name=\"R\" x=10 y=20 w=50 h=30/></Frame>",
+    "name": "about a point away from it: it moves away",
+    "origin": {
+      "x": 500,
+      "y": 300
+    },
+    "roots": [
+      "1:1"
+    ]
+  },
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:1",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "Outer",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 200.0,
+            "w": 300.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 40.0,
+            "f": 40.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": true,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "1:2",
+          "index": "V",
+          "kind": "frame",
+          "locked": false,
+          "name": "Inner",
+          "opacity": 1.0,
+          "parent": "1:1",
+          "size": {
+            "h": 80.0,
+            "w": 120.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 20.0,
+            "f": 30.0
+          },
+          "visible": true
+        },
+        "1:3": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:3",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "Deep",
+          "opacity": 1.0,
+          "parent": "1:2",
+          "size": {
+            "h": 10.0,
+            "w": 20.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 5.0,
+            "f": 6.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "Deep": [
+        7.5,
+        9.0,
+        30.0,
+        15.0
+      ],
+      "Inner": [
+        30.0,
+        45.0,
+        180.0,
+        120.0
+      ],
+      "Outer": [
+        60.0,
+        60.0,
+        450.0,
+        300.0
+      ]
+    },
+    "factor": 1.5,
+    "markup": "<Frame name=\"Outer\" x=40 y=40 w=300 h=200><Frame name=\"Inner\" x=20 y=30 w=120 h=80><Rect name=\"Deep\" x=5 y=6 w=20 h=10/></Frame></Frame>",
+    "name": "nested frames keep their layers in place",
+    "origin": {
+      "x": 0,
+      "y": 0
+    },
+    "roots": [
+      "1:1"
+    ]
+  },
+  {
+    "document": {
+      "derived": 2,
+      "format": "vangogh/0",
+      "nodes": {
+        "0:0": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:0",
+          "index": "V",
+          "kind": "document",
+          "locked": false,
+          "name": "Document",
+          "opacity": 1.0,
+          "parent": null,
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "0:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [],
+          "id": "0:1",
+          "index": "V",
+          "kind": "page",
+          "locked": false,
+          "name": "Page 1",
+          "opacity": 1.0,
+          "page": {},
+          "parent": "0:0",
+          "size": {
+            "h": 0.0,
+            "w": 0.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:1": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:1",
+          "index": "U",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "A",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 10.0,
+            "w": 10.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 0.0,
+            "f": 0.0
+          },
+          "visible": true
+        },
+        "1:2": {
+          "clipsContent": false,
+          "cornerRadius": 0.0,
+          "fills": [
+            {
+              "color": {
+                "a": 1.0,
+                "b": 0.8509804010391235,
+                "g": 0.8509804010391235,
+                "r": 0.8509804010391235
+              },
+              "opacity": 1.0,
+              "type": "solid",
+              "visible": true
+            }
+          ],
+          "id": "1:2",
+          "index": "V",
+          "kind": "rectangle",
+          "locked": false,
+          "name": "B",
+          "opacity": 1.0,
+          "parent": "0:1",
+          "size": {
+            "h": 10.0,
+            "w": 10.0
+          },
+          "strokeWeight": 0.0,
+          "strokes": [],
+          "transform": {
+            "a": 1.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 1.0,
+            "e": 30.0,
+            "f": 20.0
+          },
+          "visible": true
+        }
+      }
+    },
+    "expect": {
+      "A": [
+        -20.0,
+        -20.0,
+        30.0,
+        30.0
+      ],
+      "B": [
+        70.0,
+        40.0,
+        30.0,
+        30.0
+      ]
+    },
+    "factor": 3,
+    "markup": "<Rect name=\"A\" x=0 y=0 w=10 h=10/><Rect name=\"B\" x=30 y=20 w=10 h=10/>",
+    "name": "two layers scale together about one origin",
+    "origin": {
+      "x": 10,
+      "y": 10
+    },
+    "roots": [
+      "1:1",
+      "1:2"
+    ]
+  }
+]

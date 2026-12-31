@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 37ade43cbb284db1df1c2d1d875697dfcd0349fa6a81fedda1aeae8e98068cc4 # shrinks to specs = [Spec { kind: 0, parent: 0, x: 0.0, y: 0.0, w: 0.0, h: 0.0, rot: 0.0, flip: false, fill: 0, stroke: false, radius: 0.0, opacity: 0.0, effects: 0, text: "na>n", visible: false, layout: 0, sizing: (0, 0), gap: 0.0, token: false }], use_provider = false, pin = false

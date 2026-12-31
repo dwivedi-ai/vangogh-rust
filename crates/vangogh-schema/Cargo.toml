@@ -1,0 +1,19 @@
+[package]
+name = "vangogh-schema"
+description = "vanGogh document schema: node types, properties, IDs. Single source of truth for Rust, TypeScript and JSON Schema."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vangogh-geometry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+ts-rs.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

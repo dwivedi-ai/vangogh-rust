@@ -1,0 +1,27 @@
+{
+  "name": "drawn-grid",
+  "description": "A visible grid is artwork, drawn as layers: a layout grid is an editor guide that exports, previews and code never show (a run once made a card's 'blueprint grid' a layout grid, so the exported card had none). Passes only when the card's own render shows the grid.",
+  "fixture": "<Frame name=\"Card\" w=480 h=320 fill=\"#0F1412\" radius=24><Text name=\"Title\" x=40 y=128 w=400 size=40 weight=700 align=\"center\" fill=\"#E8ECE6\">Happy Birthday</Text></Frame>",
+  "scope": [
+    "Card"
+  ],
+  "prompt": "Give this card a faint blueprint grid background, like engineering graph paper.",
+  "checks": [
+    {
+      "check": "scopeRespected"
+    },
+    {
+      "check": "drawnGrid",
+      "layer": "Card",
+      "min": 6
+    },
+    {
+      "check": "unchanged",
+      "layer": "Title",
+      "path": "transform"
+    },
+    {
+      "check": "finished"
+    }
+  ]
+}

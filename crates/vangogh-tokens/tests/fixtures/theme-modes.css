@@ -1,0 +1,62 @@
+/* A Tailwind v4 theme in the shadcn/ui style: @theme primitives, semantic tokens on :root with a
+   .dark class and a prefers-color-scheme override, a density mode, and rules that are not tokens. */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-blue-500: oklch(62.3% 0.214 259.815);
+  --color-zinc-900: rgb(24 24 27);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-weight-semibold: 600;
+  --text-sm: 0.875rem;
+  --radius-lg: 0.5rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ease-out-ms: 150ms;
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-white); /* page */
+    --foreground: var(--color-zinc-900);
+    --primary: var(--color-blue-500);
+    --ring: hsl(217 91% 60% / 50%);
+    --gap: 8px;
+  }
+
+  .dark {
+    --background: var(--color-zinc-900);
+    --foreground: var(--color-white);
+  }
+
+  [data-theme~="compact"] {
+    --gap: 4px;
+  }
+
+  body {
+    background: var(--background);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ring: hsl(217 91% 60% / 80%);
+  }
+}
+
+.card {
+  --card-pad: 12px;
+  padding: var(--card-pad);
+}
+
+@media (min-width: 640px) {
+  .card {
+    --card-pad: 16px;
+  }
+}

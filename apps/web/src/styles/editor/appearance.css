@@ -1,0 +1,50 @@
+/* Paint picker: type switch + gradient stops (PaintPicker.tsx) */
+.ppick { display: flex; flex-direction: column; }
+.ppick .cpick__head { gap: var(--ui-space-2); padding-left: var(--ui-space-6); }
+.ppick__type.bui-select { font-weight: var(--ui-weight-semibold); padding: 0 var(--ui-space-6); }
+.ppick__sp { flex: 1; }
+.ppick__stops { display: flex; flex-direction: column; gap: var(--ui-space-8); padding: var(--ui-space-14) var(--ui-space-12) var(--ui-space-4); }
+.ppick__stoprow { display: flex; align-items: center; gap: var(--ui-space-8); }
+.ppick__stoprow .bui-num { width: var(--ui-size-72); flex: none; }
+.ppick__label { color: var(--ui-text-muted); font-size: var(--ui-fs-label); }
+.ppick__hint { font-size: var(--ui-fs-label); margin-left: auto; text-align: right; line-height: var(--ui-size-14); }
+.gstops { position: relative; height: var(--ui-size-16); margin: 0 var(--ui-space-7); border-radius: var(--ui-size-4); cursor: copy; touch-action: none;
+  background: repeating-conic-gradient(var(--ui-checker) 0 25%, var(--ui-white) 0 50%) 0 0 / var(--ui-size-8) var(--ui-size-8); }
+.gstops__fill { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 var(--ui-line) var(--ui-text-alpha-12); }
+.gstops__stop { position: absolute; top: 50%; width: var(--ui-size-14); height: var(--ui-size-20); margin: calc(-1 * var(--ui-space-10)) 0 0 calc(-1 * var(--ui-space-7)); padding: var(--ui-space-2); border: 0; border-radius: var(--ui-size-4); cursor: grab;
+  background: var(--ui-white); box-shadow: 0 0 0 var(--ui-line) var(--ui-black-alpha-35), 0 var(--ui-line) var(--ui-size-3) var(--ui-black-alpha-40); }
+.gstops__stop span { display: block; width: 100%; height: 100%; border-radius: var(--ui-size-2); box-shadow: inset 0 0 0 var(--ui-line) var(--ui-black-alpha-15); }
+/* DS-07 row 49: the selected stop wears the selection ring; keyboard focus adds the separate offset ring. */
+.gstops__stop[data-selected] { box-shadow: 0 0 0 var(--ui-size-2) var(--ui-selection-fill), 0 var(--ui-line) var(--ui-size-3) var(--ui-black-alpha-40); z-index: var(--ui-z-1); }
+.gstops__stop:active { cursor: grabbing; }
+.gstops__stop:focus-visible { outline: var(--ui-size-2) solid var(--ui-focus-color); outline-offset: var(--ui-size-2); }
+.fill-row__kind { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ui-text); font: inherit; font-size: var(--ui-size-11); text-align: left; cursor: pointer; }
+.fill-row__kind:hover { color: var(--ui-text); text-decoration: underline; text-underline-offset: var(--ui-size-2); }
+
+/* On-canvas gradient handles (GradientHandles.tsx) */
+.cv-gradient { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--ui-z-3); }
+.cv-gradient__axis { stroke: var(--ui-white); stroke-width: 1.5; filter: drop-shadow(0 0 var(--ui-line) var(--ui-black-alpha-60)); }
+.cv-gradient__handle { pointer-events: all; cursor: move; }
+.cv-gradient__ring { fill: var(--ui-white); filter: drop-shadow(0 var(--ui-line) var(--ui-size-2) var(--ui-black-alpha-45)); }
+.cv-gradient__handle:hover .cv-gradient__ring { fill: var(--ui-focus-color); }
+
+/* Stroke weight + position + settings (StrokeSettings.tsx) */
+.prop-row--full { grid-template-columns: minmax(0, 1fr); }
+/* Under its colour (Q-03 717:1): weight and position share the colour field's column, then the sides menu
+   and settings in the same two action slots as show and remove above them. */
+.stroke-set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--ui-control) var(--ui-control); gap: var(--ui-action-gap); align-items: center; min-width: 0; }
+.stroke-set > :first-child { grid-column: 1; }
+.stroke-set:not(:has(.stroke-set__align)) > :first-child { grid-column: 1 / 3; }
+.stroke-set__align.bui-select { grid-column: 2; }
+.stroke-set > .bui-iconbtn { grid-column: 3; }
+.stroke-set > .bui-iconbtn:last-of-type { grid-column: 4; }
+.stroke-sides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-inline); }
+
+/* Selection colors (SelectionColorsSection.tsx) */
+/* A list of values (C-01 761:614): 296 × 32 rows a list gap apart. */
+.selcolors { display: flex; flex-direction: column; gap: var(--ui-list-gap); }
+.selcolor__hex { flex: 1; min-width: 0; align-self: stretch; margin-block: calc(-1 * var(--ui-line)); padding: 0; border: 0; background: none; color: var(--ui-text); font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); text-align: left; cursor: pointer; }
+.selcolor__count { font-size: var(--ui-fs-label); font-variant-numeric: tabular-nums; }
+/* "See all 8 colours" is a quiet disclosure, not scope: muted text that lifts to primary on hover (P-01: cyan is scope only). */
+.selcolors__more { align-self: flex-start; min-height: var(--ui-row-quiet); padding: 0; border: 0; background: none; color: var(--ui-text-muted); font: inherit; font-size: var(--ui-fs-label); font-weight: var(--ui-weight-medium); cursor: pointer; transition: color var(--ui-dur-fast) var(--ui-ease); }
+.selcolors__more:hover { color: var(--ui-text); }
